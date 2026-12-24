@@ -49,6 +49,10 @@ export default async function AiCoursePage({ params }: Params) {
     return <VideoContentCoursePage course={course} others={others} />;
   }
 
+  if (course.slug === "ai-automation-and-agents") {
+    return <AutomationAgentsCoursePage course={course} others={others} />;
+  }
+
   return (
     <>
       <PageHero
@@ -314,6 +318,83 @@ function VideoContentCoursePage({ course, others }: { course: ResearchCourse; ot
     <Section tone="ivoryAlt"><div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16"><div><p className="kicker text-lime-700">03 / Studio assignments</p><h2 className="mt-4 max-w-sm font-heading text-3xl font-semibold leading-tight sm:text-4xl">One idea. More than one format.</h2><p className="mt-5 text-sm leading-relaxed text-navy-600">Practice moves beyond isolated AI outputs. Students work towards complete pieces with a clear audience, purpose and editorial finish.</p></div><div className="grid gap-px border border-navy-200 bg-navy-200 sm:grid-cols-2">{deliverables.map(([n,t,d])=><article key={n} className="bg-ivory-50 p-6 sm:p-7"><p className="text-[9px] font-bold uppercase tracking-widest text-lime-700">{n}</p><h3 className="mt-4 font-heading text-2xl font-semibold text-navy-950">{t}</h3><p className="mt-3 text-sm leading-relaxed text-navy-600">{d}</p></article>)}</div></div></Section>
     <Section><div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr]"><div><p className="kicker text-lime-700">Programme details</p><h2 className="mt-4 font-heading text-3xl font-semibold">Who this is for.</h2></div><div><p className="max-w-2xl text-base leading-relaxed text-navy-700">{course.suitedTo}</p><p className="mt-6 text-[10px] font-bold uppercase tracking-widest text-navy-400">Tool categories explored</p><div className="mt-3 flex flex-wrap gap-2">{course.tools.map(t=><Tag key={t} tone="muted">{t}</Tag>)}</div></div></div><div className="mt-10 grid gap-8 sm:grid-cols-2"><div><p className="kicker text-navy-400">Continue exploring</p><div className="mt-4 space-y-3">{others.slice(0,3).map(o=><Link key={o.slug} href={`/ai-academy/${o.slug}`} className="flex items-center justify-between border-b border-navy-200 py-3 text-sm font-semibold text-navy-800 hover:text-lime-700"><span>{o.number} / {o.title}</span><ArrowRight className="size-4"/></Link>)}</div></div><div className="border-l-2 border-lime-500 pl-5"><p className="text-xs font-semibold text-navy-900">Programme status</p><p className="mt-2 text-sm leading-relaxed text-navy-600">This is a proposed AI Academy programme area. Fees, duration, certification and faculty allocation are confirmed by E-School management before enrolment opens.</p><Link href="/contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-lime-700">Ask for current details <ArrowRight className="size-4"/></Link></div></div></Section>
     <CTASection lime kicker="AI Academy / Enquiry" title="Create something people want to watch, read or hear." lead="Tell us what kind of content you want to make. E-School can confirm the programme's current status, structure and next steps at enquiry." primaryCta={{label:"Enquire Now",href:"/contact"}} secondaryCta={{label:"Back to AI Academy",href:"/ai-academy"}}/>
+  </>;
+}
+
+
+function AutomationFlowBoard() {
+  return (
+    <div className="relative mx-auto w-full max-w-[670px] py-4 sm:py-7">
+      <div className="absolute -right-4 top-8 size-44 rounded-full bg-lime-300/10 blur-3xl" aria-hidden />
+      <div className="relative overflow-hidden border border-white/15 bg-[#e9e6dc] p-4 text-navy-950 shadow-2xl sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-300 pb-3">
+          <p className="text-[9px] font-bold uppercase tracking-[.18em] text-navy-600">Workflow architecture / live concept</p>
+          <span className="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-lime-800"><span className="size-2 rounded-full bg-lime-600"/> Human-approved flow</span>
+        </div>
+        <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+          <div className="border border-navy-300 bg-[#f8f6ef] p-3 sm:p-4">
+            <p className="text-[8px] font-bold uppercase tracking-widest text-lime-800">01 / Trigger</p>
+            <div className="mt-3 flex size-9 items-center justify-center bg-navy-950 text-lime-300"><span className="font-heading text-xl">↳</span></div>
+            <p className="mt-3 font-heading text-base font-semibold sm:text-lg">New request</p>
+            <p className="mt-1 text-[9px] leading-relaxed text-navy-500">A form, message or scheduled event</p>
+          </div>
+          <div className="text-xl text-lime-700">→</div>
+          <div className="border border-lime-700/40 bg-[#dce4c6] p-3 sm:p-4">
+            <p className="text-[8px] font-bold uppercase tracking-widest text-lime-900">02 / AI step</p>
+            <div className="mt-3 flex size-9 items-center justify-center bg-lime-800 text-ivory-50"><span className="font-heading text-xl">✳</span></div>
+            <p className="mt-3 font-heading text-base font-semibold sm:text-lg">Interpret</p>
+            <p className="mt-1 text-[9px] leading-relaxed text-navy-600">Understand, classify and prepare</p>
+          </div>
+        </div>
+        <div className="mx-auto flex h-8 w-px bg-navy-400"/>
+        <div className="mx-auto max-w-[390px] border border-navy-300 bg-[#f8f6ef] p-3 text-center sm:p-4">
+          <p className="text-[8px] font-bold uppercase tracking-widest text-lime-800">03 / Decision gate</p>
+          <p className="mt-2 font-heading text-lg font-semibold">Is the result reliable?</p>
+          <div className="mt-2 flex justify-center gap-2 text-[8px] font-bold uppercase tracking-widest"><span className="border border-lime-700/40 bg-lime-100 px-3 py-1 text-lime-900">Yes · continue</span><span className="border border-navy-300 px-3 py-1 text-navy-600">Review · ask</span></div>
+        </div>
+        <div className="mx-auto h-7 w-px bg-navy-400"/>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="border border-navy-300 bg-[#f8f6ef] p-3 sm:p-4"><p className="text-[8px] font-bold uppercase tracking-widest text-lime-800">04 / Connect</p><div className="mt-3 flex gap-1.5"><span className="flex size-7 items-center justify-center bg-navy-950 text-[10px] text-white">D</span><span className="flex size-7 items-center justify-center border border-navy-300 text-[10px]">↔</span><span className="flex size-7 items-center justify-center bg-[#c5d48c] text-[10px]">T</span></div><p className="mt-2 font-heading text-base font-semibold">Use a tool</p><p className="mt-1 text-[9px] leading-relaxed text-navy-500">Retrieve, update or route information</p></div>
+          <div className="border border-navy-300 bg-[#263b36] p-3 text-[#f3eee2] sm:p-4"><p className="text-[8px] font-bold uppercase tracking-widest text-[#d5dfb7]">05 / Outcome</p><div className="mt-3 flex size-7 items-center justify-center bg-[#c5d48c] text-navy-950">✓</div><p className="mt-2 font-heading text-base font-semibold">Human hand-off</p><p className="mt-1 text-[9px] leading-relaxed text-[#e2e4d7]/75">A clear result, ready to review</p></div>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-navy-300 pt-3"><span className="text-[8px] font-bold uppercase tracking-[.16em] text-navy-500">Automate the repeatable. Review the important.</span><span className="text-[9px] font-semibold text-lime-800">INPUT → DECISION → ACTION</span></div>
+      </div>
+    </div>
+  );
+}
+
+function AutomationAgentsCoursePage({ course, others }: { course: ResearchCourse; others: ResearchCourse[] }) {
+  const skills = [
+    ["01", "Map a repeatable workflow", "Break a recurring task into a trigger, inputs, rules, actions and a useful finish."],
+    ["02", "Connect tools and information", "Pass data between forms, documents, apps and services with clear permissions."],
+    ["03", "Give an agent a job", "Write bounded instructions, define available tools and specify what a good result looks like."],
+    ["04", "Build a grounded assistant", "Connect a chatbot to selected documents and knowledge, then check whether its answers are supported."],
+    ["05", "Test the whole system", "Try normal, incomplete and unexpected inputs; inspect outputs, logs and failure paths."],
+    ["06", "Keep people in control", "Add approval steps, access limits and escalation rules wherever a decision needs human judgement."],
+  ];
+  const stages = [
+    ["01", "Observe", "Choose a real recurring task and understand its inputs, exceptions and intended outcome."],
+    ["02", "Design", "Map the steps, decide what should be deterministic and where AI adds value."],
+    ["03", "Build", "Connect the tools, instructions and data sources into a working automation or assistant."],
+    ["04", "Test & govern", "Check edge cases, add human review and document how the system behaves when something fails."],
+  ];
+  const projects = [
+    ["01 / Workflow", "A task that moves itself forward", "Automate a repeatable hand-off, such as collecting information, organising it and notifying the right person."],
+    ["02 / Knowledge assistant", "Answers grounded in documents", "Create a small assistant that responds from a selected set of reference material and makes uncertainty visible."],
+    ["03 / Agent pattern", "A sequence with checkpoints", "Build a multi-step task that can use tools, verify intermediate results and pause for approval."],
+    ["04 / Capstone", "Solve a recurring real-world task", "Present the workflow, its boundaries, test cases and the points where a person stays in control."],
+  ];
+  return <>
+    <header className="relative overflow-hidden bg-navy-975 text-ivory-50"><div aria-hidden className="absolute inset-0 opacity-25" style={{backgroundImage:"linear-gradient(to right, rgba(255,255,255,.07) 1px, transparent 1px)",backgroundSize:"100px 100%"}}/><div className="relative mx-auto max-w-7xl px-5 pb-20 pt-9 sm:px-8 lg:px-12 lg:pb-28">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-[11px] text-navy-300"><Link href="/">Home</Link><span>/</span><Link href="/ai-academy">AI Academy</Link><span>/</span><span className="text-lime-300">{course.title}</span></nav>
+      <div className="mt-12 grid items-center gap-12 lg:mt-16 lg:grid-cols-[.88fr_1.12fr]"><div><p className="kicker text-lime-300">AI ACADEMY / PROGRAMME 06</p><h1 className="mt-5 max-w-xl font-heading text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Make AI do<br/><span className="text-lime-300">useful work.</span></h1><p className="mt-7 max-w-lg text-base leading-relaxed text-navy-200 sm:text-lg">Learn to connect tools, information and AI into practical workflows, chatbots and agent systems—with testing and human oversight built in.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex min-h-12 items-center gap-3 bg-lime-300 px-5 text-sm font-bold text-navy-950 hover:bg-lime-200">Enquire about this programme <ArrowRight className="size-4"/></Link><Link href="/ai-academy" className="inline-flex min-h-12 items-center border border-white/25 px-5 text-sm font-semibold">Explore all programmes</Link></div><div className="mt-10 flex flex-wrap gap-5 border-t border-white/15 pt-5 text-[9px] font-bold uppercase tracking-widest text-navy-300"><span>Workflow design</span><span>Chatbots &amp; agents</span><span>Human oversight</span></div></div><AutomationFlowBoard/></div>
+    </div></header>
+    <Section><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24"><div><p className="kicker text-lime-700">The automation principle</p><h2 className="mt-4 max-w-sm font-heading text-3xl font-semibold leading-tight sm:text-4xl">Automation is not about removing people. It is about removing avoidable repetition.</h2></div><div className="space-y-5 text-base leading-[1.85] text-navy-600">{course.overview.map((p,i)=><p key={i}>{p}</p>)}</div></div></Section>
+    <Section tone="ivoryAlt"><div className="grid gap-14 lg:grid-cols-[.82fr_1.18fr] lg:gap-20"><div className="lg:sticky lg:top-28 lg:self-start"><p className="kicker text-lime-700">01 / Skills and capabilities</p><h2 className="mt-5 max-w-md font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-5xl">What you will learn.</h2><p className="mt-6 max-w-md text-base leading-relaxed text-navy-600">The goal is not to connect as many tools as possible. It is to design a dependable system around a real task, with clear limits and a sensible human checkpoint.</p><div className="mt-9 border-y border-navy-200 py-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-navy-400">A reliable system has four parts</p><div className="mt-4 grid grid-cols-2 gap-2"><div className="border border-navy-200 bg-ivory-50 p-3"><span className="font-heading text-2xl text-lime-700">01</span><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-navy-700">Clear input</p></div><div className="border border-navy-200 bg-ivory-50 p-3"><span className="font-heading text-2xl text-lime-700">02</span><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-navy-700">Defined logic</p></div><div className="border border-navy-200 bg-ivory-50 p-3"><span className="font-heading text-2xl text-lime-700">03</span><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-navy-700">Checked action</p></div><div className="border border-navy-200 bg-ivory-50 p-3"><span className="font-heading text-2xl text-lime-700">04</span><p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-navy-700">Human review</p></div></div></div><p className="mt-5 max-w-sm text-xs leading-relaxed text-navy-500">Agents can make mistakes or encounter unexpected inputs. Permissions, testing and approval gates are part of the design—not optional extras.</p></div><div className="border-t border-navy-300">{skills.map(([n,t,d])=><article key={n} className="group grid gap-4 border-b border-navy-300 py-6 sm:grid-cols-[64px_1fr] sm:items-start sm:gap-6 sm:py-7"><span className="font-heading text-3xl font-semibold tracking-tight text-lime-700/80 transition-colors group-hover:text-lime-700">{n}</span><div><h3 className="font-heading text-xl font-semibold tracking-tight text-navy-950 sm:text-2xl">{t}</h3><p className="mt-2 max-w-xl text-sm leading-relaxed text-navy-600">{d}</p></div></article>)}</div></div></Section>
+    <Section><div className="flex flex-col gap-5 border-b border-navy-200 pb-7 sm:flex-row sm:items-end sm:justify-between"><div><p className="kicker text-lime-700">02 / Build process</p><h2 className="mt-4 max-w-xl font-heading text-3xl font-semibold leading-tight sm:text-4xl">From a manual task to a monitored system.</h2></div><p className="max-w-sm text-sm leading-relaxed text-navy-600">Students learn to map the work before choosing the tools, then test the complete flow rather than trusting a successful demo.</p></div><div className="mt-8 grid gap-0 md:grid-cols-4">{stages.map(([n,t,d],i)=><article key={n} className="relative border-l border-navy-200 py-5 pl-5 pr-5 md:min-h-[220px] md:border-l-0 md:border-t md:pl-5"><span className="font-heading text-4xl font-semibold text-lime-700/80">{n}</span><h3 className="mt-5 font-heading text-xl font-semibold text-navy-950">{t}</h3><p className="mt-3 text-sm leading-relaxed text-navy-600">{d}</p>{i<3&&<span aria-hidden className="absolute right-4 top-8 hidden text-xl text-lime-700 md:block">↗</span>}</article>)}</div></Section>
+    <Section tone="ivoryAlt"><div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16"><div><p className="kicker text-lime-700">03 / Practical builds</p><h2 className="mt-4 max-w-sm font-heading text-3xl font-semibold leading-tight sm:text-4xl">Build something that earns its place.</h2><p className="mt-5 text-sm leading-relaxed text-navy-600">Each exercise starts with a real task and ends with a system that can be explained, tested and improved—not just a clever-looking demo.</p></div><div className="grid gap-px border border-navy-200 bg-navy-200 sm:grid-cols-2">{projects.map(([n,t,d])=><article key={n} className="bg-ivory-50 p-6 sm:p-7"><p className="text-[9px] font-bold uppercase tracking-widest text-lime-700">{n}</p><h3 className="mt-4 font-heading text-2xl font-semibold text-navy-950">{t}</h3><p className="mt-3 text-sm leading-relaxed text-navy-600">{d}</p></article>)}</div></div></Section>
+    <Section><div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr]"><div><p className="kicker text-lime-700">Programme details</p><h2 className="mt-4 font-heading text-3xl font-semibold">Who this is for.</h2></div><div><p className="max-w-2xl text-base leading-relaxed text-navy-700">{course.suitedTo}</p><p className="mt-6 text-[10px] font-bold uppercase tracking-widest text-navy-400">Tool categories explored</p><div className="mt-3 flex flex-wrap gap-2">{course.tools.map(t=><Tag key={t} tone="muted">{t}</Tag>)}</div></div></div><div className="mt-10 grid gap-8 sm:grid-cols-2"><div><p className="kicker text-navy-400">Continue exploring</p><div className="mt-4 space-y-3">{others.slice(0,3).map(o=><Link key={o.slug} href={`/ai-academy/${o.slug}`} className="flex items-center justify-between border-b border-navy-200 py-3 text-sm font-semibold text-navy-800 hover:text-lime-700"><span>{o.number} / {o.title}</span><ArrowRight className="size-4"/></Link>)}</div></div><div className="border-l-2 border-lime-500 pl-5"><p className="text-xs font-semibold text-navy-900">Programme status</p><p className="mt-2 text-sm leading-relaxed text-navy-600">This is a proposed AI Academy programme area. Fees, duration, certification and faculty allocation are confirmed by E-School management before enrolment opens.</p><Link href="/contact" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-lime-700">Ask for current details <ArrowRight className="size-4"/></Link></div></div></Section>
+    <CTASection lime kicker="AI Academy / Enquiry" title="Build a system that does more than answer." lead="Tell us what you would like to automate. E-School can confirm the programme's current status, structure and next steps at enquiry." primaryCta={{label:"Enquire Now",href:"/contact"}} secondaryCta={{label:"Back to AI Academy",href:"/ai-academy"}}/>
   </>;
 }
 
