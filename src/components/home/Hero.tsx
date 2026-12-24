@@ -1,132 +1,98 @@
 import Image from "next/image";
-import { GraduationCap, Cpu, Code2 } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
-const trustRow = [
-  {
-    icon: GraduationCap,
-    title: "Technical Academics",
-    text: "Established programming, web, mobile and cloud training.",
-  },
-  {
-    icon: Cpu,
-    title: "E-School AI Academy",
-    text: "A new dedicated AI division — separate classes, dedicated faculty.",
-  },
-  {
-    icon: Code2,
-    title: "Software Development",
-    text: "A working development organisation behind the training.",
-  },
+const pathways = [
+  { number: "01", title: "Technical Academics", detail: "Programming · Web · Mobile · Cloud", href: "/academics" },
+  { number: "02", title: "E-School AI Academy", detail: "A dedicated division for applied AI learning", href: "/ai-academy" },
+  { number: "03", title: "Software Development", detail: "Digital products and custom applications", href: "/software-development" },
 ];
 
-/** Homepage hero — premium editorial split on deep midnight navy. */
+/** Homepage opening — editorial, image-led and deliberately restrained. */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy-975 text-ivory-100">
-      {/* Fine editorial grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "clamp(72px, 10vw, 140px) 100%",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_90%_at_78%_0%,rgba(51,99,224,0.18),transparent_60%)]"
-      />
-
-      <Container className="relative pt-14 pb-0 md:pt-20 lg:pt-24">
-        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* ---- Copy ---- */}
-          <div className="lg:col-span-7 lg:pb-16">
+    <section className="overflow-hidden bg-ivory-50">
+      <Container className="pt-12 pb-0 md:pt-16 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
+          <div className="relative z-10 pb-2 lg:py-8">
             <Reveal>
-              <p className="kicker text-accent-300">
-                <span aria-hidden className="mr-3 inline-block h-px w-8 bg-current align-middle" />
-                Technology Education · Bareilly, Uttar Pradesh
+              <p className="kicker flex items-center gap-3 text-accent-700">
+                <span aria-hidden className="h-px w-9 bg-accent-600" />
+                E-School Bareilly · Technology &amp; Learning
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-5 font-heading text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.03em] text-ivory-50 sm:text-6xl lg:text-[4.1rem]">
-                Building Skills for a World That{" "}
-                <span className="text-accent-300">Never Stops Evolving.</span>
+              <h1 className="mt-7 max-w-[13ch] font-heading text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.055em] text-navy-950 sm:text-6xl lg:text-[4.65rem]">
+                Learn technology.
+                <span className="mt-1 block text-accent-600">Build what comes next.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy-200">
-                E-School is an established technology training institute and
-                software development organisation. For years we have taught
-                programming, web, mobile and cloud skills in Bareilly — and
-                now we are opening our next chapter: the E-School AI Academy,
-                a dedicated AI education division.
+              <p className="mt-7 max-w-[34rem] text-[1.02rem] leading-[1.8] text-navy-600 md:text-lg">
+                E-School brings technology education and software development together in Bareilly. Explore our established technical programmes, discover the dedicated AI Academy, or work with our development team.
               </p>
             </Reveal>
-            <Reveal delay={0.24} className="mt-9 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.22} className="mt-8 flex flex-wrap items-center gap-3">
               <Button href="/academics" size="lg" withArrow>
-                Explore Our Programmes
+                Explore programmes
               </Button>
-              <Button href="/ai-academy" variant="onDark" size="lg">
+              <Button href="/ai-academy" variant="secondary" size="lg">
                 Discover AI Academy
               </Button>
             </Reveal>
-          </div>
-
-          {/* ---- Visual ---- */}
-          <div className="relative lg:col-span-5 lg:pb-16">
-            <Reveal delay={0.2} className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-tile border border-white/15">
-                <Image
-                  src="/images/home/classroom-training.jpg"
-                  alt="Students learning in the E-School computer training lab, working at desktop systems with instructors present"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover saturate-[0.88]"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-navy-975/70 via-navy-975/20 to-navy-975/10"
-                />
-              </div>
-              {/* Overlapping inset — asymmetric editorial composition */}
-              <div className="absolute -bottom-8 -right-4 hidden w-[38%] border-4 border-navy-975 shadow-lift sm:block md:-right-6">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-tile">
-                  <Image
-                    src="/images/home/coding-screen.png"
-                    alt="Close-up of code being written in a dark editor during practice sessions"
-                    fill
-                    sizes="18vw"
-                    className="object-cover brightness-[1.12]"
-                  />
-                </div>
-              </div>
-              <p className="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-navy-400 lg:pr-[46%]">
-                Training lab · practice-based learning
+            <Reveal delay={0.28}>
+              <p className="mt-9 max-w-sm border-l border-navy-300 pl-4 text-[0.78rem] leading-relaxed text-navy-500">
+                Practical learning, guided by people who understand how technology is built and used.
               </p>
             </Reveal>
           </div>
-        </div>
 
-        {/* ---- Trust row ---- */}
-        <div className="border-t border-white/10">
-          <div className="grid gap-6 py-7 sm:grid-cols-3 lg:py-8">
-            {trustRow.map((item, i) => (
-              <Reveal key={item.title} delay={0.08 * i} className="flex items-start gap-3.5">
-                <item.icon aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-300" />
+          <Reveal delay={0.14} className="relative">
+            <div className="relative aspect-[5/5.1] overflow-hidden bg-navy-200 sm:aspect-[5/4.4] lg:aspect-[5/5.3]">
+              <Image
+                src="/images/home/classroom-training.jpg"
+                alt="A computer-based technology learning environment"
+                fill
+                priority
+                sizes="(min-width: 1024px) 48vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-5 p-5 text-ivory-50 sm:p-7">
                 <div>
-                  <p className="font-heading text-[0.92rem] font-semibold text-ivory-50">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 text-[0.82rem] leading-snug text-navy-300">
-                    {item.text}
+                  <p className="kicker text-ivory-200">Learn by doing</p>
+                  <p className="mt-2 max-w-xs font-heading text-xl font-semibold leading-tight sm:text-2xl">
+                    From first principles to practical work.
                   </p>
                 </div>
-              </Reveal>
+                <span aria-hidden className="grid size-11 shrink-0 place-items-center border border-white/50">
+                  <ArrowDownRight className="size-5" />
+                </span>
+              </div>
+            </div>
+            <p className="mt-3 text-right text-[0.68rem] uppercase tracking-[0.16em] text-navy-400">
+              Technology education · Bareilly, Uttar Pradesh
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-14 border-y border-navy-200 lg:mt-20">
+          <div className="grid divide-y divide-navy-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {pathways.map((item) => (
+              <a
+                key={item.number}
+                href={item.href}
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-3 py-5 transition-colors hover:bg-ivory-100 sm:px-5 sm:first:pl-0 sm:last:pr-0"
+              >
+                <span className="pt-1 font-heading text-xs font-semibold tabular-nums text-accent-600">{item.number}</span>
+                <span>
+                  <span className="block font-heading text-[0.95rem] font-semibold text-navy-900 group-hover:text-accent-700">{item.title}</span>
+                  <span className="mt-1 block text-[0.76rem] leading-relaxed text-navy-500">{item.detail}</span>
+                </span>
+                <ArrowDownRight aria-hidden className="mt-1 size-4 text-navy-400 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-accent-600" />
+              </a>
             ))}
           </div>
         </div>
