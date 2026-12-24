@@ -302,7 +302,6 @@ export function AiAcademySection() {
 
 /* ------------------------------------------------------------------ */
 /* 5. Software development services                                  */
-                                  */
 /* ------------------------------------------------------------------ */
 const serviceHighlights = [
   { icon: Globe, title: "Web Applications", text: "Portals, dashboards and platforms built end-to-end." },
