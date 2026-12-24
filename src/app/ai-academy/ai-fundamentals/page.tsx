@@ -26,6 +26,38 @@ const principles = [
   { number: "03", title: "Check the result", text: "Develop habits for verifying claims, spotting weak outputs and protecting personal or confidential information." },
 ];
 
+function AiThinkingVisual() {
+  return (
+    <div className="relative mx-auto w-full max-w-[390px] border border-white/15 bg-[#172330] p-5 sm:p-6">
+      <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <span className="text-[0.62rem] uppercase tracking-[0.18em] text-navy-300">A simple AI interaction</span>
+        <span className="size-2 rounded-full bg-lime-400" />
+      </div>
+      <div className="relative py-5">
+        <div className="absolute bottom-8 left-[1.05rem] top-8 w-px bg-gradient-to-b from-lime-400/80 via-lime-400/40 to-lime-400/10" />
+        {[
+          { n: "01", label: "Human input", detail: "A question, task and useful context", accent: "border-lime-400/60" },
+          { n: "02", label: "AI processes patterns", detail: "The model generates a likely response", accent: "border-white/20" },
+          { n: "03", label: "Generated output", detail: "Text, ideas, code or another result", accent: "border-white/20" },
+          { n: "04", label: "Human judgement", detail: "Check, refine and decide what happens next", accent: "border-lime-400/60" },
+        ].map((step, i) => (
+          <div key={step.n} className="relative flex gap-4 pb-5 last:pb-0">
+            <span className={`relative z-10 flex size-[2.15rem] shrink-0 items-center justify-center border bg-[#172330] font-heading text-[0.65rem] font-semibold ${step.accent} ${i === 0 || i === 3 ? "text-lime-300" : "text-navy-300"}`}>{step.n}</span>
+            <div className="min-w-0 pt-0.5">
+              <p className="font-heading text-sm font-semibold text-ivory-50">{step.label}</p>
+              <p className="mt-1 text-xs leading-relaxed text-navy-300">{step.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between border-t border-white/10 pt-4">
+        <span className="text-[0.62rem] uppercase tracking-[0.14em] text-navy-400">People stay in control</span>
+        <span className="font-heading text-xs font-semibold text-lime-300">Think · Check · Decide</span>
+      </div>
+    </div>
+  );
+}
+
 export default function AiFundamentalsPage() {
   return (
     <>
@@ -62,16 +94,10 @@ export default function AiFundamentalsPage() {
             </div>
             <div className="lg:col-span-4">
               <Reveal delay={0.16}>
-                <div className="border-l border-lime-400/50 pl-6 lg:mb-2">
-                  <p className="font-heading text-6xl font-semibold tracking-[-0.06em] text-lime-400">01</p>
-                  <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-300">
-                    The starting point for learning across the E-School AI Academy.
-                  </p>
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    <Tag tone="dark">Concept-first</Tag>
-                    <Tag tone="dark">Tool-agnostic</Tag>
-                    <Tag tone="dark">Proposed programme</Tag>
-                  </div>
+                <AiThinkingVisual />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Tag tone="dark">Concept-first</Tag>
+                  <Tag tone="dark">Tool-agnostic</Tag>
                 </div>
               </Reveal>
             </div>
@@ -100,6 +126,44 @@ export default function AiFundamentalsPage() {
                 <p className="text-lg leading-relaxed text-navy-700">{paragraph}</p>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="ivoryAlt">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <p className="kicker text-lime-700">The idea behind the fundamentals</p>
+              <h2 className="mt-5 max-w-lg font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-navy-950 sm:text-4xl">
+                AI can generate an answer. Understanding tells you what to do with it.
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-navy-600">
+                Students begin by seeing the relationship between a human instruction, an AI-generated response and the judgement needed to use that response responsibly.
+              </p>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-7">
+            <Reveal delay={0.1}>
+              <div className="grid gap-px border border-navy-200 bg-navy-200 sm:grid-cols-3">
+                <div className="bg-ivory-50 p-6">
+                  <p className="font-heading text-3xl font-semibold text-lime-700">01</p>
+                  <h3 className="mt-8 font-heading text-lg font-semibold text-navy-950">Ask</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-600">Set a clear task and provide context.</p>
+                </div>
+                <div className="bg-ivory-50 p-6">
+                  <p className="font-heading text-3xl font-semibold text-lime-700">02</p>
+                  <h3 className="mt-8 font-heading text-lg font-semibold text-navy-950">Evaluate</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-600">Review the answer, its limits and its sources.</p>
+                </div>
+                <div className="bg-ivory-50 p-6">
+                  <p className="font-heading text-3xl font-semibold text-lime-700">03</p>
+                  <h3 className="mt-8 font-heading text-lg font-semibold text-navy-950">Apply</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-navy-600">Improve it and make a considered decision.</p>
+                </div>
+              </div>
+              <p className="mt-3 text-[0.65rem] uppercase tracking-[0.14em] text-navy-400">A repeatable habit for working with AI</p>
+            </Reveal>
           </div>
         </div>
       </Section>
