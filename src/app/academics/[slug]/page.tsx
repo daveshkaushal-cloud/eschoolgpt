@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CheckCircle2, ArrowRight, Users, Layers } from "lucide-react";
-import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { InfoNote } from "@/components/ui/InfoNote";
@@ -41,24 +40,34 @@ export default async function CoursePage({ params }: Params) {
 
   return (
     <>
-      <PageHero
-        kicker={course.category}
-        title={course.title}
-        lead={course.tagline}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Academics", href: "/academics" },
-          { label: course.title },
-        ]}
-        primaryCta={{ label: "Enquire About This Course", href: "/contact" }}
-        secondaryCta={{ label: "All Courses", href: "/academics" }}
-      >
-        <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-2.5">
-          <Tag tone="dark">{course.level}</Tag>
-          <Tag tone="dark">{course.category}</Tag>
-          <Tag tone="dark">Technical Academics</Tag>
-        </Reveal>
-      </PageHero>
+      <header className="relative overflow-hidden bg-navy-975 text-ivory-50">
+        <div className="container-page pb-14 pt-9 md:pb-20 md:pt-12 lg:pb-24">
+          <nav aria-label="Breadcrumb" className="text-xs text-navy-300">
+            <Link href="/" className="hover:text-white">Home</Link><span aria-hidden className="mx-2 text-navy-500">/</span>
+            <Link href="/academics" className="hover:text-white">Technical Academics</Link><span aria-hidden className="mx-2 text-navy-500">/</span>
+            <span aria-current="page" className="text-ivory-100">{course.title}</span>
+          </nav>
+          <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <Reveal>
+                <p className="kicker text-accent-300">{course.category} / Technical Academics</p>
+                <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-ivory-50 sm:text-6xl lg:text-7xl">{course.title}</h1>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-200">{course.tagline}</p>
+                <div className="mt-8 flex flex-wrap gap-2.5">
+                  <Tag tone="dark">{course.level}</Tag><Tag tone="dark">{course.category}</Tag>
+                </div>
+              </Reveal>
+            </div>
+            <Reveal delay={0.1} className="lg:col-span-3 lg:col-start-10">
+              <div className="border-l border-white/20 pl-6">
+                <p className="kicker text-navy-400">Course overview</p>
+                <p className="mt-3 text-sm leading-relaxed text-navy-200">{course.summary}</p>
+                <Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-300 hover:text-white">Ask about this course <ArrowRight aria-hidden className="size-4" /></Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </header>
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
