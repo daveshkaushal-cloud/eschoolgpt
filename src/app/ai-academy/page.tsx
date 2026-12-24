@@ -75,40 +75,49 @@ export default function AiAcademyPage() {
         </Container>
       </header>
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Section tone="ivoryAlt">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
               <p className="kicker text-lime-700">A new kind of literacy</p>
-              <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight text-navy-950 sm:text-4xl">
+              <h2 className="mt-5 max-w-lg font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-navy-950 sm:text-4xl">
                 AI is a toolset.<br />Knowing how to use it is a skill.
               </h2>
+              <div className="mt-8 h-px w-16 bg-lime-600" />
             </Reveal>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:pt-1">
             <Reveal delay={0.1}>
-              <p className="text-lg leading-relaxed text-navy-700">
+              <p className="max-w-2xl text-lg leading-relaxed text-navy-700">
                 Artificial intelligence is moving into everyday work: writing and reviewing code, exploring ideas, analysing information, producing media and connecting digital tasks. The value is not simply knowing which tool to open. It is learning how to ask better questions, assess the result and decide what should happen next.
               </p>
-              <p className="mt-5 text-base leading-relaxed text-navy-600">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-600">
                 That is the focus of E-School AI Academy: practical learning with human judgement at the centre.
               </p>
             </Reveal>
           </div>
         </div>
-        <div className="mt-16 divide-y divide-navy-200 border-y border-navy-200">
+
+        <div className="mt-14 grid gap-px border border-navy-200 bg-navy-200 md:grid-cols-6">
           {disciplines.map((item, i) => (
-            <Reveal key={item.number} delay={0.04 * i}>
-              <div className="grid gap-4 py-7 md:grid-cols-12 md:items-center md:gap-8">
-                <div className="flex items-center gap-4 md:col-span-2">
-                  <span className="font-heading text-sm text-lime-700">{item.number}</span>
-                  <item.icon aria-hidden className="size-5 text-navy-500" />
+            <Reveal key={item.number} delay={0.04 * i} className={i === 3 || i === 4 ? "md:col-span-3" : "md:col-span-2"}>
+              <div className="group relative flex h-full min-h-[250px] flex-col bg-ivory-50 p-6 transition-colors duration-300 hover:bg-white md:min-h-[270px] md:p-7">
+                <div className="flex items-start justify-between">
+                  <span className="font-heading text-sm font-semibold tracking-[0.12em] text-lime-700">{item.number}<span className="text-navy-300"> / 05</span></span>
+                  <item.icon aria-hidden className="size-5 text-navy-500 transition-colors group-hover:text-lime-700" />
                 </div>
-                <h3 className="font-heading text-xl font-semibold text-navy-900 md:col-span-3">{item.title}</h3>
-                <p className="max-w-2xl text-sm leading-relaxed text-navy-600 md:col-span-7">{item.text}</p>
+                <div className="mt-auto pt-12">
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-navy-950 md:text-[1.35rem]">{item.title}</h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-navy-600">{item.text}</p>
+                </div>
+                <span aria-hidden className="absolute bottom-0 left-6 h-[2px] w-0 bg-lime-600 transition-all duration-300 group-hover:w-12 md:left-7" />
               </div>
             </Reveal>
           ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-4 text-[0.68rem] uppercase tracking-[0.14em] text-navy-400">
+          <span>Five practical areas of application</span>
+          <span className="hidden sm:block">Learn · Apply · Evaluate</span>
         </div>
       </Section>
 
