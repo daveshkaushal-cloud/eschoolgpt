@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Bot, Code2, Compass, FlaskConical, Palette, Video, Workflow } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Code2, FlaskConical, Palette, Video, Workflow } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
