@@ -122,32 +122,64 @@ export default function AiAcademyPage() {
       </Section>
 
       <Section tone="navy" id="programmes" ariaLabel="AI Academy programmes">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHeading tone="dark" lime kicker="The programme catalogue" title="Six ways into practical AI." lead="Explore the proposed learning areas. Each programme focuses on a different application of AI, from first principles to building connected tools and workflows." />
+        <div className="grid gap-10 border-b border-white/15 pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <p className="kicker text-lime-400">The programme catalogue <span className="ml-2 text-navy-500">/ 01—06</span></p>
+              <h2 className="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ivory-50 sm:text-5xl lg:text-6xl">
+                Six ways into<br /><span className="text-lime-400">practical AI.</span>
+              </h2>
+            </Reveal>
           </div>
-          <div className="lg:col-span-5 lg:justify-self-end">
-            <p className="max-w-sm text-sm leading-relaxed text-navy-300">Choose a subject to see its learning focus, practice areas and who it may suit.</p>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <Reveal delay={0.1}>
+              <p className="max-w-sm text-base leading-relaxed text-navy-300">
+                From understanding the tools to building useful systems. Explore a programme to see its learning focus, practice areas and who it may suit.
+              </p>
+              <p className="mt-5 text-[0.68rem] uppercase tracking-[0.16em] text-navy-500">Six proposed learning programmes</p>
+            </Reveal>
           </div>
         </div>
-        <div className="mt-12 border-t border-white/15">
+
+        <div className="mt-10 grid gap-px border border-white/15 bg-white/15 md:grid-cols-2">
           {aiCourses.map((course, i) => (
-            <Reveal key={course.slug} delay={0.035 * i}>
-              <Link href={`/ai-academy/${course.slug}`} className="group grid gap-3 border-b border-white/15 py-7 transition-colors hover:bg-white/[0.035] md:grid-cols-12 md:items-center md:gap-6 md:px-4">
-                <span className="font-heading text-sm text-lime-400 md:col-span-1">{course.number}</span>
-                <div className="md:col-span-4">
-                  <h3 className="font-heading text-xl font-semibold text-ivory-50 transition-colors group-hover:text-lime-200">{course.title}</h3>
-                  <p className="mt-1 text-sm text-navy-400">{course.tagline}</p>
+            <Reveal key={course.slug} delay={0.035 * i} className={i === 0 ? "md:col-span-2" : ""}>
+              <Link
+                href={`/ai-academy/${course.slug}`}
+                className={`group relative flex h-full min-h-[270px] flex-col overflow-hidden p-7 transition-colors duration-300 md:p-9 ${i === 0 ? "bg-[#202d3a] md:min-h-[300px] md:flex-row md:items-end md:justify-between md:gap-12" : "bg-[#172330] hover:bg-[#202d3a]"}`}
+              >
+                <span aria-hidden className="pointer-events-none absolute -right-3 -top-12 font-heading text-[9rem] font-semibold leading-none tracking-[-0.08em] text-white/[0.035] md:text-[11rem]">
+                  {course.number}
+                </span>
+                <div className={i === 0 ? "relative z-10 md:max-w-[42%]" : "relative z-10"}>
+                  <div className="flex items-center gap-3">
+                    <span className="font-heading text-sm font-semibold tracking-[0.14em] text-lime-400">{course.number}</span>
+                    <span className="h-px w-8 bg-lime-400/60" />
+                    <span className="text-[0.65rem] uppercase tracking-[0.15em] text-navy-400">AI Academy programme</span>
+                  </div>
+                  <h3 className="mt-8 max-w-xl font-heading text-2xl font-semibold leading-tight tracking-tight text-ivory-50 transition-colors group-hover:text-lime-200 md:text-3xl">
+                    {course.title}
+                  </h3>
+                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-navy-300">{course.tagline}</p>
                 </div>
-                <p className="text-sm leading-relaxed text-navy-300 md:col-span-6">{course.summary}</p>
-                <span className="flex items-center gap-2 text-sm font-semibold text-lime-300 md:col-span-1 md:justify-end">View <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                <div className={i === 0 ? "relative z-10 mt-8 md:max-w-[42%]" : "relative z-10 mt-8"}>
+                  <p className="max-w-xl text-sm leading-relaxed text-navy-300">{course.summary}</p>
+                  <span className="mt-7 inline-flex items-center gap-3 border-b border-lime-400/50 pb-2 text-sm font-semibold text-lime-300">
+                    Explore programme <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </span>
+                </div>
+                <span aria-hidden className="absolute bottom-0 left-0 h-[2px] w-0 bg-lime-400 transition-all duration-500 group-hover:w-full" />
               </Link>
             </Reveal>
           ))}
         </div>
-        <InfoNote toneDark className="mt-8" title="Programme information">
-          These are proposed programme areas. Final curriculum, schedules, fees, duration, certification and enrolment availability must be confirmed by E-School management before publication.
-        </InfoNote>
+
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <InfoNote toneDark title="Programme information">
+            These are proposed programme areas. Final curriculum, schedules, fees, duration, certification and enrolment availability must be confirmed by E-School management before publication.
+          </InfoNote>
+          <span className="shrink-0 text-[0.65rem] uppercase tracking-[0.15em] text-navy-500">Select a programme to continue ↗</span>
+        </div>
       </Section>
 
       <Section tone="ivoryAlt">
