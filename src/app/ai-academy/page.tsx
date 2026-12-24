@@ -143,15 +143,15 @@ export default function AiAcademyPage() {
 
         <div className="mt-10 grid gap-px border border-white/15 bg-white/15 md:grid-cols-2">
           {aiCourses.map((course, i) => (
-            <Reveal key={course.slug} delay={0.035 * i} className={i === 0 ? "md:col-span-2" : ""}>
+            <Reveal key={course.slug} delay={0.035 * i} className={i === 0 || i === 5 ? "md:col-span-2" : ""}>
               <Link
                 href={`/ai-academy/${course.slug}`}
-                className={`group relative flex h-full min-h-[270px] flex-col overflow-hidden p-7 transition-colors duration-300 md:p-9 ${i === 0 ? "bg-[#202d3a] md:min-h-[300px] md:flex-row md:items-end md:justify-between md:gap-12" : "bg-[#172330] hover:bg-[#202d3a]"}`}
+                className={`group relative flex h-full min-h-[270px] flex-col overflow-hidden p-7 transition-colors duration-300 md:p-9 ${i === 0 || i === 5 ? "bg-[#202d3a] md:min-h-[260px] md:flex-row md:items-end md:justify-between md:gap-12" : "bg-[#172330] hover:bg-[#202d3a]"}`}
               >
                 <span aria-hidden className="pointer-events-none absolute -right-3 -top-12 font-heading text-[9rem] font-semibold leading-none tracking-[-0.08em] text-white/[0.035] md:text-[11rem]">
                   {course.number}
                 </span>
-                <div className={i === 0 ? "relative z-10 md:max-w-[42%]" : "relative z-10"}>
+                <div className={i === 0 || i === 5 ? "relative z-10 md:max-w-[42%]" : "relative z-10"}>
                   <div className="flex items-center gap-3">
                     <span className="font-heading text-sm font-semibold tracking-[0.14em] text-lime-400">{course.number}</span>
                     <span className="h-px w-8 bg-lime-400/60" />
@@ -162,7 +162,7 @@ export default function AiAcademyPage() {
                   </h3>
                   <p className="mt-3 max-w-lg text-sm leading-relaxed text-navy-300">{course.tagline}</p>
                 </div>
-                <div className={i === 0 ? "relative z-10 mt-8 md:max-w-[42%]" : "relative z-10 mt-8"}>
+                <div className={i === 0 || i === 5 ? "relative z-10 mt-8 md:max-w-[42%]" : "relative z-10 mt-8"}>
                   <p className="max-w-xl text-sm leading-relaxed text-navy-300">{course.summary}</p>
                   <span className="mt-7 inline-flex items-center gap-3 border-b border-lime-400/50 pb-2 text-sm font-semibold text-lime-300">
                     Explore programme <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
