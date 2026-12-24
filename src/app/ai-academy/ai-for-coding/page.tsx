@@ -162,17 +162,32 @@ export default function AiForCodingPage() {
 
       <Section tone="navyDeep">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Reveal>
               <p className="kicker text-lime-400">01 / Skills and capabilities</p>
               <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-ivory-50 sm:text-4xl">What you will learn.</h2>
-              <p className="mt-5 text-base leading-relaxed text-navy-300">Build a practical toolkit for working with AI coding assistants across the software development lifecycle.</p>
+              <p className="mt-5 text-base leading-relaxed text-navy-300">Go beyond asking AI to write code. Learn how to use it at different stages of building software — and how to judge the results.</p>
+              <div className="mt-8 border-l-2 border-lime-400 pl-5"><p className="font-heading text-lg font-semibold text-ivory-50">Become a better problem-solver, not just a faster typist.</p></div>
             </Reveal>
           </div>
-          <div className="lg:col-span-7">
-            <div className="border-y border-white/15">
-              {course.whatYouLearn.map((item, i) => (
-                <Reveal key={item} delay={0.04 * i}><div className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/10 py-5 last:border-0"><span className="font-heading text-sm text-lime-400">{String(i + 1).padStart(2, "0")}</span><p className="text-base leading-relaxed text-ivory-100">{item}</p></div></Reveal>
+          <div className="lg:col-span-8">
+            <div className="grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2">
+              {[
+                {icon:WandSparkles,title:"Prompt with purpose",desc:"Give coding assistants clear requirements, context and constraints."},
+                {icon:Braces,title:"Understand generated code",desc:"Read, interpret and adapt suggested functions and components."},
+                {icon:Bug,title:"Find and fix errors",desc:"Investigate bugs, understand error messages and explore fixes."},
+                {icon:GitBranch,title:"Improve existing projects",desc:"Refactor, document and extend code while keeping changes controlled."},
+                {icon:ShieldCheck,title:"Test and review",desc:"Check edge cases, security, correctness and maintainability."},
+                {icon:Code2,title:"Build with confidence",desc:"Combine programming knowledge with AI assistance on practical tasks."},
+              ].map((item,i)=>(
+                <Reveal key={item.title} delay={0.04*i}>
+                  <article className="group relative flex h-full min-h-[185px] flex-col bg-[#172330] p-6 transition-colors duration-300 hover:bg-[#223342] md:p-7">
+                    <div className="flex items-center justify-between"><span className="font-heading text-xs tracking-[0.15em] text-lime-400">{String(i+1).padStart(2,"0")}</span><item.icon className="size-5 text-lime-300 transition-transform duration-300 group-hover:-translate-y-1" /></div>
+                    <h3 className="mt-8 font-heading text-xl font-semibold text-ivory-50">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-navy-300">{item.desc}</p>
+                    <span className="absolute bottom-0 left-0 h-px w-0 bg-lime-400 transition-all duration-500 group-hover:w-full" />
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -180,15 +195,34 @@ export default function AiForCodingPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal><p className="kicker text-lime-700">02 / Hands-on practice</p><h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-navy-950 sm:text-4xl">Make something. Break it. Understand the fix.</h2><p className="mt-5 text-base leading-relaxed text-navy-600">Practice is built around real development tasks, not just demonstrations of what an AI tool can do.</p></Reveal>
-          </div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="border-y border-navy-200">
-              {course.practice.map((item, i) => <Reveal key={item} delay={0.05 * i}><div className="flex gap-5 border-b border-navy-200 py-6 last:border-0"><span className="flex size-9 shrink-0 items-center justify-center border border-lime-600/40 text-xs font-semibold text-lime-700">{String(i + 1).padStart(2, "0")}</span><p className="pt-1 text-base leading-relaxed text-navy-700">{item}</p></div></Reveal>)}
-            </div>
+            <Reveal>
+              <p className="kicker text-lime-700">02 / Hands-on practice</p>
+              <h2 className="mt-5 max-w-2xl font-heading text-3xl font-semibold leading-tight text-navy-950 sm:text-4xl">Learn by building, not by watching.</h2>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-600">Work through practical developer situations where AI can help — from understanding a codebase to tracking down a bug and reviewing a change.</p>
+            </Reveal>
           </div>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <Reveal delay={0.1}>
+              <div className="border border-navy-200 bg-ivory-50 p-5 sm:p-6">
+                <p className="text-[0.65rem] uppercase tracking-[0.16em] text-lime-700">Practice mindset</p>
+                <div className="mt-4 flex items-center gap-2">
+                  {["Try","Inspect","Improve"].map((word,i)=><div key={word} className="flex flex-1 items-center gap-2"><span className="flex size-8 items-center justify-center border border-lime-600/40 text-[0.65rem] font-semibold text-lime-700">{i+1}</span><span className="text-xs font-semibold text-navy-800">{word}</span></div>)}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {course.practice.map((item,i)=>(
+            <Reveal key={item} delay={0.05*i}>
+              <article className="group flex h-full min-h-[150px] gap-5 border-t border-navy-200 py-6 transition-colors hover:border-lime-600">
+                <span className="font-heading text-3xl font-semibold tracking-tight text-lime-700/70">{String(i+1).padStart(2,"0")}</span>
+                <div className="min-w-0"><p className="text-base leading-relaxed text-navy-800">{item}</p><span className="mt-5 inline-block h-px w-8 bg-navy-300 transition-all duration-300 group-hover:w-16 group-hover:bg-lime-600" /></div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
