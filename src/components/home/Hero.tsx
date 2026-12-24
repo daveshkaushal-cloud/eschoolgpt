@@ -1,133 +1,115 @@
 import Image from "next/image";
-import { GraduationCap, Cpu, Code2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
-const trustRow = [
-  {
-    icon: GraduationCap,
-    title: "Technical Academics",
-    text: "Established programming, web, mobile and cloud training.",
-  },
-  {
-    icon: Cpu,
-    title: "E-School AI Academy",
-    text: "A new dedicated AI division — separate classes, dedicated faculty.",
-  },
-  {
-    icon: Code2,
-    title: "Software Development",
-    text: "A working development organisation behind the training.",
-  },
-];
-
-/** Homepage hero — premium editorial split on deep midnight navy. */
+/**
+ * Homepage introduction: an established technology institute, with AI
+ * education made visible as a substantive new division.
+ */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy-975 text-ivory-100">
-      {/* Fine editorial grid */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "clamp(72px, 10vw, 140px) 100%",
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_90%_at_78%_0%,rgba(51,99,224,0.18),transparent_60%)]"
-      />
-
-      <Container className="relative pt-14 pb-0 md:pt-20 lg:pt-24">
-        <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* ---- Copy ---- */}
-          <div className="lg:col-span-7 lg:pb-16">
+    <section className="bg-[#f7f6f0] text-[#172333]">
+      <Container className="pt-12 pb-0 md:pt-16 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7 lg:pb-12">
             <Reveal>
-              <p className="kicker text-accent-300">
-                <span aria-hidden className="mr-3 inline-block h-px w-8 bg-current align-middle" />
-                Technology Education · Bareilly, Uttar Pradesh
+              <p className="kicker flex items-center gap-3 text-[#53677b]">
+                <span aria-hidden className="inline-block h-px w-8 bg-[#53677b]" />
+                E-School Bareilly · Technology education
               </p>
             </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="mt-5 font-heading text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.03em] text-ivory-50 sm:text-6xl lg:text-[4.1rem]">
-                Building Skills for a World That{" "}
-                <span className="text-accent-300">Never Stops Evolving.</span>
+
+            <Reveal delay={0.06}>
+              <h1 className="mt-6 max-w-[780px] font-heading text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.045em] text-[#142235] sm:text-6xl lg:text-[4.45rem]">
+                Strong foundations.
+                <span className="block text-[#315fc4]">New ways to think,</span>
+                build and create.
               </h1>
             </Reveal>
-            <Reveal delay={0.16}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy-200">
-                E-School is an established technology training institute and
-                software development organisation. For years we have taught
-                programming, web, mobile and cloud skills in Bareilly — and
-                now we are opening our next chapter: the E-School AI Academy,
-                a dedicated AI education division.
+
+            <Reveal delay={0.12}>
+              <p className="mt-7 max-w-[600px] text-[1.05rem] leading-[1.8] text-[#526174] sm:text-lg">
+                Learn programming and software development with practical,
+                instructor-led training. And through the E-School AI Academy,
+                learn to apply artificial intelligence to coding, research,
+                design, content and real-world workflows.
               </p>
             </Reveal>
-            <Reveal delay={0.24} className="mt-9 flex flex-wrap items-center gap-3">
+
+            <Reveal delay={0.18} className="mt-8 flex flex-wrap items-center gap-3">
               <Button href="/academics" size="lg" withArrow>
-                Explore Our Programmes
+                Explore Technical Programmes
               </Button>
-              <Button href="/ai-academy" variant="onDark" size="lg">
-                Discover AI Academy
+              <Button href="/ai-academy" variant="secondary" size="lg" withArrow>
+                Explore AI Academy
               </Button>
+            </Reveal>
+
+            <Reveal delay={0.24} className="mt-12 border-t border-[#d9dedf] pt-5">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.17em] text-[#738091]">
+                Three connected areas of work
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                <div className="border-l-2 border-[#315fc4] pl-3">
+                  <p className="font-heading text-sm font-semibold text-[#172333]">Technical education</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#687586]">Programming · Web · Mobile · Cloud</p>
+                </div>
+                <div className="border-l-2 border-[#91ad32] pl-3">
+                  <p className="font-heading text-sm font-semibold text-[#172333]">AI Academy</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#687586]">Learn · Apply · Build with AI</p>
+                </div>
+                <div className="border-l-2 border-[#aab2bc] pl-3">
+                  <p className="font-heading text-sm font-semibold text-[#172333]">Software development</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#687586]">Practical software and applications</p>
+                </div>
+              </div>
             </Reveal>
           </div>
 
-          {/* ---- Visual ---- */}
-          <div className="relative lg:col-span-5 lg:pb-16">
-            <Reveal delay={0.2} className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-tile border border-white/15">
+          <div className="lg:col-span-5">
+            <Reveal delay={0.14} className="relative">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dfdc]">
                 <Image
                   src="/images/home/classroom-training.jpg"
-                  alt="Students learning in the E-School computer training lab, working at desktop systems with instructors present"
+                  alt="Students learning together in the E-School computer training lab"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover saturate-[0.88]"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
                 />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-navy-975/70 via-navy-975/20 to-navy-975/10"
-                />
-              </div>
-              {/* Overlapping inset — asymmetric editorial composition */}
-              <div className="absolute -bottom-8 -right-4 hidden w-[38%] border-4 border-navy-975 shadow-lift sm:block md:-right-6">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-tile">
-                  <Image
-                    src="/images/home/coding-screen.png"
-                    alt="Close-up of code being written in a dark editor during practice sessions"
-                    fill
-                    sizes="18vw"
-                    className="object-cover brightness-[1.12]"
-                  />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101d2c]/65 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
+                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-white/75">
+                    Learning through practice
+                  </p>
+                  <p className="mt-2 max-w-xs font-heading text-2xl font-semibold leading-tight text-white sm:text-[1.75rem]">
+                    Understand the work. Then learn to do it.
+                  </p>
                 </div>
               </div>
-              <p className="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-navy-400 lg:pr-[46%]">
-                Training lab · practice-based learning
-              </p>
-            </Reveal>
-          </div>
-        </div>
 
-        {/* ---- Trust row ---- */}
-        <div className="border-t border-white/10">
-          <div className="grid gap-6 py-7 sm:grid-cols-3 lg:py-8">
-            {trustRow.map((item, i) => (
-              <Reveal key={item.title} delay={0.08 * i} className="flex items-start gap-3.5">
-                <item.icon aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-300" />
+              <a
+                href="/ai-academy"
+                className="group relative mt-4 flex items-center justify-between gap-5 border border-[#d9dedf] bg-white px-5 py-5 transition-colors hover:border-[#91ad32] sm:px-6"
+              >
                 <div>
-                  <p className="font-heading text-[0.92rem] font-semibold text-ivory-50">
-                    {item.title}
+                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.17em] text-[#718044]">
+                    A new learning division
                   </p>
-                  <p className="mt-1 text-[0.82rem] leading-snug text-navy-300">
-                    {item.text}
+                  <p className="mt-1 font-heading text-xl font-semibold tracking-tight text-[#172333]">
+                    E-School AI Academy
+                  </p>
+                  <p className="mt-1 text-sm text-[#647183]">
+                    From using AI tools to building with AI.
                   </p>
                 </div>
-              </Reveal>
-            ))}
+                <span className="grid size-11 shrink-0 place-items-center border border-[#d9dedf] text-[#172333] transition-all group-hover:border-[#91ad32] group-hover:bg-[#eef2df]">
+                  <ArrowUpRight aria-hidden className="size-5" />
+                </span>
+              </a>
+            </Reveal>
           </div>
         </div>
       </Container>
