@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Compass, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Compass, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
