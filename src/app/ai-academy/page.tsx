@@ -1,18 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Code2,
-  FlaskConical,
-  Palette,
-  Video,
-  Bot,
-  Briefcase,
-  Sparkles,
-  Users,
-  Wrench,
-  FolderGit2,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, Bot, Code2, Compass, FlaskConical, Palette, Video, Workflow } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
@@ -25,391 +13,190 @@ import { aiCourses } from "@/data/ai-courses";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "E-School AI Academy — Dedicated AI Education Division",
+  title: "E-School AI Academy — Practical AI Education in Bareilly",
   description:
-    "The E-School AI Academy is a dedicated AI education division in Bareilly with separate classes and dedicated faculty — practical AI skills for coding, research, design, video and content creation, and automation with agents.",
+    "Explore E-School AI Academy, a dedicated learning division with separate classes and teachers for practical AI across coding, research, design, content and automation.",
   path: "/ai-academy",
 });
 
-const whyLearnAi = [
-  {
-    icon: Code2,
-    title: "AI is changing programming",
-    text: "AI assistants now write, explain, test and debug code — developers who command them work at a different pace.",
-  },
-  {
-    icon: FlaskConical,
-    title: "AI is changing research",
-    text: "Gathering, summarising and cross-checking information — the mechanical half of study — is being transformed.",
-  },
-  {
-    icon: Palette,
-    title: "AI is changing design",
-    text: "Concepting, iterating and producing visual assets at a speed manual workflows cannot match.",
-  },
-  {
-    icon: Video,
-    title: "AI is changing content",
-    text: "Scripts, voice, editing and packaging for video and written media now run through AI-accelerated pipelines.",
-  },
-  {
-    icon: Bot,
-    title: "AI is changing automation",
-    text: "Chatbots and agents are beginning to handle multi-step, tool-using work under human oversight.",
-  },
-  {
-    icon: Briefcase,
-    title: "AI is changing every career",
-    text: "Business productivity, analysis and communication — in every sector — increasingly assume AI fluency.",
-  },
-];
-
-const practicePrinciples = [
-  {
-    icon: Users,
-    title: "Dedicated AI faculty",
-    text: "The AI Academy is staffed by its own dedicated teachers — separate classes, separate division, same E-School quality bar.",
-  },
-  {
-    icon: Wrench,
-    title: "Guided tool labs",
-    text: "Sessions run inside real AI tools — prompting, verifying, iterating — with structured feedback, not passive demos.",
-  },
-  {
-    icon: FolderGit2,
-    title: "Applied capstones",
-    text: "Each programme closes with a documented, real-world AI workflow or build a student can defend in an interview.",
-  },
-];
-
-const toolLandscape = [
-  { group: "Conversational AI", items: ["Leading chat assistants", "Research-capable models", "Comparison across providers"] },
-  { group: "Creative tools", items: ["Image generation platforms", "AI design assistants", "Video and audio pipelines"] },
-  { group: "Developer tools", items: ["AI code assistants", "AI testing and review workflows", "AI-assisted debugging"] },
-  { group: "Automation", items: ["Workflow automation platforms", "Chatbot frameworks", "Agent orchestration patterns"] },
+const disciplines = [
+  { icon: Code2, number: "01", title: "Build with AI", text: "Use AI as a capable programming partner: understand generated code, debug it and make sound technical decisions." },
+  { icon: FlaskConical, number: "02", title: "Research with AI", text: "Find, compare and organise information while checking sources and keeping your own judgement in the work." },
+  { icon: Palette, number: "03", title: "Create with AI", text: "Explore visual ideas, design assets and creative workflows without losing sight of craft and direction." },
+  { icon: Video, number: "04", title: "Produce with AI", text: "Bring research, scripting, editing and publishing together in more efficient content workflows." },
+  { icon: Workflow, number: "05", title: "Automate with AI", text: "Connect tools and tasks, and understand how chatbots and agents can support real processes." },
 ];
 
 export default function AiAcademyPage() {
   return (
     <>
-      {/* ------------------------------ Hero ------------------------------ */}
       <header className="relative overflow-hidden bg-navy-975 text-ivory-100">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_100%_at_80%_0%,rgba(181,221,69,0.13),transparent_60%)]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.5]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px)",
-            backgroundSize: "clamp(72px, 10vw, 140px) 100%",
-          }}
-        />
-        <Container className="relative pt-10 pb-14 md:pt-14 md:pb-20">
+        <Container className="relative pt-9 pb-16 md:pt-12 md:pb-24">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "AI Academy" }]} tone="dark" />
-          <div className="mt-8 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+          <div className="mt-12 grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-8">
               <Reveal>
-                <p className="kicker text-lime-400">
-                  <span aria-hidden className="mr-3 inline-block h-px w-8 bg-current align-middle" />
-                  E-School AI Academy · A Dedicated Division
-                </p>
+                <p className="kicker text-lime-400">E-School · A dedicated learning division</p>
               </Reveal>
               <Reveal delay={0.08}>
-                <h1 className="mt-4 font-heading text-[2.3rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ivory-50 sm:text-5xl lg:text-[3.55rem]">
-                  The Next Chapter of Learning{" "}
-                  <span className="text-lime-400">Starts with AI.</span>
+                <h1 className="mt-6 max-w-4xl font-heading text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ivory-50 sm:text-6xl lg:text-[5.2rem]">
+                  Learn to work<br />with <span className="text-lime-400">intelligence.</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-200">
-                  E-School&apos;s AI Academy is a dedicated AI education
-                  division — separate classes, dedicated teachers — teaching
-                  students to use AI tools effectively across coding,
-                  research, design, content creation, business productivity
-                  and automation.
+                <p className="mt-7 max-w-2xl text-lg leading-relaxed text-navy-200 md:text-xl">
+                  A dedicated AI learning division from E-School. Separate classes and dedicated teachers help students explore how AI can be applied to coding, research, design, content creation and automation.
                 </p>
               </Reveal>
-              <Reveal delay={0.24} className="mt-9 flex flex-wrap gap-3">
-                <Button href="#programmes" variant="lime" size="lg" withArrow>
-                  Explore AI Programmes
-                </Button>
-                <Button href="/contact" variant="onDark" size="lg">
-                  Enquire About Admission
-                </Button>
-              </Reveal>
-              <Reveal delay={0.3} className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/10 pt-6 text-[0.8rem] text-navy-300">
-                <span className="flex items-center gap-2">
-                  <Sparkles aria-hidden className="size-4 text-lime-400" /> Separate classes
-                </span>
-                <span className="flex items-center gap-2">
-                  <Sparkles aria-hidden className="size-4 text-lime-400" /> Dedicated faculty
-                </span>
-                <span className="flex items-center gap-2">
-                  <Sparkles aria-hidden className="size-4 text-lime-400" /> Practice-first method
-                </span>
+              <Reveal delay={0.22} className="mt-9 flex flex-wrap gap-3">
+                <Button href="#programmes" variant="lime" size="lg" withArrow>Explore the programmes</Button>
+                <Button href="/contact" variant="onDark" size="lg">Talk to the Academy</Button>
               </Reveal>
             </div>
-            <div className="lg:col-span-5">
-              <Reveal delay={0.15}>
-                <div className="relative overflow-hidden rounded-tile border border-lime-400/25">
-                  <div className="relative aspect-[1344/768]">
-                    <Image
-                      src="/images/ai-academy/ai-network-abstract.png"
-                      alt="Abstract network visual representing the E-School AI Academy's dedicated AI education identity"
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 42vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="absolute bottom-3 left-3 rounded-edge bg-navy-975/80 px-3 py-1.5 text-[0.68rem] uppercase tracking-[0.14em] text-lime-300 backdrop-blur-sm">
-                    Division identity visual
+            <div className="lg:col-span-4 lg:pb-2">
+              <Reveal delay={0.18}>
+                <div className="border-l border-lime-400/50 pl-6">
+                  <p className="font-heading text-5xl font-semibold tracking-tight text-lime-400">AI</p>
+                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-navy-300">
+                    Not a replacement for fundamentals. A new set of tools, methods and ways to solve problems.
                   </p>
+                  <div className="mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-navy-400">
+                    <span className="h-px w-8 bg-lime-400" /> The E-School approach
+                  </div>
                 </div>
               </Reveal>
             </div>
+          </div>
+          <div className="mt-16 grid gap-8 border-t border-white/15 pt-6 sm:grid-cols-3">
+            <div><p className="text-xs uppercase tracking-[0.15em] text-navy-400">01 / Structure</p><p className="mt-2 text-sm text-ivory-100">A separate AI education division</p></div>
+            <div><p className="text-xs uppercase tracking-[0.15em] text-navy-400">02 / Teaching</p><p className="mt-2 text-sm text-ivory-100">Dedicated teachers and classes</p></div>
+            <div><p className="text-xs uppercase tracking-[0.15em] text-navy-400">03 / Application</p><p className="mt-2 text-sm text-ivory-100">Practical use across different fields</p></div>
           </div>
         </Container>
       </header>
 
-      {/* ------------------------------ Why learn AI ------------------------------ */}
       <Section>
-        <SectionHeading
-          kicker="Why Learn AI"
-          title="AI is not one subject. It is the new baseline for every one."
-          lead="Whatever field a student enters — development, research, design, media, business — the people who thrive will be those who command AI tools with judgement. That fluency is learnable, and it is what this Academy teaches."
-        />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {whyLearnAi.map((item, i) => (
-            <Reveal key={item.title} delay={0.05 * i}>
-              <div className="h-full border border-navy-200/70 bg-ivory-50 p-7">
-                <item.icon aria-hidden className="size-6 text-lime-600" />
-                <h3 className="mt-4 font-heading text-[1.05rem] font-semibold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[0.9rem] leading-relaxed text-navy-600">
-                  {item.text}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* ------------------------------ Programmes ------------------------------ */}
-      <Section tone="navy" id="programmes" ariaLabel="AI Academy programmes">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            tone="dark"
-            lime
-            kicker="What Students Will Learn"
-            title="Six programmes, one progressive path."
-            lead="From AI Fundamentals to automation and agents — each programme is a focused, practical track. Together they form a complete AI fluency."
-          />
-        </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {aiCourses.map((course, i) => (
-            <Reveal key={course.slug} delay={0.05 * i}>
-              <Link
-                href={`/ai-academy/${course.slug}`}
-                className="group flex h-full flex-col border border-white/10 p-7 transition-colors duration-300 hover:border-lime-400/50 hover:bg-white/[0.03]"
-              >
-                <span className="font-heading text-[1.8rem] font-bold text-lime-400/40 transition-colors group-hover:text-lime-400/70">
-                  {course.number}
-                </span>
-                <h3 className="mt-3 font-heading text-[1.15rem] font-semibold text-ivory-50 group-hover:text-lime-200">
-                  {course.title}
-                </h3>
-                <p className="mt-2 flex-1 text-[0.88rem] leading-relaxed text-navy-300">
-                  {course.summary}
-                </p>
-                <span className="mt-5 flex items-center gap-2 text-[0.82rem] font-semibold text-lime-300">
-                  View programme
-                  <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-        <InfoNote toneDark className="mt-8" title="Proposed programme areas">
-          These six areas are the AI Academy&apos;s proposed programme
-          structure. Final curriculum, schedule and faculty allocation are
-          confirmed by E-School management before each programme opens — no
-          fees, durations or certifications are published until then.
-        </InfoNote>
-      </Section>
-
-      {/* ------------------------------ Faculty & approach ------------------------------ */}
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal delay={0.12}>
-              <div className="relative aspect-[8/5] overflow-hidden rounded-tile border border-lime-600/30">
-                <Image
-                  src="/images/ai-academy/ai-classroom.svg"
-                  alt="Placeholder for an E-School AI Academy class photograph — dedicated classes with dedicated faculty"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-6">
-            <SectionHeading
-              lime
-              kicker="Dedicated Faculty · Practical Approach"
-              title="Separate classes. Dedicated teachers. Real tools from day one."
-              lead="The AI Academy is not an add-on to existing technical courses — it is its own division. Its teachers are dedicated to it, and its method is laboratory-based: guided tool work, verification discipline and reviewed builds."
-            />
-            <div className="mt-8 space-y-6">
-              {practicePrinciples.map((p, i) => (
-                <Reveal key={p.title} delay={0.06 * i} className="flex items-start gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-edge border border-lime-600/40 bg-lime-400/10">
-                    <p.icon aria-hidden className="size-5 text-lime-600" />
-                  </span>
-                  <div>
-                    <p className="font-heading text-[1rem] font-semibold text-navy-900">{p.title}</p>
-                    <p className="mt-1 max-w-md text-[0.9rem] leading-relaxed text-navy-600">{p.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <InfoNote className="mt-8">
-              AI faculty profiles are announced with the division&apos;s
-              launch; names, credentials and photographs are published only
-              with each teacher&apos;s permission.
-            </InfoNote>
-          </div>
-        </div>
-      </Section>
-
-      {/* ------------------------------ Tools & technologies ------------------------------ */}
-      <Section tone="ivoryAlt">
-        <SectionHeading
-          kicker="Tools & Technologies"
-          title="What students actually work with."
-          lead="The Academy teaches tools, not brand loyalty — platforms are chosen for learning value and are taught transferably, so skills survive the next product cycle."
-        />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {toolLandscape.map((group, i) => (
-            <Reveal key={group.group} delay={0.05 * i}>
-              <div className="h-full border border-navy-200/70 bg-ivory-50 p-6">
-                <p className="kicker text-lime-700">{group.group}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[0.88rem] leading-relaxed text-navy-600">
-                      <span aria-hidden className="mt-2 size-1 shrink-0 bg-lime-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* ------------------------------ Student projects ------------------------------ */}
-      <Section tone="navyDeep" ariaLabel="AI student projects">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHeading
-              tone="dark"
-              lime
-              kicker="Student Projects"
-              title="AI students finish with work, not just certificates."
-              lead="AI Academy programmes close with documented capstones — grounded chatbots, verified research briefings, automation pipelines, content systems — collected in our project showcase alongside the institute's technical work."
-            />
-            <Reveal delay={0.16} className="mt-8">
-              <Button href="/projects" variant="onDark" withArrow>
-                Browse the Project Showcase
-              </Button>
-            </Reveal>
-          </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <Reveal delay={0.12}>
-              <Link
-                href="/projects"
-                className="group block border border-white/10 transition-colors hover:border-lime-400/50"
-              >
-                <Image
-                  src="/images/projects/project-ai-experiment.svg"
-                  alt="Placeholder artwork for AI student experiment projects"
-                  width={960}
-                  height={600}
-                  sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="w-full"
-                />
-                <div className="flex items-center justify-between p-5">
-                  <div>
-                    <p className="text-[0.7rem] uppercase tracking-[0.14em] text-lime-400">AI Experiment</p>
-                    <p className="mt-1 font-heading text-[0.95rem] font-semibold text-ivory-50">
-                      Document chatbot & study automation — example work
-                    </p>
-                  </div>
-                  <ArrowRight aria-hidden className="size-5 text-lime-300 transition-transform group-hover:translate-x-1" />
+            <Reveal>
+              <p className="kicker text-lime-700">A new kind of literacy</p>
+              <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight text-navy-950 sm:text-4xl">
+                AI is a toolset.<br />Knowing how to use it is a skill.
+              </h2>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-7">
+            <Reveal delay={0.1}>
+              <p className="text-lg leading-relaxed text-navy-700">
+                Artificial intelligence is moving into everyday work: writing and reviewing code, exploring ideas, analysing information, producing media and connecting digital tasks. The value is not simply knowing which tool to open. It is learning how to ask better questions, assess the result and decide what should happen next.
+              </p>
+              <p className="mt-5 text-base leading-relaxed text-navy-600">
+                That is the focus of E-School AI Academy: practical learning with human judgement at the centre.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+        <div className="mt-16 divide-y divide-navy-200 border-y border-navy-200">
+          {disciplines.map((item, i) => (
+            <Reveal key={item.number} delay={0.04 * i}>
+              <div className="grid gap-4 py-7 md:grid-cols-12 md:items-center md:gap-8">
+                <div className="flex items-center gap-4 md:col-span-2">
+                  <span className="font-heading text-sm text-lime-700">{item.number}</span>
+                  <item.icon aria-hidden className="size-5 text-navy-500" />
                 </div>
+                <h3 className="font-heading text-xl font-semibold text-navy-900 md:col-span-3">{item.title}</h3>
+                <p className="max-w-2xl text-sm leading-relaxed text-navy-600 md:col-span-7">{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="navy" id="programmes" ariaLabel="AI Academy programmes">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <SectionHeading tone="dark" lime kicker="The programme catalogue" title="Six ways into practical AI." lead="Explore the proposed learning areas. Each programme focuses on a different application of AI, from first principles to building connected tools and workflows." />
+          </div>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <p className="max-w-sm text-sm leading-relaxed text-navy-300">Choose a subject to see its learning focus, practice areas and who it may suit.</p>
+          </div>
+        </div>
+        <div className="mt-12 border-t border-white/15">
+          {aiCourses.map((course, i) => (
+            <Reveal key={course.slug} delay={0.035 * i}>
+              <Link href={`/ai-academy/${course.slug}`} className="group grid gap-3 border-b border-white/15 py-7 transition-colors hover:bg-white/[0.035] md:grid-cols-12 md:items-center md:gap-6 md:px-4">
+                <span className="font-heading text-sm text-lime-400 md:col-span-1">{course.number}</span>
+                <div className="md:col-span-4">
+                  <h3 className="font-heading text-xl font-semibold text-ivory-50 transition-colors group-hover:text-lime-200">{course.title}</h3>
+                  <p className="mt-1 text-sm text-navy-400">{course.tagline}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-navy-300 md:col-span-6">{course.summary}</p>
+                <span className="flex items-center gap-2 text-sm font-semibold text-lime-300 md:col-span-1 md:justify-end">View <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" /></span>
               </Link>
+            </Reveal>
+          ))}
+        </div>
+        <InfoNote toneDark className="mt-8" title="Programme information">
+          These are proposed programme areas. Final curriculum, schedules, fees, duration, certification and enrolment availability must be confirmed by E-School management before publication.
+        </InfoNote>
+      </Section>
+
+      <Section tone="ivoryAlt">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <Reveal>
+              <div className="relative aspect-[5/4] overflow-hidden border border-navy-200 bg-navy-900">
+                <Image src="/images/ai-academy/ai-classroom.svg" alt="Placeholder for a real photograph of an E-School AI Academy classroom" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <span className="absolute bottom-4 left-4 bg-navy-975 px-3 py-2 text-[0.65rem] uppercase tracking-[0.14em] text-lime-300">Classroom photograph · Placeholder</span>
+              </div>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-6">
+            <Reveal delay={0.08}>
+              <p className="kicker text-lime-700">How the Academy is organised</p>
+              <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight text-navy-950 sm:text-4xl">Its own classes.<br />Its own teaching focus.</h2>
+              <p className="mt-6 text-base leading-relaxed text-navy-600">
+                AI Academy is a distinct E-School division, not a renamed section of the existing technical course catalogue. Students who choose an AI programme learn in dedicated classes with dedicated teachers.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-navy-600">
+                The emphasis is on understanding the tools, applying them to useful tasks and checking the quality of what they produce.
+              </p>
+              <div className="mt-8 border-l-2 border-lime-500 pl-5">
+                <p className="font-heading text-lg font-semibold text-navy-900">Strong fundamentals. Useful tools. Human judgement.</p>
+                <p className="mt-2 text-sm text-navy-600">The principles behind the learning experience.</p>
+              </div>
             </Reveal>
           </div>
         </div>
       </Section>
 
-      {/* ------------------------------ Course structure ------------------------------ */}
       <Section>
-        <SectionHeading
-          kicker="Course Structure"
-          title="How AI Academy programmes are structured."
-        />
-        <div className="mt-12 grid gap-5 lg:grid-cols-4">
-          {[
-            {
-              step: "01",
-              title: "Concept sessions",
-              text: "How the AI capability works — models, limits, verification — taught with live demonstrations.",
-            },
-            {
-              step: "02",
-              title: "Guided labs",
-              text: "Hands-on tool sessions where students drive the AI themselves under faculty supervision.",
-            },
-            {
-              step: "03",
-              title: "Reviewed builds",
-              text: "Structured exercises and mini-projects reviewed with individual feedback.",
-            },
-            {
-              step: "04",
-              title: "Documented capstone",
-              text: "A real-world AI workflow or build the student presents and defends — portfolio-ready.",
-            },
-          ].map((s, i) => (
-            <Reveal key={s.step} delay={0.05 * i}>
-              <div className="h-full border-t-2 border-navy-200 pt-5">
-                <p className="kicker text-accent-600">{s.step}</p>
-                <h3 className="mt-2 font-heading text-[1.02rem] font-semibold text-navy-900">{s.title}</h3>
-                <p className="mt-2 text-[0.88rem] leading-relaxed text-navy-600">{s.text}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading kicker="Part of E-School" title="Two learning divisions. One institute." lead="The AI Academy complements E-School's existing technical education; it does not replace or rename those programmes." />
+          </div>
+          <div className="grid gap-px bg-navy-200 sm:grid-cols-2 lg:col-span-7">
+            <div className="bg-ivory-50 p-7 md:p-8">
+              <p className="kicker text-navy-500">E-School Academics</p>
+              <h3 className="mt-4 font-heading text-2xl font-semibold text-navy-950">Technical foundations</h3>
+              <p className="mt-3 text-sm leading-relaxed text-navy-600">Programming, web and mobile development, computer science and cloud technologies.</p>
+              <Link href="/academics" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-lime-700">Explore Academics <ArrowRight aria-hidden className="size-4" /></Link>
+            </div>
+            <div className="bg-navy-975 p-7 text-ivory-50 md:p-8">
+              <p className="kicker text-lime-400">E-School AI Academy</p>
+              <h3 className="mt-4 font-heading text-2xl font-semibold">Applied AI skills</h3>
+              <p className="mt-3 text-sm leading-relaxed text-navy-300">AI for coding, research, design, content, automation and building AI-powered applications.</p>
+              <a href="#programmes" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-lime-300 hover:text-lime-200">Explore AI programmes <ArrowDownRight aria-hidden className="size-4" /></a>
+            </div>
+          </div>
         </div>
-        <InfoNote className="mt-10" tone="note">
-          Advanced AI application development — including production chatbot
-          and AI agent building — is included as a guided extension within
-          AI Automation &amp; Agents, subject to final curriculum
-          confirmation by management.
-        </InfoNote>
       </Section>
 
       <CTASection
         lime
-        kicker="AI Academy Enquiry"
-        title="Ask about the AI Academy."
-        lead="Whether you're a student, a working professional or a business owner — tell us what you want AI to do for you, and we'll map the right programme and batch."
+        kicker="E-School AI Academy"
+        title="Find the right place to begin."
+        lead="Tell us what you want to learn or build with AI. The E-School team can share the latest programme and enrolment information."
         primaryCta={{ label: "Enquire About AI Academy", href: "/contact" }}
         secondaryCta={{ label: "Explore Technical Academics", href: "/academics" }}
       />
