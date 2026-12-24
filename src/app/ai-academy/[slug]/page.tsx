@@ -190,36 +190,52 @@ export default async function AiCoursePage({ params }: Params) {
 
 type ResearchCourse = NonNullable<ReturnType<typeof getAiCourse>>;
 
-function ResearchDesk() {
-  const docs = [
-    ["JOURNAL ARTICLE", "Green space and mental health", "Peer reviewed · 2023"],
-    ["RESEARCH REPORT", "Urban nature & young people", "Institutional · 2022"],
-    ["OPEN DATA", "City wellbeing indicators", "Dataset · 2024"],
-  ];
+function ResearchEvidenceMap() {
   return (
-    <div className="mx-auto w-full max-w-[620px] border border-white/15 bg-[#f2f0e7] text-navy-950 shadow-2xl">
-      <div className="flex items-center justify-between border-b border-navy-200 px-5 py-3">
-        <span className="text-[9px] font-bold uppercase tracking-[.18em]">Research workspace / field note 001</span>
-        <span className="size-2 rounded-full bg-lime-600" />
-      </div>
-      <div className="grid sm:grid-cols-2">
-        <div className="border-b border-navy-200 p-5 sm:border-b-0 sm:border-r">
-          <p className="text-[9px] font-bold tracking-[.16em] text-navy-500">01 — RESEARCH QUESTION</p>
-          <h3 className="mt-3 font-heading text-2xl leading-tight">How does urban green space affect student wellbeing?</h3>
-          <p className="mt-7 text-[9px] font-bold tracking-[.16em] text-navy-500">SOURCE COLLECTION</p>
-          <div className="mt-3 space-y-2">
-            {docs.map((d, i) => <div key={d[1]} className="flex gap-3 border border-navy-200 bg-white/70 p-3"><span className="font-heading text-lg text-lime-700">0{i + 1}</span><div><p className="text-[8px] font-bold tracking-widest text-navy-400">{d[0]}</p><p className="mt-1 text-[11px] font-semibold">{d[1]}</p><p className="mt-1 text-[9px] text-navy-500">{d[2]}</p></div></div>)}
+    <div className="relative mx-auto w-full max-w-[650px] py-5 sm:py-8">
+      <div className="absolute -right-2 top-0 h-40 w-40 rounded-full bg-lime-300/10 blur-3xl" aria-hidden />
+      <div className="relative border border-white/15 bg-[#e9e6dc] p-4 text-navy-950 shadow-2xl sm:p-6">
+        <div className="flex items-center justify-between border-b border-navy-300 pb-3">
+          <p className="text-[9px] font-bold uppercase tracking-[.18em] text-navy-600">A visual guide to research</p>
+          <p className="font-heading text-sm italic text-lime-800">Field study / 01</p>
+        </div>
+        <div className="relative mt-5 min-h-[350px] sm:min-h-[390px]">
+          <svg aria-hidden="true" viewBox="0 0 600 360" className="absolute inset-0 h-full w-full" fill="none">
+            <path d="M300 178 L125 74 M300 178 L480 75 M300 178 L110 286 M300 178 L488 286" stroke="#82906c" strokeWidth="1.5" strokeDasharray="4 5"/>
+            <circle cx="300" cy="178" r="88" stroke="#a6b28d" strokeWidth="1" strokeDasharray="3 5"/>
+            <circle cx="300" cy="178" r="66" stroke="#a6b28d" strokeWidth="1"/>
+            <path d="M125 74 L151 74 M480 75 L453 75 M110 286 L140 286 M488 286 L460 286" stroke="#82906c" strokeWidth="2"/>
+          </svg>
+          <div className="absolute left-1/2 top-1/2 z-10 flex size-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-lime-700/40 bg-navy-950 px-4 text-center text-ivory-50 shadow-xl sm:size-40">
+            <span className="text-[8px] font-bold uppercase tracking-[.2em] text-lime-300">Central question</span>
+            <span className="mt-2 font-heading text-lg leading-tight sm:text-xl">What does the evidence tell us?</span>
+          </div>
+          <div className="absolute left-0 top-0 w-[43%] border border-navy-300 bg-[#f8f6ef] p-3 shadow-md sm:p-4">
+            <p className="text-[8px] font-bold tracking-[.15em] text-lime-800">01 / DISCOVER</p>
+            <p className="mt-2 font-heading text-sm font-semibold leading-tight sm:text-base">Find the original material.</p>
+            <div className="mt-3 space-y-1.5"><div className="h-1 w-full bg-navy-200"/><div className="h-1 w-4/5 bg-navy-200"/><div className="h-1 w-2/3 bg-navy-200"/></div>
+          </div>
+          <div className="absolute right-0 top-0 w-[43%] border border-navy-300 bg-[#f8f6ef] p-3 shadow-md sm:p-4">
+            <p className="text-[8px] font-bold tracking-[.15em] text-lime-800">02 / VERIFY</p>
+            <p className="mt-2 font-heading text-sm font-semibold leading-tight sm:text-base">Check claims against sources.</p>
+            <div className="mt-3 flex gap-1.5"><span className="size-3 border border-lime-700 bg-lime-200"/><span className="size-3 border border-navy-300"/><span className="size-3 border border-navy-300"/></div>
+          </div>
+          <div className="absolute bottom-0 left-0 w-[43%] border border-navy-300 bg-[#f8f6ef] p-3 shadow-md sm:p-4">
+            <p className="text-[8px] font-bold tracking-[.15em] text-lime-800">03 / CONNECT</p>
+            <p className="mt-2 font-heading text-sm font-semibold leading-tight sm:text-base">Compare ideas and patterns.</p>
+            <div className="mt-3 flex items-end gap-1"><span className="h-3 w-4 bg-navy-300"/><span className="h-5 w-4 bg-lime-700/70"/><span className="h-7 w-4 bg-navy-400"/><span className="h-4 w-4 bg-navy-300"/></div>
+          </div>
+          <div className="absolute bottom-0 right-0 w-[43%] border border-navy-300 bg-[#f8f6ef] p-3 shadow-md sm:p-4">
+            <p className="text-[8px] font-bold tracking-[.15em] text-lime-800">04 / COMMUNICATE</p>
+            <p className="mt-2 font-heading text-sm font-semibold leading-tight sm:text-base">Present a reasoned conclusion.</p>
+            <div className="mt-3 flex items-center gap-2"><span className="h-5 w-5 border border-navy-300"/><span className="h-px flex-1 bg-navy-300"/><span className="size-2 rounded-full bg-lime-700"/></div>
           </div>
         </div>
-        <div className="bg-[#e8e6dc] p-5">
-          <p className="text-[9px] font-bold tracking-[.16em] text-navy-500">02 — EVIDENCE NOTES</p>
-          <div className="mt-3 border-l-2 border-lime-600 bg-white/80 p-3"><p className="text-[11px] font-semibold leading-relaxed">“Access to green environments is associated with improved reported wellbeing...”</p><p className="mt-2 text-[9px] text-navy-500">Extracted passage · Source 01</p></div>
-          <p className="mt-5 text-[9px] font-bold tracking-[.16em] text-navy-500">VERIFICATION STATUS</p>
-          <div className="mt-3 space-y-3 text-[10px] font-semibold"><p className="flex items-center gap-2"><span className="size-2 rounded-full bg-lime-600" /> Source identified</p><p className="flex items-center gap-2"><span className="size-2 rounded-full border border-amber-600" /> Cross-check required</p></div>
-          <p className="mt-6 border-t border-navy-300 pt-4 text-[9px] leading-relaxed text-navy-500">AI organises information. The researcher checks the source and decides what it means.</p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-navy-300 pt-3">
+          <span className="text-[8px] font-bold uppercase tracking-[.16em] text-navy-500">A connected process, not a one-click answer</span>
+          <span className="text-[9px] font-semibold text-lime-800">QUESTION → UNDERSTANDING</span>
         </div>
       </div>
-      <div className="border-t border-navy-200 bg-white/60 px-5 py-3 text-[9px] font-bold uppercase tracking-widest text-lime-800">Human judgement stays in the loop</div>
     </div>
   );
 }
@@ -246,12 +262,46 @@ function ResearchCoursePage({ course, others }: { course: ResearchCourse; others
         <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-[11px] text-navy-300"><Link href="/">Home</Link><span>/</span><Link href="/ai-academy">AI Academy</Link><span>/</span><span className="text-lime-300">{course.title}</span></nav>
         <div className="mt-12 grid items-center gap-14 lg:mt-16 lg:grid-cols-[.88fr_1.12fr]">
           <div><p className="kicker text-lime-300">AI ACADEMY / PROGRAMME 03</p><h1 className="mt-5 max-w-xl font-heading text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Research deeper.<br/><span className="text-lime-300">Think clearer.</span></h1><p className="mt-7 max-w-lg text-base leading-relaxed text-navy-200 sm:text-lg">{course.tagline} Learn to explore information, interrogate evidence and communicate what you discover—with your judgement at the centre.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex min-h-12 items-center gap-3 bg-lime-300 px-5 text-sm font-bold text-navy-950 hover:bg-lime-200">Enquire about this programme <ArrowRight className="size-4"/></Link><Link href="/ai-academy" className="inline-flex min-h-12 items-center border border-white/25 px-5 text-sm font-semibold">Explore all programmes</Link></div><div className="mt-10 flex flex-wrap gap-5 border-t border-white/15 pt-5 text-[9px] font-bold uppercase tracking-widest text-navy-300"><span>Dedicated AI division</span><span>Practical learning</span><span>Integrity-led</span></div></div>
-          <ResearchDesk />
+          <ResearchEvidenceMap />
         </div>
       </div>
     </header>
     <Section><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24"><div><p className="kicker text-lime-700">The purpose</p><h2 className="mt-4 max-w-sm font-heading text-3xl font-semibold leading-tight sm:text-4xl">AI can help you find the signal. You decide what it means.</h2></div><div className="space-y-5 text-base leading-[1.85] text-navy-600">{course.overview.map((p,i)=><p key={i}>{p}</p>)}</div></div></Section>
-    <Section tone="navyDeep"><div className="grid gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-20"><div><p className="kicker text-lime-300">01 / Skills and capabilities</p><h2 className="mt-4 max-w-md font-heading text-4xl font-semibold leading-tight text-ivory-50 sm:text-5xl">What you will learn.</h2><p className="mt-6 max-w-md text-sm leading-relaxed text-navy-200">A practical set of research habits—from the first question to a final, evidence-led piece of work.</p><div className="mt-10 border-l border-lime-400/60 pl-5"><p className="text-xs font-semibold text-ivory-100">The standard throughout</p><p className="mt-2 text-sm leading-relaxed text-navy-300">AI assists the process. It does not replace reading, reasoning, source checking or authorship.</p></div></div><div className="grid gap-0 sm:grid-cols-2 sm:border-l sm:border-t sm:border-white/15">{skills.map(([n,t,d])=><article key={n} className="border-b border-white/15 py-6 sm:border-r sm:border-t sm:border-white/15 sm:px-6 sm:py-7"><span className="text-xs font-bold text-lime-300">{n} / CAPABILITY</span><h3 className="mt-5 font-heading text-xl font-semibold text-ivory-50">{t}</h3><p className="mt-2 text-sm leading-relaxed text-navy-300">{d}</p><div aria-hidden className="mt-6 flex h-1.5 gap-1"><span className="w-1/3 bg-lime-300"/><span className="w-1/3 bg-white/15"/><span className="w-1/3 bg-white/15"/></div></article>)}</div></div></Section>
+    <Section tone="ivoryAlt">
+      <div className="grid gap-14 lg:grid-cols-[.82fr_1.18fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="kicker text-lime-700">01 / Skills and capabilities</p>
+          <h2 className="mt-5 max-w-md font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-navy-950 sm:text-5xl">What you will learn.</h2>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-navy-600">Good research is more than collecting information. It is knowing what to ask, what to trust and how to make sense of what you find.</p>
+          <div className="mt-10 border-y border-navy-200 py-6">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-navy-400">The researcher’s toolkit</p>
+            <div className="mt-5 flex items-center gap-2">
+              <span className="flex size-10 items-center justify-center border border-navy-300 font-heading text-lg text-lime-700">Q</span>
+              <span className="h-px flex-1 bg-navy-300" />
+              <span className="flex size-10 items-center justify-center border border-navy-300 font-heading text-lg text-lime-700">E</span>
+              <span className="h-px flex-1 bg-navy-300" />
+              <span className="flex size-10 items-center justify-center border border-navy-300 font-heading text-lg text-lime-700">I</span>
+            </div>
+            <div className="mt-2 flex justify-between text-[9px] font-bold uppercase tracking-widest text-navy-500"><span>Question</span><span>Evidence</span><span>Insight</span></div>
+          </div>
+          <p className="mt-6 max-w-sm text-xs leading-relaxed text-navy-500">AI can speed up parts of the work. Critical thinking, verification and authorship remain human responsibilities.</p>
+        </div>
+        <div className="border-t border-navy-300">
+          {skills.map(([n,t,d], i) => (
+            <article key={n} className="group grid gap-4 border-b border-navy-300 py-6 sm:grid-cols-[64px_1fr_110px] sm:items-center sm:gap-6 sm:py-7">
+              <span className="font-heading text-3xl font-semibold tracking-tight text-lime-700/80 transition-colors group-hover:text-lime-700">{n}</span>
+              <div>
+                <h3 className="font-heading text-xl font-semibold tracking-tight text-navy-950 sm:text-2xl">{t}</h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-navy-600">{d}</p>
+              </div>
+              <div aria-hidden className="hidden h-14 items-end justify-end gap-1.5 border-l border-navy-200 pl-5 sm:flex">
+                {Array.from({length: 5}, (_, j) => <span key={j} className={"w-2 bg-lime-700/70 transition-all group-hover:bg-lime-600 " + (j <= i % 5 ? "h-10" : "h-3")} />)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Section>
     <Section tone="ivoryAlt"><div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr] lg:gap-20"><div><p className="kicker text-lime-700">02 / From source to understanding</p><h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">Research is a process, not a prompt.</h2><p className="mt-5 text-sm leading-relaxed text-navy-600">Move carefully through each stage, keeping a clear line between what a source says, what AI suggests and what the evidence supports.</p></div><div className="border-y border-navy-300">{stages.map(([n,t,d])=><div key={n} className="grid gap-3 border-b border-navy-200 py-6 last:border-0 sm:grid-cols-[70px_1fr_1.15fr] sm:items-center sm:gap-6"><span className="font-heading text-3xl font-semibold text-lime-700">{n}</span><h3 className="text-lg font-semibold text-navy-950">{t}</h3><p className="text-sm leading-relaxed text-navy-600">{d}</p></div>)}</div></div></Section>
     <Section><div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20"><div><p className="kicker text-lime-700">03 / Practical learning</p><h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">Work with real material. Leave with a point of view.</h2><p className="mt-5 text-sm leading-relaxed text-navy-600">Short exercises build towards a complete research briefing. The emphasis is on transparent reasoning and verifiable evidence—not simply producing more text.</p></div><div className="border-y border-navy-200">{course.practice.map((item,i)=><div key={item} className="grid gap-3 border-b border-navy-200 py-5 last:border-0 sm:grid-cols-[60px_1fr]"><span className="text-xs font-bold tracking-widest text-lime-700">LAB 0{i+1}</span><p className="text-sm leading-relaxed text-navy-700">{item}</p></div>)}</div></div></Section>
     <Section tone="ivoryAlt"><div className="grid gap-10 lg:grid-cols-[1fr_.8fr]"><div><p className="kicker text-lime-700">04 / Research integrity</p><h2 className="mt-4 max-w-xl font-heading text-3xl font-semibold leading-tight sm:text-4xl">Use AI openly. Cite carefully. Own your conclusions.</h2><p className="mt-5 max-w-2xl text-sm leading-relaxed text-navy-600">AI summaries and references are starting points, not proof. Students learn to return to original material, check quotations and citations, distinguish evidence from interpretation, and take responsibility for the final work.</p></div><aside className="border border-navy-200 bg-ivory-50 p-6 sm:p-8"><p className="text-[10px] font-bold uppercase tracking-widest text-lime-700">A principle to carry forward</p><p className="mt-4 font-heading text-2xl font-semibold leading-snug text-navy-950">“If you cannot trace a claim, you cannot rely on it.”</p><p className="mt-4 text-xs leading-relaxed text-navy-500">A learning principle—not a substitute for the citation rules of a student's institution.</p></aside></div></Section>
