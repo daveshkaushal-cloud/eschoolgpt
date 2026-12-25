@@ -1,138 +1,54 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/ui/PageHero";
+import { ArrowUpRight, ArrowRight, ExternalLink, Layers3, Smartphone, Boxes, Sparkles, MoveUpRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { InfoNote } from "@/components/ui/InfoNote";
-import { Tag } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
+import { InfoNote } from "@/components/ui/InfoNote";
 import { projects, projectCategories } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
 
-const tileImages: Record<string, string> = {
-  "Web Application": "/images/projects/project-web-app.svg",
-  "Mobile Application": "/images/projects/project-mobile-app.svg",
-  "Software Project": "/images/projects/project-software.svg",
-  "AI Experiment": "/images/projects/project-ai-experiment.svg",
-};
+export const metadata=pageMetadata({title:"Projects & Work — E-School",description:"Explore illustrative examples of web applications, mobile products, software systems and practical AI experiments.",path:"/projects"});
 
-export const metadata = pageMetadata({
-  title: "Project Showcase — Student & Development Work",
-  description:
-    "Web applications, mobile applications, software systems and AI experiments built at E-School — a showcase of student capstones, AI Academy experiments and development work.",
-  path: "/projects",
-});
+function BrowserFrame({children, dark=false}:{children:React.ReactNode;dark?:boolean}){
+ return <div className={"overflow-hidden border shadow-xl "+(dark?"border-white/15 bg-[#111d29]":"border-[#c9d0cc] bg-[#f8f7f1]")}>
+  <div className={"flex h-8 items-center gap-1.5 border-b px-3 "+(dark?"border-white/10 bg-[#1a2936]":"border-[#dfe2dc] bg-[#eeeee8]")}><i className="size-2 rounded-full bg-[#d88e78]"/><i className="size-2 rounded-full bg-[#d9bd7b]"/><i className="size-2 rounded-full bg-[#91a88b]"/><div className={"ml-3 h-3 flex-1 max-w-[150px] rounded-sm "+(dark?"bg-white/10":"bg-[#d9ddd6]")}/><span className={"ml-auto text-[.48rem] "+(dark?"text-slate-500":"text-slate-400")}>PREVIEW</span></div>{children}
+ </div>
+}
+function ProjectArtwork({slug}:{slug:string}){
+ if(slug==="campus-connect-web-app") return <div className="h-full min-h-[245px] bg-[#dfe8e2] p-5 sm:p-7"><BrowserFrame><div className="grid min-h-[205px] grid-cols-[72px_1fr] sm:grid-cols-[92px_1fr]"><aside className="bg-[#243d39] p-3"><div className="size-6 rounded-md bg-[#d7e0cf]"/><div className="mt-6 space-y-3">{[1,2,3,4].map(x=><div key={x} className="h-1 rounded bg-white/25"/>)}</div></aside><div className="p-3 sm:p-4"><div className="flex items-center justify-between"><div><div className="h-2 w-24 bg-[#263c39]"/><div className="mt-2 h-1 w-16 bg-[#c4cec5]"/></div><div className="size-6 rounded-full bg-[#d7e0cf]"/></div><div className="mt-4 grid grid-cols-2 gap-2"><div className="col-span-2 bg-[#e5ece4] p-3"><div className="h-1.5 w-20 bg-[#526d61]"/><div className="mt-3 h-1 w-full bg-[#c8d4cb]"/><div className="mt-1.5 h-1 w-3/4 bg-[#c8d4cb]"/></div><div className="bg-[#f0eee5] p-2"><div className="h-8 bg-[#cbd8cd]"/><div className="mt-2 h-1 w-4/5 bg-[#aebcb2]"/></div><div className="bg-[#f0eee5] p-2"><div className="h-8 bg-[#d7cbb4]"/><div className="mt-2 h-1 w-3/4 bg-[#aebcb2]"/></div></div></div></div></BrowserFrame></div>;
+ if(slug==="attendance-mobile-app") return <div className="flex min-h-[245px] items-center justify-center gap-5 overflow-hidden bg-[#e9e3d6] p-5"><div className="w-[130px] -rotate-6 rounded-[22px] border-[5px] border-[#26333a] bg-[#f9f8f2] p-2 shadow-xl"><div className="mx-auto mb-3 h-1 w-8 rounded-full bg-[#b5b8b0]"/><div className="text-[.5rem] font-semibold text-[#293d3b]">Attendance</div><div className="mt-3 rounded-lg bg-[#e4ece5] p-2"><div className="text-[.45rem] text-[#60786c]">TODAY · 24 STUDENTS</div><div className="mt-2 text-xl font-semibold text-[#314c42]">21<span className="text-[.55rem]"> / 24</span></div><div className="mt-2 h-1.5 rounded bg-[#c7d6ca]"><div className="h-full w-[87%] rounded bg-[#638773]"/></div></div>{["Aarav","Meera","Kabir","Anaya"].map((n,i)=><div key={n} className="mt-2 flex items-center justify-between border-b border-[#e5e5dc] pb-1 text-[.48rem] text-[#53635b]"><span>{n}</span><span className={i===3?"text-[#b17b53]":"text-[#5f876c]"}>{i===3?"Absent":"Present"}</span></div>)}</div><div className="w-[118px] rotate-6 rounded-[20px] border-[5px] border-[#26333a] bg-[#f9f8f2] p-2 shadow-xl"><div className="mx-auto mb-3 h-1 w-8 rounded-full bg-[#b5b8b0]"/><div className="text-[.5rem] font-semibold text-[#293d3b]">Class report</div><div className="mt-4 flex h-20 items-end gap-1.5 border-b border-[#d9ddd3] px-2">{[35,62,48,83,70,95].map((v,i)=><div key={i} className="flex-1 bg-[#819d88]" style={{height:v+"%"}}/>)}</div><div className="mt-3 text-[.45rem] text-[#64736b]">Weekly attendance</div><div className="mt-2 h-1 w-full bg-[#e0e2d9]"/><div className="mt-1 h-1 w-2/3 bg-[#e0e2d9]"/></div></div>;
+ if(slug==="inventory-management-system") return <div className="min-h-[245px] bg-[#dce2e5] p-5 sm:p-7"><BrowserFrame dark><div className="grid min-h-[205px] grid-cols-[66px_1fr]"><aside className="border-r border-white/10 bg-[#172632] p-2"><div className="h-2 w-9 bg-[#a4b8b1]"/><div className="mt-6 space-y-3">{[1,2,3,4,5].map(x=><div key={x} className="h-1 bg-white/15"/></div></aside><div className="p-3 sm:p-4"><div className="flex justify-between"><div><div className="h-2 w-20 bg-slate-200"/><div className="mt-2 h-1 w-14 bg-slate-500"/></div><div className="h-5 w-14 bg-[#789b8a]"/></div><div className="mt-4 grid grid-cols-3 gap-2">{["STOCK","ORDERS","ALERTS"].map((x,i)=><div key={x} className="border border-white/10 bg-white/[.06] p-2"><span className="text-[.42rem] text-slate-400">{x}</span><div className="mt-2 text-sm text-slate-100">{["1,284","056","08"][i]}</div></div>)}</div><div className="mt-3 border border-white/10 p-2"><div className="flex justify-between text-[.45rem] text-slate-400"><span>Recent inventory movement</span><span>THIS WEEK</span></div>{[1,2,3].map(x=><div key={x} className="mt-3 flex gap-2"><div className="size-5 bg-[#344c58]"/><div className="flex-1 pt-1"><div className="h-1 w-3/4 bg-slate-400/60"/><div className="mt-1 h-1 w-1/2 bg-slate-600"/></div><div className="h-1 w-8 bg-[#91a88b]"/></div>)}</div></div></div></BrowserFrame></div>;
+ if(slug==="local-business-website") return <div className="min-h-[245px] bg-[#e7ddd0] p-5 sm:p-7"><BrowserFrame><div className="min-h-[205px] bg-[#f7f4ec] p-4 sm:p-5"><div className="flex items-center justify-between"><div className="font-serif text-[.68rem] tracking-wide text-[#354b43]">THE LOCAL HOUSE</div><div className="flex gap-3 text-[.43rem] text-[#7b8074]"><span>STORY</span><span>SERVICES</span><span>CONTACT</span></div></div><div className="mt-4 grid grid-cols-[1fr_.8fr] gap-3"><div className="flex flex-col justify-center"><div className="text-[.48rem] uppercase tracking-[.18em] text-[#9a8064]">Made with care</div><div className="mt-2 font-serif text-xl leading-tight text-[#354b43] sm:text-2xl">A place for<br/>good things.</div><div className="mt-3 h-1 w-16 bg-[#a47d5b]"/><div className="mt-3 text-[.48rem] text-[#73786d]">Thoughtful service, close to home.</div></div><div className="relative min-h-[130px] overflow-hidden bg-[#b9c6b8]"><div className="absolute -right-5 -top-5 size-28 rounded-full bg-[#d8c7a8]"/><div className="absolute bottom-0 left-0 h-16 w-full bg-[#81968a]"/><div className="absolute bottom-0 left-1/2 h-24 w-12 -translate-x-1/2 rounded-t-full bg-[#e7ddc9]"/></div></div></div></BrowserFrame></div>;
+ if(slug==="document-chatbot") return <div className="min-h-[245px] bg-[#dce3e7] p-5 sm:p-7"><div className="mx-auto max-w-[370px] overflow-hidden border border-[#c6d0d4] bg-[#f7f8f5] shadow-xl"><div className="flex items-center gap-2 border-b border-[#e0e4e0] p-3"><div className="grid size-7 place-items-center rounded-full bg-[#263e4c] text-[.55rem] text-white">AI</div><div><div className="text-[.55rem] font-semibold text-[#31424b]">Document assistant</div><div className="text-[.43rem] text-[#83908d]">Knowledge base connected</div></div><span className="ml-auto size-2 rounded-full bg-[#7d9d83]"/></div><div className="space-y-3 p-3"><div className="ml-auto max-w-[80%] bg-[#e4eae5] p-2 text-[.52rem] text-[#43544c]">What does the project brief say about user access?</div><div className="max-w-[90%] border border-[#e0e4e0] bg-white p-3"><div className="text-[.52rem] leading-relaxed text-[#46545a]">The brief specifies three access levels: administrator, editor and viewer.</div><div className="mt-3 flex items-center gap-1 border-t border-[#edf0eb] pt-2 text-[.43rem] text-[#71867a]"><span className="size-1.5 rounded-full bg-[#789b83]"/> Source · Project brief, page 04</div></div><div className="flex items-center gap-2 border border-[#e1e5df] bg-white px-3 py-2"><span className="text-[.5rem] text-[#9ba39c]">Ask about your documents…</span><span className="ml-auto grid size-5 place-items-center bg-[#334d55] text-[.5rem] text-white">↗</span></div></div></div></div>;
+ return <div className="min-h-[245px] bg-[#e8e0d1] p-5 sm:p-7"><div className="mx-auto max-w-[390px] border border-[#c9c0b0] bg-[#f8f5ed] p-4 shadow-xl"><div className="flex items-center justify-between border-b border-[#ded7ca] pb-3"><span className="text-[.5rem] uppercase tracking-[.16em] text-[#65766c]">Study workflow / automation</span><span className="size-2 rounded-full bg-[#789b83]"/></div><div className="mt-4 flex items-center gap-2"><div className="flex-1 border border-[#d4c9b7] bg-white p-2 text-center"><span className="text-[.45rem] text-[#8a806f]">INPUT</span><div className="mt-1 text-[.55rem] text-[#394b43]">Lecture audio</div></div><span className="text-[#a18c6b]">→</span><div className="flex-1 border border-[#c5d1c6] bg-[#e8eee7] p-2 text-center"><span className="text-[.45rem] text-[#718879]">PROCESS</span><div className="mt-1 text-[.55rem] text-[#394b43]">AI workflow</div></div></div><div className="ml-[50%] h-5 w-px bg-[#b9b19f]"/><div className="grid grid-cols-3 gap-2"><div className="border border-[#d4c9b7] bg-white p-2 text-center"><div className="text-[.5rem] text-[#56685e]">Transcript</div></div><div className="border border-[#d4c9b7] bg-white p-2 text-center"><div className="text-[.5rem] text-[#56685e]">Summary</div></div><div className="border border-[#d4c9b7] bg-white p-2 text-center"><div className="text-[.5rem] text-[#56685e]">Flashcards</div></div></div><div className="mt-3 flex items-center justify-center gap-2 border border-dashed border-[#a8b8a7] bg-[#edf1e9] p-2 text-[.5rem] text-[#536d5d]"><span className="size-1.5 rounded-full bg-[#789b83]"/> Human review before export</div></div></div>;
+}
 
-export default function ProjectsPage() {
-  return (
-    <>
-      <PageHero
-        kicker="Project Showcase"
-        title="Work you can click, read and judge."
-        lead="The showcase spans four kinds of build — web applications, mobile apps, software systems and AI experiments — from student capstones to the development organisation's own work."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
-        primaryCta={{ label: "Enquire About Learning Here", href: "/contact" }}
-        secondaryCta={{ label: "Explore Programmes", href: "/academics" }}
-      />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading
-                kicker="Browse"
-                title="Four categories of work."
-                lead="Each entry opens a detail page with the project's stack, features and learning context."
-              />
-              <nav aria-label="Project categories" className="mt-8 border-t border-navy-200/70 pt-6">
-                <ul className="mt-3 space-y-2">
-                  {projectCategories.map((cat) => (
-                    <li key={cat}>
-                      <Link href={`#${cat.toLowerCase().replace(/ /g, "-")}`} className="link-underline text-[0.92rem] text-navy-700">
-                        {cat}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <InfoNote className="mt-8" tone="note">
-                Entries below are clearly labelled illustrative examples —
-                they demonstrate the kind of work students build, and are
-                replaced by verified student and client projects as media
-                and permissions arrive.
-              </InfoNote>
-            </div>
-          </div>
-          <div className="lg:col-span-8 space-y-14">
-            {projectCategories.map((category) => {
-              const items = projects.filter((p) => p.category === category);
-              if (items.length === 0) return null;
-              return (
-                <section key={category} id={category.toLowerCase().replace(/ /g, "-")} className="scroll-mt-24">
-                  <Reveal>
-                    <div className="flex items-baseline justify-between gap-4 border-b border-navy-300 pb-3">
-                      <h2 className="font-heading text-[1.35rem] font-semibold text-navy-950">
-                        {category}
-                      </h2>
-                      <span className="kicker text-navy-400">
-                        {items.length} {items.length === 1 ? "entry" : "entries"}
-                      </span>
-                    </div>
-                  </Reveal>
-                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                    {items.map((project, i) => (
-                      <Reveal key={project.slug} delay={0.06 * i}>
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          className="group block border border-navy-200/70 transition-colors hover:border-accent-400"
-                        >
-                          <div className="relative aspect-[8/5] overflow-hidden bg-navy-950">
-                            <Image
-                              src={tileImages[project.category]}
-                              alt={`Placeholder artwork for the ${project.title} project example`}
-                              fill
-                              sizes="(min-width: 1024px) 33vw, 50vw"
-                              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                            />
-                          </div>
-                          <div className="p-5">
-                            <div className="flex items-center justify-between gap-3">
-                              <p className="text-[0.7rem] uppercase tracking-[0.14em] text-accent-600">
-                                {project.division}
-                              </p>
-                              <Tag tone="muted">Illustrative example</Tag>
-                            </div>
-                            <h3 className="mt-2.5 font-heading text-[1.05rem] font-semibold text-navy-900 group-hover:text-accent-600">
-                              {project.title}
-                            </h3>
-                            <p className="mt-2 line-clamp-2 text-[0.85rem] leading-relaxed text-navy-600">
-                              {project.summary}
-                            </p>
-                            <span className="mt-4 flex items-center gap-2 text-[0.8rem] font-semibold text-accent-600">
-                              View project
-                              <ArrowRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                            </span>
-                          </div>
-                        </Link>
-                      </Reveal>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
-
-      <CTASection
-        kicker="Build With Us"
-        title="The next entry in this showcase could be yours."
-        lead="Every E-School programme ends in buildable, presentable, defensible work. Choose a division, join a batch, and add your project to this page."
-        primaryCta={{ label: "Enquire About Admission", href: "/contact" }}
-        secondaryCta={{ label: "Discover AI Academy", href: "/ai-academy" }}
-      />
-    </>
-  );
+const categoryMeta=[{name:"Web Application",label:"01",description:"Interfaces that organise information and help people get things done.",icon:Layers3},{name:"Mobile Application",label:"02",description:"Useful tools designed around the pace and context of everyday use.",icon:Smartphone},{name:"Software Project",label:"03",description:"Systems that bring business processes, data and decisions together.",icon:Boxes},{name:"AI Experiment",label:"04",description:"Practical AI workflows with verification and human judgement built in.",icon:Sparkles}];
+export default function ProjectsPage(){
+ const featured=projects[0];
+ const remaining=projects.slice(1);
+ return <main>
+  <header className="relative overflow-hidden bg-[#101d29] text-[#f4f1e8]">
+   <div aria-hidden className="absolute inset-0 opacity-[.17]" style={{backgroundImage:"linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px)",backgroundSize:"76px 76px"}}/>
+   <div className="container-page relative py-14 md:py-20">
+    <div className="text-xs text-slate-400"><Link href="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-slate-200">Projects</span></div>
+    <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-end">
+     <div className="lg:col-span-7"><p className="kicker text-[#a9c2ad]">Selected work / E-School</p><h1 className="mt-5 max-w-3xl font-heading text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Ideas are good.<br/><span className="text-[#a9c2ad]">Working things</span><br/>are better.</h1><p className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">A look at the kinds of things learners explore and build across technology, software and applied AI. Each concept has a purpose, a problem to solve and decisions behind the interface.</p></div>
+     <div className="lg:col-span-5 lg:pb-2"><div className="border-l border-[#829b91]/50 pl-5"><p className="text-sm leading-relaxed text-slate-300">This is a showcase of project directions, not a claim that every example is a published student or client delivery. Verified work and stories will be added with the right evidence and permission.</p><a href="#the-work" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#c5d8c5] hover:text-white">Explore the work <ArrowUpRight className="size-4"/></a></div></div>
+    </div>
+    <div className="mt-14 grid grid-cols-2 border-t border-white/15 pt-5 sm:grid-cols-4">{categoryMeta.map((c)=><a key={c.name} href={"#"+c.name.toLowerCase().replace(/ /g,"-")} className="group border-r border-white/10 py-2 pr-3 last:border-0 sm:px-4 first:sm:pl-0"><span className="text-[.58rem] tracking-widest text-[#a9c2ad]">{c.label}</span><span className="mt-2 block text-sm text-slate-200 group-hover:text-white">{c.name}</span></a>)}</div>
+   </div>
+  </header>
+  <Section tone="ivoryAlt"><div className="grid gap-8 lg:grid-cols-12 lg:items-center"><div className="lg:col-span-4"><p className="kicker text-accent-700">How to read this showcase</p><h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-navy-950">Not just a screenshot. A way of thinking.</h2></div><div className="grid gap-5 sm:grid-cols-3 lg:col-span-8">{[{n:"01",t:"The problem",d:"What is the person trying to do?"},{n:"02",t:"The decisions",d:"How should the experience or system work?"},{n:"03",t:"The result",d:"What can be tested, understood or improved?"}].map(x=><div key={x.n} className="border-t border-navy-300 pt-4"><span className="text-xs text-accent-700">{x.n}</span><h3 className="mt-3 font-heading text-lg font-semibold text-navy-950">{x.t}</h3><p className="mt-2 text-sm leading-relaxed text-navy-600">{x.d}</p></div>)}</div></div></Section>
+  <Section id="the-work"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="kicker text-accent-700">The work / 01—04</p><h2 className="mt-4 font-heading text-3xl font-semibold text-navy-950 sm:text-5xl">Different problems. Different builds.</h2></div><p className="max-w-xs text-sm leading-relaxed text-navy-500">Choose a discipline to explore the examples and the thinking behind them.</p></div>
+   <div className="mt-10 grid gap-3 border-y border-navy-200 py-5 sm:grid-cols-2 lg:grid-cols-4">{categoryMeta.map((c)=><a key={c.name} href={"#"+c.name.toLowerCase().replace(/ /g,"-")} className="group flex items-start gap-3 p-2 hover:bg-white/70"><c.icon className="mt-1 size-4 text-accent-700"/><span><span className="block text-sm font-semibold text-navy-900">{c.name}</span><span className="mt-1 block text-xs leading-relaxed text-navy-500">{c.description}</span></span></a>)}</div>
+   <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
+    <div className="lg:col-span-7"><Link href={"/projects/"+featured.slug} className="group block"><div className="relative"><ProjectArtwork slug={featured.slug}/><span className="absolute left-4 top-4 bg-[#f7f4ec] px-3 py-1.5 text-[.55rem] font-semibold uppercase tracking-[.15em] text-navy-800">Featured concept / 01</span><span className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-[#182b36] text-white transition-transform group-hover:rotate-45"><ArrowUpRight className="size-5"/></span></div></Link></div>
+    <div className="lg:col-span-5 lg:pl-5"><p className="kicker text-accent-700">{featured.category} · {featured.division}</p><h3 className="mt-4 font-heading text-3xl font-semibold leading-tight text-navy-950 sm:text-4xl">{featured.title}</h3><p className="mt-4 text-base leading-relaxed text-navy-600">{featured.summary}</p><div className="mt-5 flex flex-wrap gap-2">{featured.stack.slice(0,4).map(t=><span key={t} className="border border-navy-200 px-2.5 py-1.5 text-[.65rem] text-navy-600">{t}</span>)}</div><Link href={"/projects/"+featured.slug} className="mt-7 inline-flex items-center gap-3 border-b border-navy-900 pb-2 text-sm font-semibold text-navy-900 group">Explore this concept <ArrowUpRight className="size-4"/></Link><p className="mt-5 text-[.65rem] text-navy-400">Illustrative project concept · Not a verified client case study</p></div>
+   </div>
+   <div className="mt-16 space-y-16">{categoryMeta.map((cat,ci)=>{const items=remaining.filter(p=>p.category===cat.name);if(!items.length)return null;return <section key={cat.name} id={cat.name.toLowerCase().replace(/ /g,"-")} className="scroll-mt-28"><div className="flex items-end justify-between gap-4 border-b border-navy-300 pb-4"><div><span className="text-xs tracking-widest text-accent-700">{cat.label} / DISCIPLINE</span><h3 className="mt-2 font-heading text-2xl font-semibold text-navy-950">{cat.name}</h3><p className="mt-2 max-w-xl text-sm text-navy-500">{cat.description}</p></div><span className="text-xs text-navy-400">{items.length} {items.length===1?"concept":"concepts"}</span></div><div className="mt-6 grid gap-6 md:grid-cols-2">{items.map((p,i)=><Reveal key={p.slug} delay={i*.06}><Link href={"/projects/"+p.slug} className="group grid gap-0 border border-navy-200 bg-[#f8f7f1] transition-colors hover:border-accent-500 sm:grid-cols-[1.1fr_.9fr]"><div className="min-h-[190px] overflow-hidden"><div className="h-full transition-transform duration-500 group-hover:scale-[1.025]"><ProjectArtwork slug={p.slug}/></div></div><div className="flex flex-col justify-between p-5"><div><p className="text-[.62rem] uppercase tracking-[.13em] text-accent-700">{p.division}</p><h4 className="mt-3 font-heading text-xl font-semibold leading-snug text-navy-950">{p.title}</h4><p className="mt-3 text-sm leading-relaxed text-navy-600">{p.summary}</p></div><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-navy-900">View project <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1"/></span></div></Link></Reveal>)}</div></section>})}</div>
+   <InfoNote className="mt-12">All current entries are illustrative examples created to explain the kinds of work learners may explore. They are not represented as completed student projects, client deliveries, placements or testimonials. Real work will be published only after verification and permission.</InfoNote>
+  </Section>
+  <CTASection kicker="Make something worth showing" title="Your learning should leave you with something tangible." lead="Explore a technical programme or the AI Academy, then ask the team what kind of project work is part of the current learning path." primaryCta={{label:"Explore Academics",href:"/academics"}} secondaryCta={{label:"Explore AI Academy",href:"/ai-academy"}}/>
+ </main>
 }
