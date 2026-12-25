@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Code2, Database,
   Smartphone, Workflow, Layers3, ShieldCheck, Search, GitBranch,
-  Monitor, Server, Check, MoveUpRight,
+  Monitor, Check, MoveUpRight,
 } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -112,26 +112,6 @@ function ServiceVisual({ type }: { type: string }) {
       <span className="absolute bottom-3 right-3 text-[0.52rem] uppercase tracking-[0.15em] text-navy-500">04 / Process automation</span>
     </div>
   );
-}
-
-function DeliveryMap() {
-  const stages = [
-    { no:"01", title:"Discover", copy:"Understand the people, process and problem." },
-    { no:"02", title:"Shape", copy:"Agree the experience, scope and technical plan." },
-    { no:"03", title:"Develop", copy:"Build in clear stages and review working progress." },
-    { no:"04", title:"Release", copy:"Test, deploy, document and hand over." },
-    { no:"05", title:"Improve", copy:"Support the product as needs evolve." },
-  ];
-  return <div className="relative mt-12">
-    <div className="absolute left-4 right-4 top-5 hidden h-px bg-navy-300 md:block"/>
-    <div className="grid gap-7 sm:grid-cols-2 md:grid-cols-5">
-      {stages.map((s,i)=><div key={s.no} className="relative">
-        <span className="relative z-10 flex size-10 items-center justify-center border border-navy-300 bg-ivory-100 font-heading text-xs font-bold text-accent-700">{s.no}</span>
-        <h3 className="mt-5 font-heading text-lg font-semibold text-navy-950">{s.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-navy-600">{s.copy}</p>
-      </div>)}
-    </div>
-  </div>;
 }
 
 export default function SoftwareDevelopmentPage() {
