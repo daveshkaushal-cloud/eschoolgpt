@@ -71,6 +71,101 @@ function AcademyWorkflowVisual() {
   );
 }
 
+
+function ProgrammeArtwork({ slug }: { slug: string }) {
+  const isFundamentals = slug === "ai-fundamentals";
+  const isCoding = slug === "ai-for-coding";
+  const isResearch = slug === "ai-for-research";
+  const isDesign = slug === "ai-for-design";
+  const isVideo = slug === "ai-for-video-and-content-creation";
+
+  return (
+    <div aria-hidden="true" className="relative aspect-[16/9] overflow-hidden border border-white/10 bg-[#111c28] p-4 sm:p-5">
+      <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
+      {isFundamentals && (
+        <div className="relative flex h-full items-center justify-center">
+          <div className="relative flex aspect-square h-[82%] items-center justify-center rounded-full border border-lime-300/30">
+            <div className="absolute inset-[13%] rounded-full border border-lime-300/35" />
+            <div className="absolute inset-[27%] rounded-full border border-lime-300/50" />
+            <div className="absolute inset-[40%] rounded-full bg-lime-300/15 shadow-[0_0_55px_rgba(190,242,100,.18)]" />
+            <span className="relative font-heading text-2xl font-semibold tracking-tight text-lime-200">AI</span>
+            <span className="absolute -right-8 top-[18%] h-2 w-2 rounded-full bg-lime-300" />
+            <span className="absolute -left-5 bottom-[22%] h-1.5 w-1.5 rounded-full bg-ivory-100/70" />
+          </div>
+          <span className="absolute bottom-2 right-2 text-[0.55rem] uppercase tracking-[0.18em] text-navy-400">Understand the system</span>
+        </div>
+      )}
+      {isCoding && (
+        <div className="relative mx-auto flex h-full max-w-[430px] items-center">
+          <div className="w-full border border-white/15 bg-[#0b141e]/90 p-3 shadow-xl sm:p-4">
+            <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
+              <div className="flex gap-1.5"><i className="size-1.5 rounded-full bg-white/25" /><i className="size-1.5 rounded-full bg-white/25" /><i className="size-1.5 rounded-full bg-white/25" /></div>
+              <span className="text-[0.52rem] uppercase tracking-[0.16em] text-navy-500">Build / test / refine</span>
+            </div>
+            <div className="space-y-2 font-mono text-[0.58rem] sm:text-[0.68rem]">
+              <div className="flex gap-3"><span className="text-navy-600">01</span><span className="text-lime-300">const</span><span className="text-ivory-100">idea = <span className="text-[#d6b98b]">"make it work"</span>;</span></div>
+              <div className="flex gap-3"><span className="text-navy-600">02</span><span className="pl-4 text-sky-300">askForHelp</span><span className="text-ivory-100">(idea);</span></div>
+              <div className="flex gap-3"><span className="text-navy-600">03</span><span className="text-navy-400">// inspect every line</span></div>
+              <div className="mt-2 h-1.5 w-[78%] bg-lime-300/60" /><div className="h-1.5 w-[54%] bg-sky-300/40" /><div className="h-1.5 w-[66%] bg-white/15" />
+            </div>
+          </div>
+        </div>
+      )}
+      {isResearch && (
+        <div className="relative flex h-full items-center justify-center gap-3 sm:gap-5">
+          <div className="w-[27%] rotate-[-7deg] border border-white/15 bg-[#f1eee4] p-2 text-navy-900 shadow-lg sm:p-3">
+            <div className="h-1 w-1/3 bg-lime-700" /><div className="mt-3 h-1 w-full bg-navy-300" /><div className="mt-1.5 h-1 w-4/5 bg-navy-200" /><div className="mt-1.5 h-1 w-full bg-navy-200" /><div className="mt-4 h-7 border-l-2 border-lime-700 bg-lime-700/10" />
+          </div>
+          <div className="z-10 w-[30%] border border-lime-300/40 bg-[#e9e6da] p-2 text-navy-900 shadow-2xl sm:p-3">
+            <span className="text-[0.5rem] uppercase tracking-widest text-lime-800">Evidence</span><div className="mt-3 h-1.5 w-full bg-navy-700" /><div className="mt-2 h-1 w-4/5 bg-navy-300" /><div className="mt-1.5 h-1 w-full bg-navy-200" /><div className="mt-4 flex gap-1"><i className="h-5 flex-1 bg-lime-700/70" /><i className="h-5 flex-1 bg-navy-300" /><i className="h-5 flex-1 bg-navy-200" /></div>
+          </div>
+          <div className="w-[27%] rotate-[7deg] border border-white/15 bg-[#f1eee4] p-2 text-navy-900 shadow-lg sm:p-3">
+            <div className="h-1 w-1/2 bg-navy-500" /><div className="mt-3 h-1 w-full bg-navy-200" /><div className="mt-1.5 h-1 w-3/4 bg-navy-200" /><div className="mt-1.5 h-1 w-full bg-navy-200" /><div className="mt-4 h-7 border border-navy-200" />
+          </div>
+          <span className="absolute bottom-1 right-1 text-[0.55rem] uppercase tracking-[0.18em] text-navy-400">Question → evidence → insight</span>
+        </div>
+      )}
+      {isDesign && (
+        <div className="relative flex h-full items-center justify-center gap-3 sm:gap-4">
+          <div className="w-[43%] border border-white/15 bg-[#f1eee4] p-2 sm:p-3">
+            <div className="flex items-center justify-between"><span className="text-[0.5rem] uppercase tracking-widest text-navy-700">Direction 01</span><span className="size-2 rounded-full bg-lime-600" /></div>
+            <div className="mt-3 grid grid-cols-2 gap-1.5"><div className="aspect-square bg-[#c4d0ad]" /><div className="aspect-square bg-[#d7a98d]" /><div className="aspect-square bg-[#263748]" /><div className="aspect-square bg-[#e3ddcd]" /></div>
+            <div className="mt-2 h-1 w-3/4 bg-navy-300" />
+          </div>
+          <div className="w-[35%]">
+            <div className="font-heading text-2xl font-semibold leading-none tracking-tight text-ivory-100 sm:text-3xl">Make<br />a point.</div>
+            <div className="mt-3 h-px w-full bg-lime-300/70" /><p className="mt-2 text-[0.52rem] uppercase tracking-[0.16em] text-navy-400">Concept · Compose · Refine</p>
+            <div className="mt-4 flex gap-1"><i className="size-4 rounded-full bg-[#c4d0ad]" /><i className="size-4 rounded-full bg-[#d7a98d]" /><i className="size-4 rounded-full bg-[#263748]" /><i className="size-4 rounded-full bg-[#e3ddcd]" /></div>
+          </div>
+        </div>
+      )}
+      {isVideo && (
+        <div className="relative flex h-full flex-col justify-center">
+          <div className="mx-auto flex aspect-video w-[58%] items-center justify-center border border-white/20 bg-[#263747]">
+            <div className="flex size-9 items-center justify-center rounded-full border border-lime-300/70 text-lime-200"><span className="ml-0.5 border-y-[6px] border-l-[9px] border-y-transparent border-l-current" /></div>
+          </div>
+          <div className="mx-auto mt-3 w-[78%] space-y-1.5">
+            <div className="flex h-2 gap-1"><i className="w-[27%] bg-lime-300/70" /><i className="w-[42%] bg-sky-300/50" /><i className="flex-1 bg-white/20" /></div>
+            <div className="flex h-2 gap-1"><i className="w-[18%] bg-white/20" /><i className="w-[34%] bg-lime-300/35" /><i className="flex-1 bg-sky-300/35" /></div>
+          </div>
+          <span className="absolute bottom-0 right-0 text-[0.55rem] uppercase tracking-[0.18em] text-navy-400">Story / sequence / finish</span>
+        </div>
+      )}
+      {!isFundamentals && !isCoding && !isResearch && !isDesign && !isVideo && (
+        <div className="relative flex h-full items-center justify-center">
+          <div className="grid w-[78%] grid-cols-3 items-center gap-2">
+            <div className="border border-white/15 bg-white/[0.04] p-2 text-center"><span className="block text-[0.5rem] uppercase tracking-widest text-navy-400">Input</span><span className="mt-2 block h-1 bg-sky-300/60" /></div>
+            <div className="border border-lime-300/40 bg-lime-300/[0.08] p-2 text-center"><span className="block text-[0.5rem] uppercase tracking-widest text-lime-300">Agent</span><span className="mt-2 block h-1 bg-lime-300/70" /></div>
+            <div className="border border-white/15 bg-white/[0.04] p-2 text-center"><span className="block text-[0.5rem] uppercase tracking-widest text-navy-400">Action</span><span className="mt-2 block h-1 bg-sky-300/60" /></div>
+          </div>
+          <div className="absolute left-[24%] right-[24%] top-1/2 h-px bg-lime-300/40" />
+          <span className="absolute bottom-1 right-1 text-[0.55rem] uppercase tracking-[0.18em] text-navy-400">Connect tools into a workflow</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AiAcademyPage() {
   return (
     <>
@@ -146,39 +241,44 @@ export default function AiAcademyPage() {
       </Section>
 
       <Section tone="navy" id="programmes" ariaLabel="AI Academy programmes">
-        <div className="grid gap-10 border-b border-white/15 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+        <div className="grid gap-8 border-b border-white/15 pb-9 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
             <Reveal>
-              <p className="kicker text-lime-400">The programme catalogue <span className="ml-2 text-navy-500">/ 01—06</span></p>
+              <p className="kicker text-lime-400">Choose your starting point <span className="ml-2 text-navy-500">/ 01—06</span></p>
               <h2 className="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ivory-50 sm:text-5xl lg:text-6xl">
-                Six ways into<br /><span className="text-lime-400">practical AI.</span>
+                Six ways to put<br /><span className="text-lime-400">AI into practice.</span>
               </h2>
             </Reveal>
           </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
+          <div className="lg:col-span-5 lg:justify-self-end">
             <Reveal delay={0.1}>
-              <p className="max-w-sm text-base leading-relaxed text-navy-300">
-                From understanding the tools to building useful systems. Explore a programme to see its learning focus, practice areas and who it may suit.
+              <p className="max-w-md text-base leading-relaxed text-navy-300">
+                Start with the area that interests you. Each programme connects AI knowledge to a different kind of practical work—from understanding the tools to creating and building with them.
               </p>
-              <p className="mt-5 text-[0.68rem] uppercase tracking-[0.16em] text-navy-500">Six proposed learning programmes</p>
+              <div className="mt-5 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-navy-500">
+                <span className="h-px w-8 bg-lime-400/70" /> Six proposed learning programmes
+              </div>
             </Reveal>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/15">
+        <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {aiCourses.map((course, i) => (
-            <Reveal key={course.slug} delay={0.035 * i}>
-              <Link href={`/ai-academy/${course.slug}`} className="group grid gap-4 border-b border-white/15 py-7 transition-colors hover:bg-white/[0.025] md:grid-cols-[72px_1.1fr_1.6fr_42px] md:items-center md:gap-7 md:py-8">
-                <span className="font-heading text-sm font-semibold tracking-[0.14em] text-lime-400">{course.number}</span>
-                <div>
-                  <p className="text-[0.6rem] uppercase tracking-[0.15em] text-navy-500">AI Academy programme</p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold tracking-tight text-ivory-50 transition-colors group-hover:text-lime-200 md:text-2xl">{course.title}</h3>
+            <Reveal key={course.slug} delay={0.04 * i}>
+              <Link href={`/ai-academy/${course.slug}`} className="group flex h-full flex-col border border-white/12 bg-[#172330] p-3 transition-colors duration-300 hover:border-lime-300/50 hover:bg-[#1d2b38] sm:p-4">
+                <ProgrammeArtwork slug={course.slug} />
+                <div className="flex flex-1 flex-col px-2 pb-3 pt-5 sm:px-3 sm:pb-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-heading text-xs font-semibold tracking-[0.16em] text-lime-400">{course.number} <span className="text-navy-500">/ 06</span></span>
+                    <span className="text-[0.58rem] uppercase tracking-[0.15em] text-navy-500">Programme</span>
+                  </div>
+                  <h3 className="mt-4 min-h-[3.4rem] font-heading text-xl font-semibold leading-tight tracking-tight text-ivory-50 transition-colors group-hover:text-lime-200 sm:text-[1.35rem]">{course.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-300">{course.tagline}</p>
+                  <div className="mt-5 flex flex-1 items-end justify-between gap-3 border-t border-white/10 pt-4">
+                    <span className="text-[0.62rem] uppercase tracking-[0.14em] text-navy-500">Explore programme</span>
+                    <span className="flex size-9 items-center justify-center border border-white/20 text-lime-300 transition-all group-hover:border-lime-300 group-hover:bg-lime-300 group-hover:text-navy-975"><ArrowUpRight aria-hidden className="size-4" /></span>
+                  </div>
                 </div>
-                <div>
-                  <p className="max-w-2xl text-sm leading-relaxed text-navy-300">{course.tagline}</p>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy-500">{course.summary}</p>
-                </div>
-                <span className="flex size-10 items-center justify-center border border-white/20 text-lime-300 transition-all group-hover:border-lime-400 group-hover:bg-lime-400 group-hover:text-navy-975"><ArrowUpRight aria-hidden className="size-5" /></span>
               </Link>
             </Reveal>
           ))}
