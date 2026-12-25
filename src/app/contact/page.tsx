@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, MapPin, Mail, Phone, Clock, MessageCircle, GraduationCap, Laptop2, BriefcaseBusiness } from "lucide-react";
 import { Container } from "@/components/ui/Container";
