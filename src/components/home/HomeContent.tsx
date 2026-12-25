@@ -197,71 +197,102 @@ export function ProgrammesSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. AI Academy introduction                                          */
+/* 4. AI Academy — a dedicated, practical learning division             */
 /* ------------------------------------------------------------------ */
 export function AiAcademySection() {
   return (
-    <Section tone="navyDeep">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_20%_100%,rgba(181,221,69,0.08),transparent_60%)]"
-      />
-      <div className="relative grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <SectionHeading
-            tone="dark"
-            lime
-            kicker="E-School AI Academy"
-            title="The Next Chapter of Learning Starts with AI."
-            lead="A dedicated AI education division — separate classes, dedicated faculty — teaching students to use AI tools effectively across coding, research, design, content and automation."
-          />
-          <Reveal delay={0.12} className="mt-7 space-y-4 text-[1.02rem] leading-relaxed text-navy-200">
-            <p>
-              AI is reshaping how software is written, how research is done,
-              how design and content are produced and how businesses run.
-              The AI Academy teaches these capabilities as practical skills —
-              not theory, not hype.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18} className="mt-7 flex flex-wrap gap-2">
-            {aiCourses.map((course) => (
-              <Link
-                key={course.slug}
-                href={`/ai-academy/${course.slug}`}
-                className="rounded-edge border border-lime-400/25 bg-lime-400/8 px-3.5 py-2 text-[0.83rem] font-medium text-lime-200 transition-all duration-300 hover:border-lime-400/60 hover:bg-lime-400/15"
-              >
-                {course.title}
-              </Link>
-            ))}
-          </Reveal>
-          <Reveal delay={0.24} className="mt-9 flex flex-wrap gap-3">
-            <Button href="/ai-academy" variant="lime" withArrow>
-              Discover AI Academy
-            </Button>
-            <Button href="/ai-academy/ai-fundamentals" variant="onDark">
-              Start with AI Fundamentals
-            </Button>
-          </Reveal>
+    <Section tone="ivoryAlt" className="relative overflow-hidden bg-[#edf0df]">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <Reveal>
+              <p className="kicker flex items-center gap-3 text-[#657b2c]">
+                <span aria-hidden className="inline-block h-px w-8 bg-current" />
+                A dedicated learning division
+              </p>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h2 className="mt-5 font-heading text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.04em] text-[#172333] sm:text-5xl">
+                AI is becoming part of every kind of work.
+                <span className="block text-[#667f2b]">Learn to work with it.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <p className="mt-6 max-w-md text-[1rem] leading-[1.8] text-[#56634b]">
+                The E-School AI Academy is a separate education division with
+                dedicated classes and teachers. Students learn how to use AI
+                thoughtfully, apply it to practical tasks and build useful
+                AI-powered tools of their own.
+              </p>
+            </Reveal>
+            <Reveal delay={0.18} className="mt-8">
+              <Button href="/ai-academy" variant="secondary" withArrow>
+                Explore the AI Academy
+              </Button>
+            </Reveal>
+            <Reveal delay={0.22} className="mt-10 border-t border-[#cbd2b8] pt-5">
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#718044]">
+                The approach
+              </p>
+              <p className="mt-2 max-w-sm font-heading text-lg font-medium leading-snug text-[#263329]">
+                Understand the tool. Practise the skill. Build something useful.
+              </p>
+            </Reveal>
+          </div>
         </div>
-        <div className="lg:col-span-6">
-          <Reveal delay={0.15}>
-            <div className="relative overflow-hidden rounded-tile border border-lime-400/20">
-              <div className="relative aspect-[1344/768]">
-                <Image
-                  src="/images/ai-academy/ai-network-abstract.png"
-                  alt="Abstract network visual — the E-School AI Academy's dedicated AI education identity"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-4 border-t border-white/10 bg-navy-975/80 px-5 py-3.5 backdrop-blur-sm">
-                <p className="text-[0.72rem] uppercase tracking-[0.16em] text-lime-300">
-                  Dedicated AI division
-                </p>
-                <p className="text-[0.72rem] text-navy-300">Separate classes · dedicated faculty</p>
-              </div>
+
+        <div className="lg:col-span-8">
+          <div className="flex items-end justify-between gap-4 border-b border-[#cbd2b8] pb-4">
+            <div>
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#718044]">
+                Programme areas
+              </p>
+              <p className="mt-1 text-sm text-[#68745e]">
+                Explore what students can learn to do.
+              </p>
             </div>
+            <span className="hidden font-heading text-4xl font-semibold tracking-[-0.06em] text-[#a4b17f] sm:block">
+              AI / 01—06
+            </span>
+          </div>
+
+          <div className="divide-y divide-[#cbd2b8]">
+            {aiCourses.map((course, i) => (
+              <Reveal key={course.slug} delay={0.035 * i}>
+                <Link
+                  href={`/ai-academy/${course.slug}`}
+                  className="group grid gap-2 py-5 transition-colors sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:py-6"
+                >
+                  <span className="font-heading text-sm font-semibold tabular-nums text-[#82945a]">
+                    {course.number}
+                  </span>
+                  <span>
+                    <span className="block font-heading text-[1.12rem] font-semibold tracking-tight text-[#1b2b24] transition-colors group-hover:text-[#5d7626] sm:text-xl">
+                      {course.title}
+                    </span>
+                    <span className="mt-1 block max-w-xl text-[0.88rem] leading-relaxed text-[#65705d]">
+                      {course.tagline}
+                    </span>
+                  </span>
+                  <span className="hidden size-10 place-items-center border border-[#c2cba9] text-[#566b2b] transition-all group-hover:border-[#718b35] group-hover:bg-[#dfe7c9] sm:grid">
+                    <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.15} className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="max-w-xl text-xs leading-relaxed text-[#78816e]">
+              Programme content is presented as learning areas; batch details,
+              schedules and enrolment information are confirmed by E-School.
+            </p>
+            <Link
+              href="/ai-academy"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#526b25] hover:text-[#304515]"
+            >
+              About the Academy <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </Reveal>
         </div>
       </div>

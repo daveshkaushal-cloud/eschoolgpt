@@ -98,8 +98,13 @@ export const primaryNav: NavItem[] = [
   { label: "Software Development", href: "/software-development" },
   {
     label: "Career & Training",
-    href: "/summer-training",
+    href: "/career-training",
     children: [
+      {
+        label: "Career & Training Overview",
+        href: "/career-training",
+        description: "Explore learning, experience and career pathways",
+      },
       {
         label: "Summer Training",
         href: "/summer-training",
