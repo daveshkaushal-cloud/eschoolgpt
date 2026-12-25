@@ -1,75 +1,105 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, Layers3, Smartphone, Boxes, Sparkles } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
 import { InfoNote } from "@/components/ui/InfoNote";
 import { projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata=pageMetadata({title:"Projects & Work — E-School",description:"Explore illustrative examples of web applications, mobile products, software systems and practical AI experiments.",path:"/projects"});
+export const metadata = pageMetadata({
+  title: "Projects & Practice Work — E-School",
+  description: "Explore sample project briefs and learner-style build notes across software, web, mobile and applied AI.",
+  path: "/projects",
+});
 
-function BrowserFrame({children, dark=false}:{children:React.ReactNode;dark?:boolean}){
- return <div className={"overflow-hidden border shadow-xl "+(dark?"border-white/15 bg-[#111d29]":"border-[#c9d0cc] bg-[#f8f7f1]")}>
-  <div className={"flex h-8 items-center gap-1.5 border-b px-3 "+(dark?"border-white/10 bg-[#1a2936]":"border-[#dfe2dc] bg-[#eeeee8]")}><i className="size-2 rounded-full bg-[#d88e78]"/><i className="size-2 rounded-full bg-[#d9bd7b]"/><i className="size-2 rounded-full bg-[#91a88b]"/><div className={"ml-3 h-3 flex-1 max-w-[150px] rounded-sm "+(dark?"bg-white/10":"bg-[#d9ddd6]")}/><span className={"ml-auto text-[.48rem] "+(dark?"text-slate-500":"text-slate-400")}>PREVIEW</span></div>{children}
- </div>
-}
-function ProjectArtwork({slug}:{slug:string}){
- if(slug==="attendance-mobile-app"){
-  return <div className="flex min-h-[245px] items-center justify-center gap-4 overflow-hidden bg-[#e9e3d6] p-5">
-   <div className="-rotate-6 rounded-[24px] border-[6px] border-[#26333a] bg-[#f9f8f2] p-3 shadow-xl">
-    <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-[#b5b8b0]"/><p className="text-xs font-semibold text-[#293d3b]">Attendance</p>
-    <div className="mt-3 bg-[#e4ece5] p-3"><p className="text-[9px] text-[#60786c]">TODAY · 24 STUDENTS</p><p className="mt-1 text-2xl font-semibold text-[#314c42]">21 <span className="text-xs">/ 24</span></p><div className="mt-2 h-1.5 bg-[#c7d6ca]"><div className="h-full w-[87%] bg-[#638773]"/></div></div>
-    {["Aarav","Meera","Kabir"].map(name=><div key={name} className="mt-2 flex justify-between border-b border-[#e5e5dc] pb-1 text-[9px] text-[#53635b]"><span>{name}</span><span className="text-[#5f876c]">Present</span></div>)}
-   </div>
-   <div className="rotate-6 rounded-[24px] border-[6px] border-[#26333a] bg-[#f9f8f2] p-3 shadow-xl"><div className="mx-auto mb-3 h-1 w-8 rounded-full bg-[#b5b8b0]"/><p className="text-xs font-semibold text-[#293d3b]">Class report</p><div className="mt-5 flex h-24 items-end gap-2 border-b border-[#d9ddd3] px-2">{[35,62,48,83,70,95].map((value,index)=><div key={index} className="flex-1 bg-[#819d88]" style={{height:value+"%"}}/>)}</div><p className="mt-3 text-[9px] text-[#64736b]">Weekly attendance</p></div>
-  </div>;
- }
- if(slug==="document-chatbot"||slug==="study-workflow-automation"){
-  const workflow=slug==="study-workflow-automation";
-  return <div className="flex min-h-[245px] items-center justify-center bg-[#dce3e7] p-5 sm:p-7"><div className="w-full max-w-[390px] border border-[#c6d0d4] bg-[#f7f8f5] shadow-xl">
-   <div className="flex items-center gap-2 border-b border-[#e0e4e0] p-3"><div className="grid size-8 place-items-center rounded-full bg-[#263e4c] text-xs text-white">AI</div><div><p className="text-xs font-semibold text-[#31424b]">{workflow?"Study workflow":"Document assistant"}</p><p className="text-[9px] text-[#83908d]">A practical workflow concept</p></div><span className="ml-auto size-2 rounded-full bg-[#7d9d83]"/></div>
-   <div className="space-y-3 p-4"><div className="ml-auto max-w-[80%] bg-[#e4eae5] p-3 text-xs text-[#43544c]">{workflow?"Turn a lecture into revision notes.":"What does the project brief say about user access?"}</div><div className="max-w-[90%] border border-[#e0e4e0] bg-white p-3 text-xs leading-relaxed text-[#46545a]">{workflow?"Transcript, summary and flashcards are prepared for review.":"Three access levels are identified: administrator, editor and viewer."}<p className="mt-3 border-t border-[#edf0eb] pt-2 text-[9px] text-[#71867a]">Human review before use</p></div><div className="border border-[#e1e5df] bg-white px-3 py-2 text-[10px] text-[#9ba39c]">Ask a question…</div></div>
-  </div></div>;
- }
- if(slug==="local-business-website"){
-  return <div className="flex min-h-[245px] items-center justify-center bg-[#e7ddd0] p-5 sm:p-7"><div className="w-full max-w-[430px] border border-[#c9c0b0] bg-[#f8f5ed] p-5 shadow-xl">
-   <div className="flex items-center justify-between border-b border-[#ded7ca] pb-3"><span className="font-serif text-sm tracking-wide text-[#354b43]">THE LOCAL HOUSE</span><span className="text-[9px] text-[#7b8074]">STORY · SERVICES · CONTACT</span></div>
-   <div className="mt-5 grid grid-cols-[1fr_.8fr] gap-4"><div className="flex flex-col justify-center"><p className="text-[9px] uppercase tracking-[.18em] text-[#9a8064]">Made with care</p><p className="mt-2 font-serif text-2xl leading-tight text-[#354b43]">A place for<br/>good things.</p><div className="mt-3 h-1 w-16 bg-[#a47d5b]"/><p className="mt-3 text-[9px] text-[#73786d]">Thoughtful service, close to home.</p></div><div className="relative min-h-[140px] overflow-hidden bg-[#b9c6b8]"><div className="absolute -right-5 -top-5 size-28 rounded-full bg-[#d8c7a8]"/><div className="absolute bottom-0 h-16 w-full bg-[#81968a]"/><div className="absolute bottom-0 left-1/2 h-24 w-12 -translate-x-1/2 rounded-t-full bg-[#e7ddc9]"/></div></div>
-  </div></div>;
- }
- return <div className="flex min-h-[245px] items-center justify-center bg-[#dfe8e2] p-5 sm:p-7"><div className="w-full max-w-[470px] overflow-hidden border border-[#c9d0cc] bg-[#f8f7f1] shadow-xl">
-  <div className="flex h-8 items-center gap-1.5 border-b border-[#dfe2dc] bg-[#eeeee8] px-3"><i className="size-2 rounded-full bg-[#d88e78]"/><i className="size-2 rounded-full bg-[#d9bd7b]"/><i className="size-2 rounded-full bg-[#91a88b]"/><span className="ml-3 text-[9px] uppercase tracking-widest text-[#758078]">Workspace preview</span></div>
-  <div className="grid min-h-[190px] grid-cols-[72px_1fr]"><aside className="bg-[#243d39] p-3"><div className="size-6 rounded-md bg-[#d7e0cf]"/>{[1,2,3,4].map(item=><div key={item} className="mt-5 h-1 rounded bg-white/25"/>)}</aside><div className="p-4"><div className="flex justify-between"><div><div className="h-2 w-24 bg-[#263c39]"/><div className="mt-2 h-1 w-16 bg-[#c4cec5]"/></div><div className="size-6 rounded-full bg-[#d7e0cf]"/></div><div className="mt-5 grid grid-cols-2 gap-2"><div className="col-span-2 bg-[#e5ece4] p-3"><div className="h-1.5 w-20 bg-[#526d61]"/><div className="mt-3 h-1 w-full bg-[#c8d4cb]"/></div><div className="h-14 bg-[#cbd8cd]"/><div className="h-14 bg-[#d7cbb4]"/></div></div></div>
- </div></div>;
-}
+const categories = [
+  { name: "Web Application", number: "01", note: "Websites and useful browser-based tools" },
+  { name: "Mobile Application", number: "02", note: "Small apps for everyday tasks" },
+  { name: "Software Project", number: "03", note: "Practical records and business workflows" },
+  { name: "AI Experiment", number: "04", note: "Careful, useful applications of AI" },
+];
 
-const categoryMeta=[{name:"Web Application",label:"01",description:"Interfaces that organise information and help people get things done.",icon:Layers3},{name:"Mobile Application",label:"02",description:"Useful tools designed around the pace and context of everyday use.",icon:Smartphone},{name:"Software Project",label:"03",description:"Systems that bring business processes, data and decisions together.",icon:Boxes},{name:"AI Experiment",label:"04",description:"Practical AI workflows with verification and human judgement built in.",icon:Sparkles}];
-export default function ProjectsPage(){
- const featured=projects[0];
- const remaining=projects.slice(1);
- return <main>
-  <header className="relative overflow-hidden bg-[#101d29] text-[#f4f1e8]">
-   <div aria-hidden className="absolute inset-0 opacity-[.17]" style={{backgroundImage:"linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px)",backgroundSize:"76px 76px"}}/>
-   <div className="container-page relative py-14 md:py-20">
-    <div className="text-xs text-slate-400"><Link href="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-slate-200">Projects</span></div>
-    <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-end">
-     <div className="lg:col-span-7"><p className="kicker text-[#a9c2ad]">Selected work / E-School</p><h1 className="mt-5 max-w-3xl font-heading text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Ideas are good.<br/><span className="text-[#a9c2ad]">Working things</span><br/>are better.</h1><p className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">A look at the kinds of things learners explore and build across technology, software and applied AI. Each concept has a purpose, a problem to solve and decisions behind the interface.</p></div>
-     <div className="lg:col-span-5 lg:pb-2"><div className="border-l border-[#829b91]/50 pl-5"><p className="text-sm leading-relaxed text-slate-300">This is a showcase of project directions, not a claim that every example is a published student or client delivery. Verified work and stories will be added with the right evidence and permission.</p><a href="#the-work" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#c5d8c5] hover:text-white">Explore the work <ArrowUpRight className="size-4"/></a></div></div>
+function ProjectCover({ number, category, title }: { number: string; category: string; title: string }) {
+  return (
+    <div className="relative flex min-h-[230px] flex-col justify-between overflow-hidden bg-[#e9e6dc] p-6 sm:p-8">
+      <div className="absolute right-[-35px] top-[-55px] h-48 w-48 rounded-full border border-[#aeb9ad] sm:h-64 sm:w-64" />
+      <div className="absolute right-[-4px] top-[-24px] h-48 w-48 rounded-full border border-[#aeb9ad]/70 sm:h-64 sm:w-64" />
+      <div className="relative flex items-center justify-between">
+        <span className="text-[10px] uppercase tracking-[.2em] text-[#64766b]">Practice file / {number}</span>
+        <span className="border border-[#b8beb3] px-2 py-1 text-[9px] uppercase tracking-wider text-[#64766b]">Sample brief</span>
+      </div>
+      <div className="relative max-w-sm">
+        <p className="text-[10px] uppercase tracking-[.18em] text-[#718276]">{category}</p>
+        <h3 className="mt-3 max-w-xs font-heading text-3xl leading-[1.08] text-[#243b35] sm:text-4xl">{title}</h3>
+        <div className="mt-5 h-px w-16 bg-[#718b78]" />
+        <p className="mt-3 text-xs text-[#718276]">Problem · First version · What I would test</p>
+      </div>
+      <span className="absolute bottom-6 right-7 font-heading text-6xl text-[#c5c9bd]">{number}</span>
     </div>
-    <div className="mt-14 grid grid-cols-2 border-t border-white/15 pt-5 sm:grid-cols-4">{categoryMeta.map((c)=><a key={c.name} href={"#"+c.name.toLowerCase().replace(/ /g,"-")} className="group border-r border-white/10 py-2 pr-3 last:border-0 sm:px-4 first:sm:pl-0"><span className="text-[.58rem] tracking-widest text-[#a9c2ad]">{c.label}</span><span className="mt-2 block text-sm text-slate-200 group-hover:text-white">{c.name}</span></a>)}</div>
-   </div>
-  </header>
-  <Section tone="ivoryAlt"><div className="grid gap-8 lg:grid-cols-12 lg:items-center"><div className="lg:col-span-4"><p className="kicker text-accent-700">How to read this showcase</p><h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-navy-950">Not just a screenshot. A way of thinking.</h2></div><div className="grid gap-5 sm:grid-cols-3 lg:col-span-8">{[{n:"01",t:"The problem",d:"What is the person trying to do?"},{n:"02",t:"The decisions",d:"How should the experience or system work?"},{n:"03",t:"The result",d:"What can be tested, understood or improved?"}].map(x=><div key={x.n} className="border-t border-navy-300 pt-4"><span className="text-xs text-accent-700">{x.n}</span><h3 className="mt-3 font-heading text-lg font-semibold text-navy-950">{x.t}</h3><p className="mt-2 text-sm leading-relaxed text-navy-600">{x.d}</p></div>)}</div></div></Section>
-  <Section id="the-work"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="kicker text-accent-700">The work / 01—04</p><h2 className="mt-4 font-heading text-3xl font-semibold text-navy-950 sm:text-5xl">Different problems. Different builds.</h2></div><p className="max-w-xs text-sm leading-relaxed text-navy-500">Choose a discipline to explore the examples and the thinking behind them.</p></div>
-   <div className="mt-10 grid gap-3 border-y border-navy-200 py-5 sm:grid-cols-2 lg:grid-cols-4">{categoryMeta.map((c)=><a key={c.name} href={"#"+c.name.toLowerCase().replace(/ /g,"-")} className="group flex items-start gap-3 p-2 hover:bg-white/70"><c.icon className="mt-1 size-4 text-accent-700"/><span><span className="block text-sm font-semibold text-navy-900">{c.name}</span><span className="mt-1 block text-xs leading-relaxed text-navy-500">{c.description}</span></span></a>)}</div>
-   <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-center">
-    <div className="lg:col-span-7"><Link href={"/projects/"+featured.slug} className="group block"><div className="relative"><ProjectArtwork slug={featured.slug}/><span className="absolute left-4 top-4 bg-[#f7f4ec] px-3 py-1.5 text-[.55rem] font-semibold uppercase tracking-[.15em] text-navy-800">Featured concept / 01</span><span className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full bg-[#182b36] text-white transition-transform group-hover:rotate-45"><ArrowUpRight className="size-5"/></span></div></Link></div>
-    <div className="lg:col-span-5 lg:pl-5"><p className="kicker text-accent-700">{featured.category} · {featured.division}</p><h3 className="mt-4 font-heading text-3xl font-semibold leading-tight text-navy-950 sm:text-4xl">{featured.title}</h3><p className="mt-4 text-base leading-relaxed text-navy-600">{featured.summary}</p><div className="mt-5 flex flex-wrap gap-2">{featured.stack.slice(0,4).map(t=><span key={t} className="border border-navy-200 px-2.5 py-1.5 text-[.65rem] text-navy-600">{t}</span>)}</div><Link href={"/projects/"+featured.slug} className="mt-7 inline-flex items-center gap-3 border-b border-navy-900 pb-2 text-sm font-semibold text-navy-900 group">Explore this concept <ArrowUpRight className="size-4"/></Link><p className="mt-5 text-[.65rem] text-navy-400">Illustrative project concept · Not a verified client case study</p></div>
-   </div>
-   <div className="mt-16 space-y-16">{categoryMeta.map((cat)=>{const items=remaining.filter(p=>p.category===cat.name);if(!items.length)return null;return <section key={cat.name} id={cat.name.toLowerCase().replace(/ /g,"-")} className="scroll-mt-28"><div className="flex items-end justify-between gap-4 border-b border-navy-300 pb-4"><div><span className="text-xs tracking-widest text-accent-700">{cat.label} / DISCIPLINE</span><h3 className="mt-2 font-heading text-2xl font-semibold text-navy-950">{cat.name}</h3><p className="mt-2 max-w-xl text-sm text-navy-500">{cat.description}</p></div><span className="text-xs text-navy-400">{items.length} {items.length===1?"concept":"concepts"}</span></div><div className="mt-6 grid gap-6 md:grid-cols-2">{items.map((p,i)=><Reveal key={p.slug} delay={i*.06}><Link href={"/projects/"+p.slug} className="group grid gap-0 border border-navy-200 bg-[#f8f7f1] transition-colors hover:border-accent-500 sm:grid-cols-[1.1fr_.9fr]"><div className="min-h-[190px] overflow-hidden"><div className="h-full transition-transform duration-500 group-hover:scale-[1.025]"><ProjectArtwork slug={p.slug}/></div></div><div className="flex flex-col justify-between p-5"><div><p className="text-[.62rem] uppercase tracking-[.13em] text-accent-700">{p.division}</p><h4 className="mt-3 font-heading text-xl font-semibold leading-snug text-navy-950">{p.title}</h4><p className="mt-3 text-sm leading-relaxed text-navy-600">{p.summary}</p></div><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-navy-900">View project <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1"/></span></div></Link></Reveal>)}</div></section>})}</div>
-   <InfoNote className="mt-12">All current entries are illustrative examples created to explain the kinds of work learners may explore. They are not represented as completed student projects, client deliveries, placements or testimonials. Real work will be published only after verification and permission.</InfoNote>
-  </Section>
-  <CTASection kicker="Make something worth showing" title="Your learning should leave you with something tangible." lead="Explore a technical programme or the AI Academy, then ask the team what kind of project work is part of the current learning path." primaryCta={{label:"Explore Academics",href:"/academics"}} secondaryCta={{label:"Explore AI Academy",href:"/ai-academy"}}/>
- </main>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
+    <main>
+      <header className="bg-[#14232d] text-[#f4f1e8]">
+        <div className="container-page py-14 md:py-20">
+          <div className="text-xs text-slate-400"><Link href="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-slate-200">Projects</span></div>
+          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="kicker text-[#b5c6b6]">The project notebook / E-School</p>
+              <h1 className="mt-5 max-w-4xl font-heading text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">Start with an idea.<br /><span className="text-[#b5c6b6]">Work it out.</span></h1>
+              <p className="mt-7 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">A collection of practice briefs showing the kinds of problems learners can explore through software and AI. Each one looks at the thinking behind a first version — not just the finished screen.</p>
+            </div>
+            <div className="lg:col-span-4 lg:pb-1">
+              <p className="border-l border-[#8da393]/60 pl-5 text-sm leading-relaxed text-slate-300">These are sample learning exercises written in a learner’s voice. They are not being presented as real student submissions. Actual student work will replace them as it becomes available.</p>
+              <a href="#project-notes" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#c8d7c8] hover:text-white">Browse project notes <ArrowUpRight className="size-4" /></a>
+            </div>
+          </div>
+          <div className="mt-14 grid grid-cols-2 border-t border-white/15 pt-5 sm:grid-cols-4">
+            {categories.map((item) => <a key={item.name} href={"#" + item.name.toLowerCase().replace(/ /g, "-")} className="border-r border-white/10 py-3 pr-3 last:border-0 sm:px-4 first:sm:pl-0"><span className="text-[10px] text-[#b5c6b6]">{item.number}</span><span className="mt-2 block text-sm text-slate-200">{item.name}</span></a>)}
+          </div>
+        </div>
+      </header>
+
+      <Section tone="ivoryAlt">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4"><p className="kicker text-accent-700">A note about the work</p><h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-navy-950">Learning is rarely a straight line.</h2></div>
+          <div className="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+            {[{ n: "01", title: "Find a reason", copy: "Begin with a small problem someone can recognise." }, { n: "02", title: "Make a first version", copy: "Choose only the features that help solve that problem." }, { n: "03", title: "Try to break it", copy: "Test ordinary use, mistakes and the things that need improving." }].map((item) => <div key={item.n} className="border-t border-navy-300 pt-4"><span className="text-xs text-accent-700">{item.n}</span><h3 className="mt-3 font-heading text-lg font-semibold text-navy-950">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-navy-600">{item.copy}</p></div>)}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="project-notes">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div><p className="kicker text-accent-700">Project notes / 01—06</p><h2 className="mt-4 font-heading text-3xl font-semibold text-navy-950 sm:text-5xl">A few ideas worth working on.</h2></div>
+          <p className="max-w-xs text-sm leading-relaxed text-navy-500">Each note opens up the brief, the proposed approach and the skills involved.</p>
+        </div>
+        <div className="mt-10 space-y-14">
+          {categories.map((category) => {
+            const items = projects.filter((project) => project.category === category.name);
+            if (!items.length) return null;
+            return <section key={category.name} id={category.name.toLowerCase().replace(/ /g, "-")} className="scroll-mt-28">
+              <div className="flex items-end justify-between border-b border-navy-300 pb-4"><div><span className="text-xs tracking-widest text-accent-700">{category.number} / PROJECT AREA</span><h3 className="mt-2 font-heading text-2xl font-semibold text-navy-950">{category.name}</h3><p className="mt-1 text-sm text-navy-500">{category.note}</p></div><span className="text-xs text-navy-400">{items.length} {items.length === 1 ? "brief" : "briefs"}</span></div>
+              <div className="mt-6 grid gap-7 md:grid-cols-2">
+                {items.map((project, index) => <article key={project.slug} className="group">
+                  <Link href={"/projects/" + project.slug} className="block overflow-hidden border border-[#d6d8ce]">
+                    <ProjectCover number={String(projects.indexOf(project) + 1).padStart(2, "0")} category={project.category} title={project.title} />
+                  </Link>
+                  <div className="flex items-center justify-between gap-3 pt-4 text-[10px] uppercase tracking-[.14em] text-accent-700"><span>{project.division}</span><span>Sample practice brief</span></div>
+                  <h4 className="mt-2 font-heading text-2xl font-semibold text-navy-950"><Link href={"/projects/" + project.slug} className="hover:text-accent-700">{project.title}</Link></h4>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-navy-600">{project.summary}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">{project.stack.map((tool) => <span key={tool} className="border border-navy-200 px-2.5 py-1.5 text-[11px] text-navy-600">{tool}</span>)}</div>
+                  <Link href={"/projects/" + project.slug} className="mt-5 inline-flex items-center gap-2 border-b border-navy-800 pb-1.5 text-sm font-semibold text-navy-900">Read the project note <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
+                </article>)}
+              </div>
+            </section>;
+          })}
+        </div>
+        <InfoNote className="mt-14">The entries above are sample exercises created to demonstrate the style of project work learners may undertake. They are not actual student submissions or client projects. We will publish real work, with the learner’s permission, as it becomes available.</InfoNote>
+      </Section>
+      <CTASection kicker="Your turn to build" title="The next project could be yours." lead="Explore a programme, practise the fundamentals and work towards a project you can explain and show with confidence." primaryCta={{ label: "Explore Academics", href: "/academics" }} secondaryCta={{ label: "Explore AI Academy", href: "/ai-academy" }} />
+    </main>
+  );
 }

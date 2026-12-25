@@ -1,24 +1,64 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, Check, Layers3, Lightbulb, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Lightbulb, Wrench } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
 import { InfoNote } from "@/components/ui/InfoNote";
 import { projects, getProject } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
-type Params={params:Promise<{slug:string}>};
-export function generateStaticParams(){return projects.map(p=>({slug:p.slug}));}
-export async function generateMetadata({params}:Params):Promise<Metadata>{const {slug}=await params;const p=getProject(slug);if(!p)return {};return pageMetadata({title:p.title+" — Project Showcase",description:p.summary,path:"/projects/"+p.slug});}
-const colors:Record<string,{bg:string;ink:string;accent:string}>={"Web Application":{bg:"#dfe8e2",ink:"#29443d",accent:"#789887"},"Mobile Application":{bg:"#e9e3d6",ink:"#364c43",accent:"#b28b62"},"Software Project":{bg:"#dce2e5",ink:"#263c4a",accent:"#7897a2"},"AI Experiment":{bg:"#e5e3d8",ink:"#354a45",accent:"#839b87"}};
-function DetailArtwork({category,title}:{category:string;title:string}){const c=colors[category]??colors["Web Application"];return <div className="relative overflow-hidden p-5 sm:p-9" style={{background:c.bg}}><div className="absolute -right-16 -top-20 size-64 rounded-full border-[30px]" style={{borderColor:c.accent+"35"}}/><div className="relative mx-auto max-w-[680px] border shadow-2xl" style={{borderColor:c.ink+"35",background:"#f8f7f1"}}><div className="flex h-9 items-center gap-1.5 border-b px-3" style={{borderColor:c.ink+"20",background:"#eeeee8"}}><i className="size-2 rounded-full bg-[#d88e78]"/><i className="size-2 rounded-full bg-[#d9bd7b]"/><i className="size-2 rounded-full bg-[#91a88b]"/><span className="ml-3 text-[.5rem] uppercase tracking-widest" style={{color:c.ink}}>Project study / {category}</span></div><div className="grid min-h-[220px] grid-cols-[.8fr_1.2fr] sm:min-h-[300px]"><div className="flex flex-col justify-between p-4 sm:p-7" style={{background:c.ink,color:"#f5f1e8"}}><div><span className="text-[.52rem] uppercase tracking-[.18em]" style={{color:c.accent}}>Concept / 01</span><h2 className="mt-5 font-heading text-xl font-semibold leading-tight sm:text-3xl">{title}</h2></div><span className="text-[.5rem] uppercase tracking-widest opacity-60">Problem · Process · Outcome</span></div><div className="flex flex-col justify-center gap-3 p-4 sm:p-7"><div className="h-2 w-3/4" style={{background:c.ink}}/><div className="h-1.5 w-1/2" style={{background:c.accent+"80"}}/><div className="mt-3 grid grid-cols-2 gap-2"><div className="aspect-[1.2] border" style={{borderColor:c.accent+"70",background:c.accent+"20"}}/><div className="aspect-[1.2] border" style={{borderColor:c.accent+"70",background:c.accent+"35"}}/></div><div className="mt-2 space-y-2"><div className="h-1 w-full" style={{background:c.ink+"20"}}/><div className="h-1 w-4/5" style={{background:c.ink+"20"}}/><div className="h-1 w-2/3" style={{background:c.ink+"20"}}/></div><div className="mt-2 flex gap-2"><span className="h-5 w-16" style={{background:c.accent}}/><span className="h-5 w-12" style={{background:c.ink+"20"}}/></div></div></div><div className="relative mt-4 flex justify-between text-[.55rem] uppercase tracking-widest" style={{color:c.ink}}><span>Illustrative interface study</span><span>E-School / Projects</span></div></div></div>}
-export default async function ProjectDetailPage({params}:Params){const {slug}=await params;const project=getProject(slug);if(!project)notFound();const others=projects.filter(p=>p.slug!==project.slug).slice(0,3);return <main>
- <header className="bg-[#101d29] text-[#f4f1e8]"><div className="container-page py-12 md:py-16"><div className="text-xs text-slate-400"><Link href="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><Link href="/projects" className="hover:text-white">Projects</Link><span className="mx-2">/</span><span className="text-slate-200">{project.title}</span></div><div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end"><div className="lg:col-span-8"><p className="kicker text-[#a9c2ad]">{project.category} / {project.division}</p><h1 className="mt-5 max-w-4xl font-heading text-4xl font-semibold leading-[1.04] sm:text-6xl">{project.title}</h1><p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{project.summary}</p></div><div className="lg:col-span-4 lg:justify-self-end"><Link href="/projects" className="inline-flex items-center gap-2 border border-white/20 px-4 py-3 text-sm text-slate-200 hover:bg-white/5"><ArrowLeft className="size-4"/> Back to all projects</Link></div></div></div></header>
- <Section><Reveal><DetailArtwork category={project.category} title={project.title}/></Reveal><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><span className="text-[.62rem] uppercase tracking-[.15em] text-accent-700">Illustrative project concept</span><span className="text-xs text-navy-400">Visual study · Not a verified delivery</span></div>
- <div className="mt-14 grid gap-12 lg:grid-cols-12"><div className="lg:col-span-7"><p className="kicker text-accent-700">01 / The idea</p><h2 className="mt-4 font-heading text-3xl font-semibold text-navy-950">The project, explained.</h2><div className="mt-6 space-y-5 text-base leading-relaxed text-navy-600">{project.description.map((p,i)=><Reveal key={i}><p>{p}</p></Reveal>)}</div><div className="mt-10 border-t border-navy-200 pt-7"><div className="flex items-center gap-2"><Lightbulb className="size-4 text-accent-700"/><p className="kicker text-navy-500">What this project helps explore</p></div><ul className="mt-5 grid gap-3 sm:grid-cols-2">{project.features.map(f=><li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-700"><Check className="mt-0.5 size-4 shrink-0 text-accent-700"/>{f}</li>)}</ul></div></div>
- <aside className="lg:col-span-5"><div className="sticky top-28 space-y-5"><div className="border border-navy-200 bg-ivory-50 p-6"><div className="flex items-center gap-2"><Layers3 className="size-4 text-accent-700"/><p className="kicker text-navy-500">Tools & technologies</p></div><div className="mt-5 flex flex-wrap gap-2">{project.stack.map(t=><span key={t} className="border border-navy-200 bg-white px-3 py-2 text-xs text-navy-700">{t}</span>)}</div></div><div className="border border-navy-200 p-6"><div className="flex items-center gap-2"><Workflow className="size-4 text-accent-700"/><p className="kicker text-navy-500">The learning lens</p></div><p className="mt-4 text-sm leading-relaxed text-navy-600">The value is not only in the final screen. It is in understanding the problem, making considered choices, testing the result and being able to explain the work.</p></div><InfoNote>Illustrative example only. This page describes a possible project direction, not a verified student submission or client engagement.</InfoNote></div></aside></div>
- </Section>
- <Section tone="ivoryAlt"><div className="flex items-end justify-between gap-4"><div><p className="kicker text-accent-700">Keep exploring</p><h2 className="mt-3 font-heading text-3xl font-semibold text-navy-950">More project directions.</h2></div><Link href="/projects" className="hidden items-center gap-2 text-sm font-semibold text-navy-800 sm:inline-flex">All projects <ArrowUpRight className="size-4"/></Link></div><div className="mt-7 grid gap-4 md:grid-cols-3">{others.map(p=><Link key={p.slug} href={"/projects/"+p.slug} className="group border border-navy-200 bg-white p-5 transition-colors hover:border-accent-500"><span className="text-[.6rem] uppercase tracking-widest text-accent-700">{p.category}</span><h3 className="mt-3 font-heading text-lg font-semibold text-navy-950">{p.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-relaxed text-navy-600">{p.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-navy-800">Explore concept <ArrowUpRight className="size-3.5"/></span></Link>)}</div></Section>
- <CTASection kicker="Start building" title="Learn the skills behind the work." lead="Explore the technical programmes or the AI Academy and ask the team about the project work included in the current learning path." primaryCta={{label:"Explore Academics",href:"/academics"}} secondaryCta={{label:"Explore AI Academy",href:"/ai-academy"}}/>
- </main>}
+
+type Params = { params: Promise<{ slug: string }> };
+export function generateStaticParams() { return projects.map((project) => ({ slug: project.slug })); }
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return pageMetadata({ title: project.title + " — Project Notes", description: project.summary, path: "/projects/" + project.slug });
+}
+
+export default async function ProjectDetailPage({ params }: Params) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+  const related = projects.filter((item) => item.slug !== project.slug && item.category === project.category).slice(0, 2);
+  const number = String(projects.indexOf(project) + 1).padStart(2, "0");
+
+  return <main>
+    <header className="bg-[#14232d] text-[#f4f1e8]">
+      <div className="container-page py-12 md:py-16">
+        <div className="text-xs text-slate-400"><Link href="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><Link href="/projects" className="hover:text-white">Projects</Link><span className="mx-2">/</span><span className="text-slate-200">{project.title}</span></div>
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8"><p className="kicker text-[#b5c6b6]">Practice file / {number} · {project.category}</p><h1 className="mt-5 max-w-4xl font-heading text-4xl font-semibold leading-[1.04] sm:text-6xl">{project.title}</h1><p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{project.summary}</p></div>
+          <div className="lg:col-span-4 lg:justify-self-end"><Link href="/projects" className="inline-flex items-center gap-2 border border-white/20 px-4 py-3 text-sm text-slate-200 hover:bg-white/5"><ArrowLeft className="size-4" /> All project notes</Link></div>
+        </div>
+      </div>
+    </header>
+
+    <Section>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <div className="border border-[#d8d9d0] bg-[#f8f6ef]">
+            <div className="flex items-center justify-between border-b border-[#dedfd6] px-5 py-3"><span className="text-[10px] uppercase tracking-[.18em] text-[#718276]">Learner-style project note</span><span className="text-[10px] text-[#92988d]">Sample / {number}</span></div>
+            <div className="p-6 sm:p-9">
+              <p className="font-heading text-2xl leading-snug text-[#2b4038] sm:text-3xl">“{project.title}”</p>
+              <div className="mt-6 h-px w-16 bg-[#8da18f]" />
+              <div className="mt-7 space-y-5 text-base leading-[1.85] text-navy-700">{project.description.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+              <div className="mt-8 border-t border-[#dedfd6] pt-5"><p className="text-[10px] uppercase tracking-[.16em] text-[#718276]">What I would focus on</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{project.features.map((feature) => <div key={feature} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy-700"><Check className="mt-0.5 size-4 shrink-0 text-accent-700" />{feature}</div>)}</div></div>
+            </div>
+          </div>
+          <div className="mt-8 border-l-2 border-[#9caf9e] pl-5"><div className="flex items-center gap-2"><Lightbulb className="size-4 text-accent-700" /><p className="kicker text-navy-500">A useful question to ask</p></div><p className="mt-3 text-sm leading-relaxed text-navy-600">If someone used this for the first time, where might they get confused? That is a good place to begin testing and improving the project.</p></div>
+        </div>
+
+        <aside className="space-y-5 lg:col-span-4">
+          <div className="border border-navy-200 bg-ivory-50 p-6"><div className="flex items-center gap-2"><Wrench className="size-4 text-accent-700" /><p className="kicker text-navy-500">Tools to explore</p></div><div className="mt-5 flex flex-wrap gap-2">{project.stack.map((tool) => <span key={tool} className="border border-navy-200 bg-white px-3 py-2 text-xs text-navy-700">{tool}</span>)}</div></div>
+          <div className="border border-navy-200 p-6"><p className="kicker text-navy-500">Project area</p><p className="mt-3 font-heading text-xl font-semibold text-navy-950">{project.division}</p><p className="mt-2 text-sm leading-relaxed text-navy-600">{project.category}</p></div>
+          <InfoNote>This is an illustrative practice brief written in a learner-style voice. It is not a real student submission. Real project notes will be added when learner work is available and approved for publication.</InfoNote>
+        </aside>
+      </div>
+    </Section>
+
+    {related.length > 0 && <Section tone="ivoryAlt"><div className="flex items-end justify-between gap-4"><div><p className="kicker text-accent-700">Keep exploring</p><h2 className="mt-3 font-heading text-3xl font-semibold text-navy-950">More in this area.</h2></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800">All projects <ArrowUpRight className="size-4" /></Link></div><div className="mt-7 grid gap-4 sm:grid-cols-2">{related.map((item) => <Link key={item.slug} href={"/projects/" + item.slug} className="border border-navy-200 bg-white p-6 transition-colors hover:border-accent-500"><span className="text-[10px] uppercase tracking-widest text-accent-700">{item.category}</span><h3 className="mt-3 font-heading text-xl font-semibold text-navy-950">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-navy-600">{item.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-navy-800">Read project note <ArrowUpRight className="size-3.5" /></span></Link>)}</div></Section>}
+    <CTASection kicker="Make your own" title="Build something you can call your work." lead="Explore the programmes and start with a problem you would genuinely like to solve." primaryCta={{ label: "Explore Academics", href: "/academics" }} secondaryCta={{ label: "Explore AI Academy", href: "/ai-academy" }} />
+  </main>;
+}
