@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, FolderGit2, MessageSquare, Presentation, Check } from "lucide-react";
+import { ArrowUpRight, FileText, FolderGit2, MessageSquare, Presentation } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, GitBranch, Code2, MessageSquareText, ClipboardCheck, Check } from "lucide-react";
+import { ArrowUpRight, GitBranch, Code2, MessageSquareText, ClipboardCheck, Check } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
