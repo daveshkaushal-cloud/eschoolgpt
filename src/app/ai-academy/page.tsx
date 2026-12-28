@@ -73,11 +73,11 @@ function AcademyWorkflowVisual() {
 
 
 function ProgrammeArtwork({ slug }: { slug: string }) {
-  const isFundamentals = slug === "ai-fundamentals";
-  const isCoding = slug === "ai-for-coding";
-  const isResearch = slug === "ai-for-research";
-  const isDesign = slug === "ai-for-design";
-  const isVideo = slug === "ai-for-video-and-content-creation";
+  const isFundamentals = slug === "ai-for-everyone";
+  const isCoding = slug === "smart-coding-with-ai";
+  const isResearch = slug === "smart-digital-marketing-internship";
+  const isDesign = false;
+  const isVideo = slug === "viral-lab-ai-creator-studio";
 
   return (
     <div aria-hidden="true" className="relative aspect-[16/9] overflow-hidden border border-white/10 bg-[#111c28] p-4 sm:p-5">
@@ -209,7 +209,7 @@ export default function AiAcademyPage() {
             <Reveal>
               <p className="kicker text-lime-700">A new kind of literacy</p>
               <h2 className="mt-5 max-w-lg font-heading text-3xl font-semibold leading-[1.12] tracking-tight text-navy-950 sm:text-4xl">
-                AI is a toolset.<br />Knowing how to use it is a skill.
+                Four practical tracks.<br />One useful new skillset.
               </h2>
               <div className="mt-8 h-px w-16 bg-lime-600" />
             </Reveal>
@@ -217,10 +217,10 @@ export default function AiAcademyPage() {
           <div className="lg:col-span-7 lg:pt-1">
             <Reveal delay={0.1}>
               <p className="max-w-2xl text-lg leading-relaxed text-navy-700">
-                Artificial intelligence is moving into everyday work: writing and reviewing code, exploring ideas, analysing information, producing media and connecting digital tasks. The value is not simply knowing which tool to open. It is learning how to ask better questions, assess the result and decide what should happen next.
+                Artificial intelligence is changing how people write code, create images and video, research information and plan advertising. These four short Summer Internship tracks introduce the tools and the judgement needed to use them well.
               </p>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-600">
-                That is the focus of E-School AI Academy: practical learning with human judgement at the centre.
+                Each track runs for up to six weeks, with two classes each week. Learners explore the basics, practise with guided exercises and learn to review the results.
               </p>
             </Reveal>
           </div>
@@ -262,15 +262,15 @@ export default function AiAcademyPage() {
           </div>
         </div>
 
-        <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-9 grid gap-5 md:grid-cols-2">
           {aiCourses.map((course, i) => (
             <Reveal key={course.slug} delay={0.04 * i}>
               <Link href={`/ai-academy/${course.slug}`} className="group flex h-full flex-col border border-white/12 bg-[#172330] p-3 transition-colors duration-300 hover:border-lime-300/50 hover:bg-[#1d2b38] sm:p-4">
                 <ProgrammeArtwork slug={course.slug} />
                 <div className="flex flex-1 flex-col px-2 pb-3 pt-5 sm:px-3 sm:pb-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-heading text-xs font-semibold tracking-[0.16em] text-lime-400">{course.number} <span className="text-navy-500">/ 06</span></span>
-                    <span className="text-[0.58rem] uppercase tracking-[0.15em] text-navy-500">Programme</span>
+                    <span className="font-heading text-xs font-semibold tracking-[0.16em] text-lime-400">{course.number} <span className="text-navy-500">/ 04</span></span>
+                    <span className="text-[0.58rem] uppercase tracking-[0.15em] text-navy-500">Summer Internship</span>
                   </div>
                   <h3 className="mt-4 min-h-[3.4rem] font-heading text-xl font-semibold leading-tight tracking-tight text-ivory-50 transition-colors group-hover:text-lime-200 sm:text-[1.35rem]">{course.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-navy-300">{course.tagline}</p>
