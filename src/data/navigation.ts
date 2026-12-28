@@ -58,41 +58,11 @@ export const primaryNav: NavItem[] = [
     label: "AI Academy",
     href: "/ai-academy",
     children: [
-      {
-        label: "AI Academy Overview",
-        href: "/ai-academy",
-        description: "The dedicated AI education division",
-      },
-      {
-        label: "AI Fundamentals",
-        href: "/ai-academy/ai-fundamentals",
-        description: "How modern AI tools work — and how to use them well",
-      },
-      {
-        label: "AI for Coding",
-        href: "/ai-academy/ai-for-coding",
-        description: "AI pair-programming and developer workflows",
-      },
-      {
-        label: "AI for Research",
-        href: "/ai-academy/ai-for-research",
-        description: "AI-assisted study, analysis and writing",
-      },
-      {
-        label: "AI for Design",
-        href: "/ai-academy/ai-for-design",
-        description: "Visual design with AI creative tools",
-      },
-      {
-        label: "AI for Video & Content",
-        href: "/ai-academy/ai-for-video-and-content-creation",
-        description: "AI-assisted media production",
-      },
-      {
-        label: "AI Automation & Agents",
-        href: "/ai-academy/ai-automation-and-agents",
-        description: "Automating work with AI workflows and agents",
-      },
+      { label: "AI Academy Overview", href: "/ai-academy", description: "Four Summer Internship tracks in practical AI" },
+      { label: "AI for Everyone", href: "/ai-academy/ai-for-everyone", description: "Understand AI and explore the tools" },
+      { label: "Smart Coding with AI", href: "/ai-academy/smart-coding-with-ai", description: "Use AI across coding and website development" },
+      { label: "The Viral Lab: AI Creator Studio", href: "/ai-academy/viral-lab-ai-creator-studio", description: "Prompting, AI images, video and editing" },
+      { label: "Smart Digital Marketing Internship", href: "/ai-academy/smart-digital-marketing-internship", description: "Google, Bing and Meta advertising with AI" },
     ],
   },
   { label: "Software Development", href: "/software-development" },

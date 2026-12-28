@@ -31,6 +31,7 @@ const initial: FormState = {
 const enquiryTypes = [
   "Technical Academics — course enquiry",
   "E-School AI Academy — programme enquiry",
+  "Summer AI Internship — programme enquiry",
   "Summer training",
   "Internship",
   "Placement assistance",
@@ -68,7 +69,8 @@ export function EnquiryForm() {
   const courseOptions: Record<string, string[]> = {
     "Technical Academics — course enquiry": courses.map((c) => c.title),
     "E-School AI Academy — programme enquiry": aiCourses.map((c) => c.title),
-    "Summer training": ["Programming foundations", "Web development", "Mobile development", "Cloud & data", "AI Academy tracks"],
+    "Summer AI Internship — programme enquiry": aiCourses.map((c) => c.title),
+    "Summer training": ["Programming foundations", "Web development", "Mobile development", "Cloud & data", ...aiCourses.map((c) => c.title)],
   };
   const availableCourses = form.enquiryType ? (courseOptions[form.enquiryType] ?? []) : [];
 

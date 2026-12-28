@@ -71,7 +71,7 @@ export default async function AiCoursePage({ params }: Params) {
         <Reveal delay={0.25} className="mt-8 flex flex-wrap gap-2.5">
           <Tag tone="dark">E-School AI Academy</Tag>
           <Tag tone="dark">Dedicated AI division</Tag>
-          <Tag tone="dark">Proposed programme</Tag>
+          <Tag tone="dark">Summer Internship</Tag>
         </Reveal>
       </PageHero>
 
@@ -141,6 +141,7 @@ export default async function AiCoursePage({ params }: Params) {
                       </div>
                     </div>
                   </dl>
+                  {course.duration ? <div className="mt-6 border-t border-ivory-300 pt-5"><p className="text-[0.8rem] font-semibold text-navy-900">Internship format</p><p className="mt-1 text-[0.85rem] text-navy-600">{course.duration} · {course.classesPerWeek} classes per week · approximately 12 classes</p></div> : null}
                   <div className="mt-6 border-t border-ivory-300 pt-5">
                     <p className="flex items-center gap-2 text-[0.8rem] font-semibold text-navy-900">
                       <Wrench aria-hidden className="size-4 text-lime-600" />
@@ -178,10 +179,7 @@ export default async function AiCoursePage({ params }: Params) {
               </Reveal>
 
               <InfoNote>
-                This is a proposed AI Academy programme area. Fees, duration,
-                certification and faculty allocation are confirmed by
-                E-School management before enrolment opens — enquire for the
-                current status.
+                This Summer Internship track is planned for up to six weeks with two classes per week. Exact dates, fees and enrolment availability are confirmed by E-School.
               </InfoNote>
             </div>
           </div>

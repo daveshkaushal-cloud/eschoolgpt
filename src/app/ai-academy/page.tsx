@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "E-School AI Academy — Practical AI Education in Bareilly",
   description:
-    "Explore E-School AI Academy, a dedicated learning division with separate classes and teachers for practical AI across coding, research, design, content and automation.",
+    "Explore E-School AI Academy, a dedicated learning division with separate classes and teachers for practical AI across AI literacy, coding, creative production and digital marketing.",
   path: "/ai-academy",
 });
 
@@ -184,11 +184,11 @@ export default function AiAcademyPage() {
               </Reveal>
               <Reveal delay={0.16}>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy-200 md:text-xl">
-                  A dedicated AI learning division from E-School. Separate classes and dedicated teachers help students explore how AI can be applied to coding, research, design, content creation and automation.
+                  A dedicated AI learning division from E-School. Four Summer Internship tracks introduce AI literacy, AI-assisted coding, creative production and digital advertising.
                 </p>
               </Reveal>
               <Reveal delay={0.22} className="mt-9 flex flex-wrap gap-3">
-                <Button href="#programmes" variant="lime" size="lg" withArrow>Explore the programmes</Button>
+                <Button href="#programmes" variant="lime" size="lg" withArrow>Explore the Summer Internship</Button>
                 <Button href="/contact" variant="onDark" size="lg">Talk to the Academy</Button>
               </Reveal>
               <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-5 text-[0.65rem] uppercase tracking-[0.15em] text-navy-400">
@@ -237,26 +237,26 @@ export default function AiAcademyPage() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.15em] text-navy-400">Four connected areas of applied AI learning</p>
+        <p className="mt-4 text-[0.65rem] uppercase tracking-[0.15em] text-navy-400">Four focused Summer Internship tracks</p>
       </Section>
 
       <Section tone="navy" id="programmes" ariaLabel="AI Academy programmes">
         <div className="grid gap-8 border-b border-white/15 pb-9 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="kicker text-lime-400">Choose your starting point <span className="ml-2 text-navy-500">/ 01—06</span></p>
+              <p className="kicker text-lime-400">Choose your starting point <span className="ml-2 text-navy-500">/ 01—04</span></p>
               <h2 className="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ivory-50 sm:text-5xl lg:text-6xl">
-                Six ways to put<br /><span className="text-lime-400">AI into practice.</span>
+                Four ways to put<br /><span className="text-lime-400">AI into practice.</span>
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-5 lg:justify-self-end">
             <Reveal delay={0.1}>
               <p className="max-w-md text-base leading-relaxed text-navy-300">
-                Start with the area that interests you. Each programme connects AI knowledge to a different kind of practical work—from understanding the tools to creating and building with them.
+                Choose a track that matches your interests. Each one is designed for a short, practical Summer Internship with two classes each week.
               </p>
               <div className="mt-5 flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.16em] text-navy-500">
-                <span className="h-px w-8 bg-lime-400/70" /> Six proposed learning programmes
+                <span className="h-px w-8 bg-lime-400/70" /> Four Summer Internship tracks
               </div>
             </Reveal>
           </div>
@@ -285,7 +285,7 @@ export default function AiAcademyPage() {
         </div>
         <div className="mt-7">
           <InfoNote toneDark title="Programme information">
-            These are proposed programme areas. Final curriculum, schedules, fees, duration, certification and enrolment availability must be confirmed by E-School management before publication.
+            Summer Internship format: up to six weeks with two classes per week (approximately 12 classes). Exact dates, fees and enrolment availability are confirmed by E-School.
           </InfoNote>
         </div>
       </Section>
@@ -334,7 +334,7 @@ export default function AiAcademyPage() {
             <div className="bg-navy-975 p-7 text-ivory-50 md:p-8">
               <p className="kicker text-lime-400">E-School AI Academy</p>
               <h3 className="mt-4 font-heading text-2xl font-semibold">Applied AI skills</h3>
-              <p className="mt-3 text-sm leading-relaxed text-navy-300">AI for coding, research, design, content, automation and building AI-powered applications.</p>
+              <p className="mt-3 text-sm leading-relaxed text-navy-300">AI literacy, AI-assisted coding, AI image and video creation, and digital advertising.</p>
               <a href="#programmes" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-lime-300 hover:text-lime-200">Explore AI programmes <ArrowDownRight aria-hidden className="size-4" /></a>
             </div>
           </div>
