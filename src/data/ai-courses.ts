@@ -1,185 +1,46 @@
 import type { AiCourse } from "./types";
 
-/* ==========================================================================
-   E-SCHOOL AI ACADEMY — proposed programme areas.
-
-   These are PROPOSED learning areas for the new dedicated AI division.
-   No fees, durations, faculty names or certifications are published here:
-   each is confirmed by E-School management before enrolment opens.
-   ========================================================================== */
-
+/** E-School Summer AI Internship: up to six weeks, two classes per week. */
 export const aiCourses: AiCourse[] = [
-  {
-    slug: "ai-fundamentals",
-    title: "AI Fundamentals",
-    number: "01",
-    tagline: "Understand what modern AI actually is — and use it with judgement.",
-    summary:
-      "The starting point of the AI Academy: how large language models and generative AI systems work, where they fail, and how to use them well in everyday work.",
-    overview: [
-      "AI Fundamentals replaces mystery with mental models. Students learn what happens when a prompt is sent, why models sometimes get things confidently wrong, what context windows and parameters mean in practice, and how the AI landscape — chat assistants, image generation, voice tools and agents — fits together.",
-      "The course is deliberately tool-agnostic and concept-first. Every session pairs understanding with guided practice: students compare model outputs, verify AI claims against real sources, and build disciplined prompting habits that carry into every later AI Academy programme.",
-    ],
-    whatYouLearn: [
-      "How large language models generate text — capabilities and limits",
-      "Prompting fundamentals: instructions, context, examples, iteration",
-      "Recognising hallucinations and verifying AI output responsibly",
-      "The AI tool landscape: assistants, image models, voice, code tools",
-      "Data privacy and professional boundaries when using AI at work",
-      "A personal AI workflow students can defend and explain",
-    ],
-    tools: ["Leading chat assistants", "Image generation tools", "Voice and transcription tools", "Comparison exercises across models"],
-    practice: [
-      "Guided prompting labs with structured feedback",
-      "Verification exercises: catching and correcting AI errors",
-      "Tool comparison studies",
-      "Capstone: document a complete personal AI workflow",
-    ],
-    suitedTo: "Every student and professional who wants to use AI deliberately rather than casually.",
-  },
-  {
-    slug: "ai-for-coding",
-    title: "AI for Coding",
-    number: "02",
-    tagline: "AI as a programming partner — without letting it think for you.",
-    summary:
-      "Using AI assistants across the software workflow: writing, explaining, debugging, testing and reviewing code with professional judgement.",
-    overview: [
-      "AI coding assistants have changed how software is written — for teams that know how to drive them. This programme teaches AI-assisted development as a craft: generating useful code, understanding what the AI produced, debugging together, writing tests through AI, and reviewing generated code critically before trusting it.",
-      "Students work in real editors with AI tools embedded in the workflow, on small but genuine projects. The standard throughout: AI accelerates the work, the student remains accountable for the result.",
-    ],
-    whatYouLearn: [
-      "AI pair-programming: prompting for code, iteration and refinement",
-      "Explaining and reviewing AI-generated code before accepting it",
-      "AI-assisted debugging and error diagnosis",
-      "Generating and improving tests and documentation",
-      "Refactoring legacy code with AI assistance",
-      "Where AI coding helps — and where it should be switched off",
-    ],
-    tools: ["AI code assistants in modern editors", "Leading coding-capable models", "Developer tooling: editors, terminals, Git"],
-    practice: [
-      "Build features with AI assistance under code review",
-      "Debug deliberately broken codebases with AI",
-      "Test-generation exercises",
-      "Capstone: ship a small application built AI-assisted, then explain its code unaided",
-    ],
-    suitedTo: "Students in any programming course, and developers modernising their workflow.",
-  },
-  {
-    slug: "ai-for-research",
-    title: "AI for Research",
-    number: "03",
-    tagline: "Serious study, analysis and writing — accelerated by AI.",
-    summary:
-      "AI-assisted research methods: literature and information gathering, synthesis, structured analysis and academic writing with integrity.",
-    overview: [
-      "AI can compress the mechanical half of research — finding, summarising, organising and drafting — so the researcher's judgement goes where it matters. This programme teaches that division of labour properly: deep research patterns with AI tools, source verification, structured note-taking and synthesis across many documents.",
-      "Writing is treated as a craft: AI for outlines, critique and editing passes while every claim, citation and argument remains the student's own responsibility. Academic integrity is taught as an explicit module, not a footnote.",
-    ],
-    whatYouLearn: [
-      "Deep research workflows with AI: query design and source gathering",
-      "Summarising long documents and extracting structured notes",
-      "Verifying sources and cross-checking AI-provided facts",
-      "AI-assisted outlines, drafts and editing passes",
-      "Citation discipline and academic integrity with AI",
-      "Presenting research with AI-prepared visuals and materials",
-    ],
-    tools: ["Research-capable AI tools", "Document analysis assistants", "Note-taking and synthesis tooling"],
-    practice: [
-      "Full research cycle on a chosen topic: gather → verify → synthesise",
-      "Long-document analysis exercises",
-      "Writing clinics with AI critique",
-      "Capstone: a verified, properly cited research briefing",
-    ],
-    suitedTo: "Students, academicians and professionals who read, analyse and write for a living.",
-  },
-  {
-    slug: "ai-for-design",
-    title: "AI for Design",
-    number: "04",
-    tagline: "Visual design with AI in the creative loop.",
-    summary:
-      "AI-assisted visual design: concepting, image generation, editing workflows and preparing production-ready design assets with a designer's eye.",
-    overview: [
-      "AI image tools have become genuine design instruments — in the hands of someone with visual judgement. This programme builds both: design fundamentals (composition, colour, typography, hierarchy) and the AI workflows that multiply them — brief writing for image models, iterating on concepts, refining assets and editing generated work into deliverables.",
-      "Students run realistic design assignments — brand concepts, social assets, UI mockups, presentation visuals — learning when generation accelerates the work and when a human hand must finish it.",
-    ],
-    whatYouLearn: [
-      "Design fundamentals that make AI output usable: layout, colour, type",
-      "Prompting image models for specific, brand-appropriate visuals",
-      "Iterating and art-directing generated imagery",
-      "Editing AI output into production-ready assets",
-      "AI-assisted UI and mockup exploration",
-      "Building a repeatable AI design workflow",
-    ],
-    tools: ["Leading image generation platforms", "AI editing and retouching tools", "Design tooling fundamentals"],
-    practice: [
-      "Brief-to-concept design exercises",
-      "Style-consistent asset sets",
-      "UI concept exploration with AI",
-      "Capstone: a small brand kit concepted, generated and finished",
-    ],
-    suitedTo: "Aspiring designers, content creators and developers who want stronger visual output.",
-  },
-  {
-    slug: "ai-for-video-and-content-creation",
-    title: "AI for Video & Content Creation",
-    number: "05",
-    tagline: "Media production with an AI-accelerated pipeline.",
-    summary:
-      "Planning, producing and publishing video, audio and written content with AI accelerating every stage — scripts, voice, editing and packaging.",
-    overview: [
-      "Modern content creation is a pipeline: research, scripting, recording, editing, packaging and publishing. AI now accelerates each stage — and this programme teaches the full pipeline with AI at each step, from AI-assisted script development and voice synthesis to automated editing assistance and platform-ready packaging.",
-      "Students produce complete pieces — short videos, audio content and written series — with honest attention to disclosure norms and the ethics of synthetic media. The craft standard is simple: audiences should want to watch it, not merely tolerate it.",
-    ],
-    whatYouLearn: [
-      "Content planning and scripting with AI assistance",
-      "Text-to-speech and voice workflows used responsibly",
-      "AI-assisted video editing and captioning",
-      "Thumbnails, packaging and platform optimisation",
-      "Written content series with AI drafting under human editing",
-      "Disclosure and ethics of synthetic media",
-    ],
-    tools: ["AI video editing tools", "Text-to-speech engines", "AI writing assistants", "Captioning and translation tools"],
-    practice: [
-      "Script-to-published-video production cycles",
-      "Audio content production exercises",
-      "Written series with AI-assisted drafting and human editing",
-      "Capstone: a published, audience-ready content piece",
-    ],
-    suitedTo: "Creators, marketers, students and entrepreneurs producing content at any scale.",
-  },
-  {
-    slug: "ai-automation-and-agents",
-    title: "AI Automation & Agents",
-    number: "06",
-    tagline: "Connect AI into real workflows that run themselves.",
-    summary:
-      "The advanced tier: building AI automations, custom chatbots and multi-step agents that connect tools, data and decisions with human oversight.",
-    overview: [
-      "The frontier of practical AI is automation — systems where AI doesn't just answer, but acts: reading inputs, following multi-step instructions, using tools and handing results back to a human. This programme covers workflow automation platforms, custom chatbots grounded in your own documents, and agent patterns that chain steps reliably.",
-      "Advanced application development with AI — including production chatbot and agent building — is included as a guided extension for students who complete the core work, subject to final curriculum confirmation. Throughout, automation is taught with governance: testing, logging and human checkpoints.",
-    ],
-    whatYouLearn: [
-      "Workflow automation: triggers, actions and tool connections",
-      "Prompt engineering for reliable, repeatable agent instructions",
-      "Custom chatbots grounded in documents and knowledge bases",
-      "Multi-step agent patterns: tools, memory and verification",
-      "Human-in-the-loop design, monitoring and safe failure",
-      "Extending automations into real application development",
-    ],
-    tools: ["Automation platforms", "Chatbot-building frameworks", "Document-grounding systems", "Agent orchestration tools"],
-    practice: [
-      "Build and run a personal workflow automation",
-      "Custom document-grounded chatbot project",
-      "Multi-step agent exercise with verification gates",
-      "Capstone: an automation or assistant solving a real recurring task",
-    ],
-    suitedTo: "Students comfortable with digital tools who want AI doing work, not just answering questions.",
-  },
-];
-
-/** Look up an AI programme by slug (used by /ai-academy/[slug]). */
-export function getAiCourse(slug: string): AiCourse | undefined {
-  return aiCourses.find((c) => c.slug === slug);
+{
+slug:"ai-for-everyone",title:"AI for Everyone",number:"01",
+tagline:"Understand what AI is, what it can do and how to choose the right tools.",
+summary:"A practical introduction to artificial intelligence, modern AI tools, prompting and responsible use.",
+overview:["Start with the basics: what artificial intelligence means, how generative AI produces text and images, and how AI tools are changing everyday study and work. The focus is on understanding the possibilities without treating every AI answer as fact.","Learners explore different categories of AI tools, practise writing and improving prompts, compare outputs and learn how to verify information. The aim is to understand where AI is useful and how to use it thoughtfully."],
+whatYouLearn:["What AI is and the difference between common AI technologies","How generative AI tools respond to prompts","Prompting with clear instructions, context and examples","AI tools for writing, research, images, audio and productivity","How to compare tools and choose one for a task","Recognising inaccurate output, checking facts and using AI responsibly"],
+tools:["AI chat assistants","Image and media generation tools","Research and productivity assistants","Prompting and comparison workflows"],
+practice:["Try the same task across different AI tools and compare the results","Improve a prompt through structured iterations","Use AI to organise information and create a useful first draft","Check an AI-generated answer against reliable source material"],
+suitedTo:"Beginners, students and curious learners who want a practical starting point with AI.",duration:"Up to 6 weeks",classesPerWeek:2
+},
+{
+slug:"smart-coding-with-ai",title:"Smart Coding with AI",number:"02",
+tagline:"Use AI as a coding partner—from the first idea to a working website.",
+summary:"Learn how AI can support coding and website development, choose tools for different tasks, and review and improve AI-generated code.",
+overview:["Explore how AI is changing the way websites and software are developed. Learners see how coding assistants can help explain code, plan a page, create components, find errors and speed up repetitive tasks.","The course compares categories of AI development tools and introduces a practical workflow for building a small web experience. AI can suggest code, but learners are taught to understand what they use, test it and make the final decisions themselves."],
+whatYouLearn:["How AI coding assistants work and where they are useful","Choosing tools for website planning, front-end development and debugging","Writing prompts for HTML, CSS, JavaScript and component-based interfaces","Using AI to explain code and troubleshoot errors","Reviewing, testing and improving generated code","Understanding limitations, security and the importance of human review"],
+tools:["AI coding assistants","AI-enabled code editors","Web development tools","Browser and debugging tools"],
+practice:["Turn a simple brief into a page plan with AI assistance","Build and refine a small website section","Ask AI to explain and debug a code example","Review the result in a browser and correct issues"],
+suitedTo:"Beginners curious about coding, students learning web development and learners interested in AI-assisted software creation.",duration:"Up to 6 weeks",classesPerWeek:2
+},
+{
+slug:"viral-lab-ai-creator-studio",title:"The Viral Lab: AI Creator Studio",number:"03",
+tagline:"From a good prompt to images, video and content with a point of view.",
+summary:"Learn creative fundamentals, prompting, AI image generation and the basics of video editing and content production.",
+overview:["Good creative work starts before the tool opens. Learners are introduced to visual storytelling, content ideas, framing, sequencing and editing, then explore how prompts can guide AI image and video tools.","The programme moves through a simple creator workflow: shape an idea, write a prompt, generate options, select and refine assets, and assemble a short piece of content. Learners are encouraged to edit and review the output rather than publish the first result."],
+whatYouLearn:["Creative briefs, content ideas and basic visual storytelling","What prompting is and how to write useful image and video prompts","Generating and refining images with AI tools","Exploring AI-assisted video creation and editing","Basic editing concepts: cuts, pacing, captions, audio and sequence","Preparing content for digital platforms and reviewing it before publishing"],
+tools:["AI image generation tools","AI video tools","Video editing software","Captioning and content assistants"],
+practice:["Turn a short brief into a set of image prompts","Generate and refine a small visual sequence","Plan and edit a short video or reel","Prepare a thumbnail, caption and final content check"],
+suitedTo:"Aspiring creators, students and beginners interested in images, video editing and digital content.",duration:"Up to 6 weeks",classesPerWeek:2
+},
+{
+slug:"smart-digital-marketing-internship",title:"Smart Digital Marketing Internship",number:"04",
+tagline:"Understand digital ads, manage campaigns and use AI to work smarter.",
+summary:"An introduction to Google Ads, Microsoft/Bing Ads and Meta Ads, campaign planning, advertising metrics and AI-assisted campaign workflows.",
+overview:["Learn the language and moving parts of paid digital advertising. The programme introduces Google Ads, Microsoft Advertising (Bing) and Meta Ads, explaining how campaigns are structured, how audiences and budgets are considered, and what to monitor after a campaign goes live.","Learners unpack terms such as CPC, CPM, CTR, impressions, reach, conversions and CPA, then explore how AI can assist with research, audience ideas, ad copy variations and reporting. The emphasis is on understanding and responsible campaign management—not promising results."],
+whatYouLearn:["The basics of digital marketing and paid advertising","How Google Ads, Microsoft/Bing Ads and Meta Ads are structured","Campaign objectives, audiences, budgets, keywords and placements","Metrics and abbreviations: CPC, CPM, CTR, CPA, reach and conversions","Campaign monitoring, optimisation and basic performance reporting","Using AI to brainstorm ad copy, organise research and support campaign analysis"],
+tools:["Google Ads","Microsoft Advertising (Bing)","Meta Ads Manager","AI writing and analysis assistants"],
+practice:["Read and interpret a sample campaign brief","Map an objective to a suitable campaign structure","Draft ad copy variations with AI and review them for accuracy","Read a sample performance report and explain its key metrics"],
+suitedTo:"Beginners interested in digital marketing, advertising, social media campaigns and AI-supported marketing work.",duration:"Up to 6 weeks",classesPerWeek:2
 }
+];
+export function getAiCourse(slug:string):AiCourse|undefined{return aiCourses.find((course)=>course.slug===slug);}
