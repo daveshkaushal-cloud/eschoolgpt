@@ -1,50 +1,219 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Code2, BriefcaseBusiness, Users, Laptop } from "lucide-react";
+import {
+  ArrowDownRight, ArrowUpRight, BookOpen, BriefcaseBusiness,
+  Code2, GraduationCap, Users
+} from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
 import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata({title:"Career & Training — Learn, Practise and Prepare | E-School",description:"Explore E-School's summer training, internships, placement preparation and alumni pathways.",path:"/career-training"});
-const pathways=[{no:"01",title:"Summer Training",href:"/summer-training",label:"FOCUSED LEARNING",copy:"Use a dedicated learning period to strengthen a technical skill, practise with guidance and work towards a project.",icon:BookOpen,kind:"summer"},{no:"02",title:"Internships",href:"/internship",label:"APPLIED EXPERIENCE",copy:"Explore how classroom knowledge translates into project work, team practices and professional expectations.",icon:Code2,kind:"intern"},{no:"03",title:"Placement Assistance",href:"/placement-assistance",label:"CAREER PREPARATION",copy:"Build a clearer picture of your strengths, prepare your portfolio and approach the next opportunity with purpose.",icon:BriefcaseBusiness,kind:"career"},{no:"04",title:"Alumni",href:"/alumni",label:"THE COMMUNITY",copy:"Stay connected with E-School and share the learning, work and experiences that shape your journey after a programme.",icon:Users,kind:"alumni"}];
-function Artwork({kind}:{kind:string}){
- const shell="relative min-h-[260px] overflow-hidden p-5 sm:p-6";
- if(kind==="summer") return <div className={shell+" bg-[#e7dfce]"}>
-  <div className="absolute -right-10 -top-12 size-48 rounded-full border-[28px] border-[#d4c5a8]/60"/>
-  <div className="absolute bottom-0 left-0 h-12 w-full bg-[#d4c5a8]/45"/>
-  <div className="relative z-10 flex h-full min-h-[212px] items-center justify-center">
-   <div className="absolute left-2 top-2 rotate-[-7deg] border border-[#c7b99f] bg-[#f8f4e9] p-3 shadow-lg sm:left-5"><p className="text-[.5rem] uppercase tracking-[.18em] text-[#8c806d]">Field notes / 01</p><div className="mt-3 h-px w-20 bg-[#c9bda8]"/><div className="mt-2 h-1 w-16 bg-[#d9d0c0]"/><div className="mt-2 h-1 w-12 bg-[#d9d0c0]"/><div className="mt-4 flex gap-1"><i className="size-3 bg-[#b6c0a2]"/><i className="size-3 bg-[#d8a06d]"/><i className="size-3 bg-[#b9c8cf]"/></div></div>
-   <div className="relative ml-12 w-[68%] max-w-[250px] rotate-[3deg] border-[5px] border-[#293a47] bg-[#182734] shadow-2xl"><div className="flex h-5 items-center gap-1 bg-[#293a47] px-2"><i className="size-1.5 rounded-full bg-[#d98c70]"/><i className="size-1.5 rounded-full bg-[#d7bd7b]"/><i className="size-1.5 rounded-full bg-[#91a88b]"/><span className="ml-2 text-[.42rem] text-slate-300">practice_session.py</span></div><div className="p-3 font-mono text-[.52rem] leading-[1.9] sm:text-[.6rem]"><p className="text-[#9ec5ad]"># learn by making</p><p className="text-[#e4c58b]">def <span className="text-sky-200">build_project</span>():</p><p className="pl-3 text-slate-300">idea = explore()</p><p className="pl-3 text-slate-300">result = practise(idea)</p><p className="pl-3 text-[#9ec5ad]">return result</p><div className="mt-2 h-1 w-4/5 bg-white/10"><div className="h-full w-2/3 bg-[#b5c59d]"/></div></div></div>
-   <div className="absolute bottom-2 right-1 rotate-[5deg] bg-[#f8f4e9] px-3 py-2 shadow-md"><span className="text-[.5rem] uppercase tracking-widest text-[#766b5c]">Learn → Practise → Build</span></div>
-  </div><span className="absolute right-4 top-4 text-[.52rem] font-semibold uppercase tracking-[.18em] text-[#7c705e]">A season to make</span>
- </div>;
- if(kind==="intern") return <div className={shell+" bg-[#172b3a]"}>
-  <div className="absolute -right-16 -top-20 size-64 rounded-full border border-[#8299a0]/20"/><div className="absolute -bottom-24 -left-12 size-56 rounded-full border border-[#8299a0]/20"/>
-  <div className="relative z-10 flex min-h-[212px] items-center justify-center">
-   <div className="w-[83%] max-w-[300px] border border-white/20 bg-[#0d1924] p-3 shadow-2xl sm:p-4"><div className="flex items-center justify-between border-b border-white/10 pb-3"><div className="flex gap-1.5"><i className="size-2 rounded-full bg-[#d68b76]"/><i className="size-2 rounded-full bg-[#d9bc78]"/><i className="size-2 rounded-full bg-[#8ca98b]"/></div><span className="text-[.48rem] uppercase tracking-widest text-slate-400">Team workspace</span></div>
-    <div className="mt-3 grid grid-cols-3 gap-2"><div className="border-t-2 border-[#7896a3] bg-white/[.06] p-2"><span className="text-[.46rem] text-slate-400">TO DO</span><div className="mt-2 h-9 border border-white/10 bg-[#233747] p-1"><div className="h-1 w-3/4 bg-slate-400/60"/><div className="mt-2 h-1 w-1/2 bg-slate-500/50"/></div><div className="mt-2 h-7 border border-white/10 bg-[#233747]"/></div><div className="border-t-2 border-[#d6ae70] bg-white/[.06] p-2"><span className="text-[.46rem] text-slate-400">IN PROGRESS</span><div className="mt-2 border border-[#d6ae70]/40 bg-[#39414a] p-1.5"><div className="h-1 w-4/5 bg-[#e0c28d]"/><div className="mt-2 h-1 w-3/5 bg-slate-400/50"/><span className="mt-2 block text-[.43rem] text-[#e0c28d]">Your task</span></div></div><div className="border-t-2 border-[#91a88b] bg-white/[.06] p-2"><span className="text-[.46rem] text-slate-400">REVIEW</span><div className="mt-2 border border-white/10 bg-[#233747] p-1.5"><div className="h-1 w-3/4 bg-slate-400/60"/><div className="mt-2 h-1 w-1/2 bg-slate-500/50"/><div className="mt-2 size-3 rounded-full bg-[#91a88b]"/></div></div></div>
-    <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2"><span className="text-[.48rem] text-slate-400">A task moves forward with feedback</span><span className="size-2 rounded-full bg-[#91a88b]"/></div>
-   </div>
-   <div className="absolute bottom-3 right-2 rotate-3 border border-[#b7c5c2]/30 bg-[#294353] px-3 py-2 text-[.5rem] text-[#d8e0db] shadow-lg">Ask · Try · Review</div>
-  </div><span className="absolute left-5 top-4 text-[.52rem] font-semibold uppercase tracking-[.18em] text-[#a8bbc0]">Inside the workflow</span>
- </div>;
- if(kind==="career") return <div className={shell+" bg-[#dce4e1]"}>
-  <div className="absolute -right-10 -top-14 size-52 rounded-full bg-[#c5d2cd]"/><div className="absolute bottom-0 left-0 h-10 w-full bg-[#c5d2cd]/70"/>
-  <div className="relative z-10 flex min-h-[212px] items-center justify-center gap-3 sm:gap-5">
-   <div className="relative w-[53%] max-w-[190px] rotate-[-5deg] border border-[#c6cbc4] bg-[#fbfaf5] p-3 shadow-xl sm:p-4"><div className="flex items-center gap-2 border-b border-[#dfe2dc] pb-3"><div className="size-8 rounded-full bg-[#d5ded8]"/><div className="flex-1"><div className="h-1.5 w-3/4 bg-[#334650]"/><div className="mt-2 h-1 w-1/2 bg-[#c6d0ca]"/></div></div><p className="mt-3 text-[.46rem] font-semibold uppercase tracking-widest text-[#78867f]">Selected work</p><div className="mt-2 grid grid-cols-2 gap-1.5"><div className="aspect-[1.4] bg-[#dce6e0]"/><div className="aspect-[1.4] bg-[#d6e0e8]"/><div className="aspect-[1.4] bg-[#e8dfcf]"/><div className="aspect-[1.4] bg-[#c7d2c9]"/></div><div className="mt-3 h-1 w-full bg-[#d8ddd7]"/><div className="mt-1.5 h-1 w-2/3 bg-[#d8ddd7]"/><div className="mt-3 flex justify-between text-[.45rem] uppercase tracking-widest text-[#7b887f]"><span>Projects</span><span>Skills</span></div></div>
-   <div className="relative w-[38%] max-w-[135px] translate-y-5 rotate-[5deg]"><div className="border border-[#9eafa7] bg-[#f7f6ef] p-3 shadow-xl"><span className="text-[.46rem] uppercase tracking-widest text-[#6d7c75]">Interview</span><div className="mt-3 rounded-tl-lg rounded-tr-lg rounded-br-lg bg-[#e7ece5] p-2 text-[.55rem] leading-relaxed text-[#3b4d4b]">Tell us about a project you enjoyed building.</div><div className="ml-3 mt-2 rounded-tl-lg rounded-tr-lg rounded-bl-lg bg-[#d9e5e7] p-2 text-[.55rem] leading-relaxed text-[#3b4d4b]">Here's what I learned…</div><div className="mt-3 flex items-center gap-1"><span className="size-2 rounded-full bg-[#9fb39e]"/><span className="text-[.45rem] text-[#6d7c75]">Practice your story</span></div></div></div>
-  </div><span className="absolute right-4 top-4 text-[.52rem] font-semibold uppercase tracking-[.18em] text-[#65766f]">Show the work. Tell the story.</span>
- </div>;
- return <div className={shell+" bg-[#e8e3d7]"}>
-  <div className="absolute -left-12 -top-16 size-56 rounded-full border-[22px] border-[#d7d0c1]/70"/><div className="absolute -bottom-20 -right-12 size-64 rounded-full border border-[#c9c1b1]"/>
-  <div className="relative z-10 flex min-h-[212px] items-center justify-center">
-   <svg viewBox="0 0 340 210" className="absolute inset-0 h-full w-full" aria-hidden="true"><path d="M170 104 L70 48 M170 104 L270 48 M170 104 L70 164 M170 104 L270 164 M70 48 L270 48 M70 164 L270 164" stroke="#9caa9e" strokeWidth="1.5" strokeDasharray="3 5" fill="none"/></svg>
-   <div className="absolute left-[8%] top-[9%] flex items-center gap-2 border border-[#d0c9ba] bg-[#f8f5ec] px-3 py-2 shadow-sm"><span className="grid size-7 place-items-center rounded-full bg-[#c9d7ce] text-[.55rem] font-semibold text-[#435b50]">01</span><span className="text-[.5rem] uppercase tracking-widest text-[#66766d]">Learn</span></div>
-   <div className="absolute right-[8%] top-[9%] flex items-center gap-2 border border-[#d0c9ba] bg-[#f8f5ec] px-3 py-2 shadow-sm"><span className="grid size-7 place-items-center rounded-full bg-[#d8c5a9] text-[.55rem] font-semibold text-[#69553d]">02</span><span className="text-[.5rem] uppercase tracking-widest text-[#66766d]">Build</span></div>
-   <div className="absolute bottom-[9%] left-[8%] flex items-center gap-2 border border-[#d0c9ba] bg-[#f8f5ec] px-3 py-2 shadow-sm"><span className="grid size-7 place-items-center rounded-full bg-[#c6d1df] text-[.55rem] font-semibold text-[#46586b]">03</span><span className="text-[.5rem] uppercase tracking-widest text-[#66766d]">Grow</span></div>
-   <div className="absolute bottom-[9%] right-[8%] flex items-center gap-2 border border-[#d0c9ba] bg-[#f8f5ec] px-3 py-2 shadow-sm"><span className="grid size-7 place-items-center rounded-full bg-[#d8c6c1] text-[.55rem] font-semibold text-[#76564e]">04</span><span className="text-[.5rem] uppercase tracking-widest text-[#66766d]">Give back</span></div>
-   <div className="relative z-10 grid size-24 place-items-center rounded-full border border-[#879b8d] bg-[#344e46] text-center shadow-[0_12px_30px_rgba(47,67,57,.22)]"><div><Users className="mx-auto size-6 text-[#d9e2d8]"/><span className="mt-1 block text-[.48rem] uppercase tracking-widest text-[#e6e8db]">E-School</span></div></div>
-   <div className="absolute left-1/2 top-1/2 -z-0 size-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9caa9e]/60"/>
-  </div><span className="absolute right-4 top-4 text-[.52rem] font-semibold uppercase tracking-[.18em] text-[#69776d]">One network. Many journeys.</span>
- </div>;
+
+export const metadata = pageMetadata({
+  title: "Career & Training — Learn, Practise and Prepare | E-School",
+  description: "Explore E-School's summer training, internships, placement preparation and alumni pathways.",
+  path: "/career-training",
+});
+
+const pathways = [
+  {
+    number: "01",
+    title: "Summer Training",
+    eyebrow: "Focused learning",
+    description: "Use a dedicated learning period to strengthen a technical skill, practise with guidance and work towards a practical outcome.",
+    href: "/summer-training",
+    action: "Explore summer training",
+    image: "/images/home/classroom-training.jpg",
+    imageAlt: "Students learning together in a classroom training session",
+    icon: BookOpen,
+    tone: "ivory",
+  },
+  {
+    number: "02",
+    title: "Internships",
+    eyebrow: "Learning through experience",
+    description: "Explore how knowledge moves into project tasks, collaboration, feedback and the habits behind professional work.",
+    href: "/internship",
+    action: "Explore internships",
+    image: "/images/internships/interns-at-work.svg",
+    imageAlt: "Illustration representing interns working through a project",
+    icon: Code2,
+    tone: "navy",
+  },
+  {
+    number: "03",
+    title: "Placement Assistance",
+    eyebrow: "Prepare for the next step",
+    description: "Work on how you present your skills, explain your projects and approach interviews with greater clarity.",
+    href: "/placement-assistance",
+    action: "Explore placement support",
+    image: "/images/placements/career-session.jpg",
+    imageAlt: "Career guidance and preparation session",
+    icon: BriefcaseBusiness,
+    tone: "ivory",
+  },
+  {
+    number: "04",
+    title: "Alumni",
+    eyebrow: "Stay connected",
+    description: "Keep a connection with the E-School community and the people, experiences and learning that continue beyond a course.",
+    href: "/alumni",
+    action: "Visit alumni",
+    image: "/images/alumni/alumni-01.svg",
+    imageAlt: "Illustration representing the E-School alumni community",
+    icon: Users,
+    tone: "navy",
+  },
+];
+
+const principles = [
+  { number: "01", title: "Build a foundation", copy: "Understand the concepts and develop the skills that your chosen direction depends on." },
+  { number: "02", title: "Put learning into practice", copy: "Use exercises and project work to make your knowledge visible and easier to explain." },
+  { number: "03", title: "Prepare for what comes next", copy: "Reflect on your progress and identify the next useful step in your learning or career journey." },
+];
+
+export default function CareerTrainingPage() {
+  return (
+    <>
+      <header className="relative isolate overflow-hidden bg-navy-975 text-ivory-50">
+        <div aria-hidden className="absolute inset-0 -z-10 opacity-35 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:58px_58px]" />
+        <div aria-hidden className="absolute -right-40 top-0 -z-10 size-[34rem] rounded-full bg-accent-400/10 blur-[120px]" />
+        <div className="container-page pb-16 pt-10 md:pb-24 md:pt-14">
+          <nav aria-label="Breadcrumb" className="text-xs text-navy-400">
+            <Link href="/" className="transition-colors hover:text-white">Home</Link>
+            <span aria-hidden className="mx-2 text-navy-600">/</span>
+            <span aria-current="page" className="text-ivory-100">Career & Training</span>
+          </nav>
+
+          <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:items-center">
+            <Reveal className="lg:col-span-7">
+              <p className="kicker text-accent-300">Beyond the classroom / E-School</p>
+              <h1 className="mt-6 max-w-4xl font-heading text-[2.9rem] font-semibold leading-[.98] tracking-[-.05em] sm:text-6xl lg:text-[4.65rem]">
+                Learning is the beginning. <span className="text-accent-300">Make the next move count.</span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-navy-200">
+                Explore the opportunities around your learning journey — from focused training and internships to career preparation and staying connected as an alumnus.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <a href="#pathways" className="inline-flex items-center gap-2 bg-accent-300 px-5 py-3 text-sm font-semibold text-navy-975 transition-colors hover:bg-accent-200">Explore the pathways <ArrowDownRight aria-hidden className="size-4" /></a>
+                <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-ivory-100 transition-colors hover:text-accent-300">Talk to E-School <ArrowUpRight aria-hidden className="size-4" /></Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.12} className="lg:col-span-5">
+              <div className="relative mx-auto max-w-[33rem]">
+                <div className="absolute -inset-4 border border-white/10" />
+                <div className="relative aspect-[4/4.2] overflow-hidden bg-[#d8ded7]">
+                  <Image src="/images/placements/career-session.jpg" alt="Career guidance session at E-School" fill priority sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-975/90 via-navy-975/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                    <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-accent-300">The journey continues</p>
+                    <p className="mt-3 max-w-sm font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">Learn with intention. Move forward with direction.</p>
+                  </div>
+                  <div className="absolute right-4 top-4 border border-white/35 bg-navy-975/55 px-3 py-2 text-[9px] uppercase tracking-[.16em] text-white backdrop-blur-sm">E-School / Pathways</div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+          <div className="mt-16 grid grid-cols-2 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
+            {[["01", "Learn with purpose"], ["02", "Practise your skills"], ["03", "Prepare for opportunity"], ["04", "Stay connected"]].map(([n, label]) => (
+              <div key={n} className="flex items-start gap-3"><span className="font-mono text-xs text-accent-300">{n}</span><span className="max-w-[9rem] text-xs leading-relaxed text-navy-300">{label}</span></div>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <Section tone="ivoryAlt">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="kicker text-accent-700">A journey with different stages</p>
+            <h2 className="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-[1.08] tracking-[-.04em] text-navy-950 sm:text-4xl">There isn't one route forward. Find the one that fits your next step.</h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-navy-600 lg:col-span-5 lg:justify-self-end">Your priorities change as you learn. These four pathways bring together ways to practise, prepare and stay part of the E-School community.</p>
+        </div>
+      </Section>
+
+      <Section id="pathways" className="pt-4">
+        <div className="grid gap-5 md:grid-cols-2">
+          {pathways.map((item, index) => {
+            const Icon = item.icon;
+            const dark = item.tone === "navy";
+            return (
+              <Reveal key={item.number} delay={index * 0.04}>
+                <Link href={item.href} className={`group grid h-full overflow-hidden border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-950/10 ${dark ? "border-navy-800 bg-navy-950 text-ivory-50" : "border-navy-200 bg-ivory-50 text-navy-950"}`}>
+                  <div className="relative aspect-[16/8.5] overflow-hidden bg-[#d8ded7]">
+                    <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" />
+                    <div className={`absolute inset-0 ${dark ? "bg-gradient-to-t from-navy-975/60 to-transparent" : "bg-gradient-to-t from-navy-950/25 to-transparent"}`} />
+                    <span className="absolute left-5 top-5 border border-white/45 bg-navy-975/55 px-3 py-2 font-mono text-[10px] tracking-[.16em] text-white backdrop-blur-sm">{item.number} / 04</span>
+                    <span className="absolute bottom-5 right-5 grid size-10 place-items-center border border-white/50 bg-navy-975/55 text-white backdrop-blur-sm"><Icon aria-hidden className="size-5" /></span>
+                  </div>
+                  <div className="flex flex-col p-6 sm:p-8">
+                    <p className={`text-[10px] font-semibold uppercase tracking-[.18em] ${dark ? "text-accent-300" : "text-accent-700"}`}>{item.eyebrow}</p>
+                    <h3 className="mt-3 font-heading text-2xl font-semibold tracking-[-.03em] sm:text-3xl">{item.title}</h3>
+                    <p className={`mt-3 max-w-xl flex-1 text-sm leading-relaxed ${dark ? "text-navy-300" : "text-navy-600"}`}>{item.description}</p>
+                    <div className={`mt-7 flex items-center justify-between border-t pt-4 text-sm font-semibold ${dark ? "border-white/15 text-ivory-100" : "border-navy-200 text-navy-900"}`}>
+                      <span>{item.action}</span>
+                      <span className={`grid size-9 place-items-center transition-all group-hover:translate-x-1 group-hover:-translate-y-1 ${dark ? "bg-white/10 text-accent-300" : "bg-navy-950 text-accent-300"}`}><ArrowUpRight aria-hidden className="size-4" /></span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Section>
+
+      <Section tone="ivoryAlt">
+        <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div>
+            <p className="kicker text-accent-700">Keep moving forward</p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight tracking-[-.04em] text-navy-950 sm:text-4xl">Progress comes from what you do with what you learn.</h2>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-navy-600">The right next step depends on your current skills, interests and goals. Start where you are, then build from there.</p>
+          </div>
+          <div className="border-y border-navy-300">
+            {principles.map((step) => (
+              <Reveal key={step.number}>
+                <article className="grid gap-3 border-b border-navy-300 py-6 last:border-0 sm:grid-cols-[3rem_1fr] sm:gap-5 sm:py-7">
+                  <p className="font-mono text-xs font-semibold tabular-nums text-accent-700">{step.number}</p>
+                  <div><h3 className="font-heading text-xl font-semibold text-navy-950">{step.title}</h3><p className="mt-2 max-w-xl text-sm leading-relaxed text-navy-600">{step.copy}</p></div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="navyDeep">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <p className="kicker text-accent-300">Two learning directions</p>
+            <h2 className="mt-4 max-w-2xl font-heading text-3xl font-semibold leading-tight tracking-[-.04em] text-ivory-50 sm:text-4xl">Build strong technical foundations. Explore what AI makes possible.</h2>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-navy-300">E-School's technical programmes and its dedicated AI Academy are distinct learning routes. Explore each one to understand the subjects and approach that best match your interests.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+            <Link href="/academics" className="group border border-white/15 p-5 transition-colors hover:border-accent-300">
+              <Code2 aria-hidden className="size-6 text-accent-300" />
+              <p className="mt-6 font-heading text-lg font-semibold text-ivory-50">Technical Academics</p>
+              <p className="mt-2 text-xs leading-relaxed text-navy-400">Programming, web, mobile, cloud and computer science.</p>
+              <ArrowUpRight aria-hidden className="mt-6 size-4 text-accent-300 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+            <Link href="/ai-academy" className="group border border-white/15 p-5 transition-colors hover:border-lime-300">
+              <GraduationCap aria-hidden className="size-6 text-lime-300" />
+              <p className="mt-6 font-heading text-lg font-semibold text-ivory-50">AI Academy</p>
+              <p className="mt-2 text-xs leading-relaxed text-navy-400">Practical AI learning for coding, creative work and more.</p>
+              <ArrowUpRight aria-hidden className="mt-6 size-4 text-lime-300 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <CTASection
+        kicker="Start a conversation"
+        title="Your next step can start with a simple question."
+        lead="Tell us what you are learning, what you have already tried and where you hope to go next. The E-School team can help you understand the available pathways and current details."
+        primaryCta={{ label: "Talk to E-School", href: "/contact" }}
+        secondaryCta={{ label: "Explore Academic Programmes", href: "/academics" }}
+      />
+    </>
+  );
 }
-export default function CareerTrainingPage(){return <><header className="relative overflow-hidden bg-navy-975 text-ivory-50"><div aria-hidden className="absolute inset-0 opacity-30" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)",backgroundSize:"76px 76px"}}/><div className="container-page relative grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-end"><div className="lg:col-span-8"><p className="kicker text-accent-300">E-School / Career & Training</p><h1 className="mt-6 max-w-4xl font-heading text-5xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-6xl lg:text-7xl">Learning is a start.<br/><span className="text-accent-300">What you do with it</span><br/>is the journey.</h1><p className="mt-7 max-w-2xl text-lg leading-relaxed text-navy-200">From focused training and practical experience to career preparation and an active alumni community, explore the next steps around your time at E-School.</p></div><div className="lg:col-span-4 lg:justify-self-end"><div className="border-l border-accent-300/60 pl-5"><p className="text-[.62rem] uppercase tracking-[.18em] text-navy-400">A connected pathway</p><p className="mt-3 font-heading text-xl leading-snug text-ivory-100">Learn a skill.<br/>Put it to work.<br/>Prepare for what follows.</p><Link href="#pathways" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-300">Explore the pathways <ArrowUpRight className="size-4"/></Link></div></div></div></header><Section tone="ivoryAlt"><div className="grid gap-10 lg:grid-cols-12"><div className="lg:col-span-5"><Reveal><p className="kicker text-accent-700">Beyond the classroom</p><h2 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight text-navy-950 sm:text-4xl">A useful next step looks different for everyone.</h2></Reveal></div><div className="lg:col-span-7"><Reveal delay={.1}><p className="text-lg leading-relaxed text-navy-700">Some learners want to use a break to build stronger foundations. Others are ready to experience project work, prepare for interviews or reconnect with the people they learned alongside.</p><p className="mt-5 text-base leading-relaxed text-navy-600">These pages bring those opportunities together. Explore what each one is designed to help with, then speak with the E-School team to confirm current formats, eligibility and availability.</p></Reveal></div></div></Section><Section id="pathways"><div className="flex flex-wrap items-end justify-between gap-6"><div><p className="kicker text-accent-700">Four pathways / 01—04</p><h2 className="mt-4 max-w-3xl font-heading text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">Find the next step that fits.</h2></div><p className="max-w-xs text-sm leading-relaxed text-navy-500">Each pathway has a different role. Start with the one that matches your immediate goal.</p></div><div className="mt-12 grid gap-5 md:grid-cols-2">{pathways.map((p,i)=><Reveal key={p.no} delay={i*.05}><Link href={p.href} className="group grid h-full overflow-hidden border border-navy-200 bg-ivory-50 transition-colors hover:border-accent-500 sm:grid-cols-[.95fr_1.05fr]"><Artwork kind={p.kind}/><div className="flex flex-col p-6 sm:p-7"><div className="flex items-center justify-between"><span className="text-[.6rem] font-semibold tracking-[.16em] text-accent-700">{p.no} / {p.label}</span><p.icon className="size-5 text-navy-400 transition-colors group-hover:text-accent-700"/></div><h3 className="mt-5 font-heading text-2xl font-semibold text-navy-950">{p.title}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-navy-600">{p.copy}</p><span className="mt-7 flex items-center justify-between border-t border-navy-200 pt-4 text-sm font-semibold text-navy-800"><span>Explore this pathway</span><ArrowUpRight className="size-4 text-accent-700"/></span></div></Link></Reveal>)}</div></Section><Section tone="navyDeep"><div className="grid gap-10 lg:grid-cols-12 lg:items-center"><div className="lg:col-span-7"><p className="kicker text-accent-300">One institute. Different starting points.</p><h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-ivory-50 sm:text-4xl">Technical foundations and applied AI learning belong in the same conversation.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-navy-300">E-School's established technical programmes and its dedicated AI Academy offer different learning routes. Career and training guidance should help each learner understand the route that makes sense for their background and goals.</p></div><div className="grid grid-cols-2 gap-3 lg:col-span-5"><Link href="/academics" className="border border-white/15 p-5 hover:border-accent-300"><Code2 className="size-6 text-accent-300"/><p className="mt-5 font-heading text-lg font-semibold text-ivory-50">Technical Academics</p><p className="mt-2 text-xs leading-relaxed text-navy-400">Programming, web, mobile and computer science.</p><ArrowUpRight className="mt-6 size-4 text-accent-300"/></Link><Link href="/ai-academy" className="border border-white/15 p-5 hover:border-lime-300"><Laptop className="size-6 text-lime-300"/><p className="mt-5 font-heading text-lg font-semibold text-ivory-50">AI Academy</p><p className="mt-2 text-xs leading-relaxed text-navy-400">A dedicated route into practical AI.</p><ArrowUpRight className="mt-6 size-4 text-lime-300"/></Link></div></div></Section><CTASection kicker="Start a conversation" title="Not sure which path is right for you?" lead="Tell us what you are studying, what you have already built and what you want to do next. The E-School team can help you understand the available options." primaryCta={{label:"Talk to E-School",href:"/contact"}} secondaryCta={{label:"Explore Academic Programmes",href:"/academics"}}/></>}
