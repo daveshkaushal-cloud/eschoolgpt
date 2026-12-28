@@ -201,30 +201,30 @@ export function ProgrammesSection() {
 /* ------------------------------------------------------------------ */
 export function AiAcademySection() {
   return (
-    <Section tone="ivoryAlt" className="relative overflow-hidden bg-[#edf0df]">
+    <Section tone="ivoryAlt" className="relative overflow-hidden">
       <div className="grid gap-10 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal><p className="kicker text-[#657b2c]">E-School / Summer AI Internship</p>
-            <h2 className="mt-5 max-w-xl font-heading text-4xl font-semibold leading-[1.03] tracking-[-.045em] text-[#172333] sm:text-5xl lg:text-6xl">The next skill you learn could change <span className="text-[#667f2b]">how you work.</span></h2>
-            <p className="mt-6 max-w-md text-base leading-[1.8] text-[#56634b]">Four focused programmes to help students understand AI, build with it, create with it and use it in digital marketing.</p>
+          <Reveal><p className="kicker text-lime-700">E-School / Summer AI Internship</p>
+            <h2 className="mt-5 max-w-xl font-heading text-4xl font-semibold leading-[1.03] tracking-[-.045em] text-navy-900 sm:text-5xl lg:text-6xl">The next skill you learn could change <span className="text-lime-700">how you work.</span></h2>
+            <p className="mt-6 max-w-md text-base leading-[1.8] text-navy-600">Four focused programmes to help students understand AI, build with it, create with it and use it in digital marketing.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Button href="/ai-academy" variant="secondary" withArrow>Discover the four tracks</Button></div>
-            <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#cbd2b8] py-5">
-              <div><p className="font-heading text-3xl font-semibold text-[#526b25]">06</p><p className="mt-1 text-[.62rem] font-bold uppercase tracking-widest text-[#78816e]">Weeks maximum</p></div>
-              <div><p className="font-heading text-3xl font-semibold text-[#526b25]">02</p><p className="mt-1 text-[.62rem] font-bold uppercase tracking-widest text-[#78816e]">Classes each week</p></div>
+            <div className="mt-10 grid grid-cols-2 gap-4 border-y border-navy-200 py-5">
+              <div><p className="font-heading text-3xl font-semibold text-lime-700">06</p><p className="mt-1 text-[.62rem] font-bold uppercase tracking-widest text-navy-500">Weeks maximum</p></div>
+              <div><p className="font-heading text-3xl font-semibold text-lime-700">02</p><p className="mt-1 text-[.62rem] font-bold uppercase tracking-widest text-navy-500">Classes each week</p></div>
             </div>
-            <p className="mt-4 text-xs text-[#78816e]">A separate learning division with dedicated classes and teachers.</p>
+            <p className="mt-4 text-xs text-navy-500">A separate learning division with dedicated classes and teachers.</p>
           </Reveal>
         </div>
-        <div className="border-t border-[#bfc9a7]">
-          <div className="flex items-center justify-between py-4"><p className="text-[.65rem] font-bold uppercase tracking-[.18em] text-[#718044]">The summer programme</p><p className="text-[.65rem] uppercase tracking-widest text-[#899278]">01—04</p></div>
+        <div className="border-t border-navy-200">
+          <div className="flex items-center justify-between py-4"><p className="text-[.65rem] font-bold uppercase tracking-[.18em] text-lime-700">The summer programme</p><p className="text-[.65rem] uppercase tracking-widest text-navy-400">01—04</p></div>
           {aiCourses.map((course,i)=><Reveal key={course.slug} delay={i*.05}>
-            <Link href={`/ai-academy/${course.slug}`} className="group grid gap-3 border-t border-[#cbd2b8] py-6 sm:grid-cols-[54px_1fr_44px] sm:items-center sm:gap-5 sm:py-7">
-              <span className="font-heading text-xl font-semibold text-[#82945a]">{course.number}</span>
-              <span><span className="block font-heading text-xl font-semibold tracking-tight text-[#1b2b24] transition-colors group-hover:text-[#5d7626] sm:text-2xl">{course.title}</span><span className="mt-2 block max-w-xl text-sm leading-relaxed text-[#65705d]">{course.tagline}</span></span>
-              <span className="grid size-10 place-items-center border border-[#bfc9a7] text-[#566b2b] transition group-hover:border-[#718b35] group-hover:bg-[#dfe7c9]"><ArrowRight className="size-4" aria-hidden/></span>
+            <Link href={`/ai-academy/${course.slug}`} className="group grid gap-3 border-t border-navy-200 py-6 sm:grid-cols-[54px_1fr_44px] sm:items-center sm:gap-5 sm:py-7">
+              <span className="font-heading text-xl font-semibold text-lime-700">{course.number}</span>
+              <span><span className="block font-heading text-xl font-semibold tracking-tight text-navy-900 transition-colors group-hover:text-lime-700 sm:text-2xl">{course.title}</span><span className="mt-2 block max-w-xl text-sm leading-relaxed text-navy-600">{course.tagline}</span></span>
+              <span className="grid size-10 place-items-center border border-navy-200 text-lime-700 transition group-hover:border-lime-700 group-hover:bg-lime-100"><ArrowRight className="size-4" aria-hidden/></span>
             </Link>
           </Reveal>)}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#cbd2b8] pt-5 text-xs text-[#78816e]"><span>Up to 6 weeks · 2 classes per week · approximately 12 classes</span><Link href="/ai-academy" className="font-semibold text-[#526b25]">View programme details →</Link></div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy-200 pt-5 text-xs text-navy-500"><span>Up to 6 weeks · 2 classes per week · approximately 12 classes</span><Link href="/ai-academy" className="font-semibold text-lime-700">View programme details →</Link></div>
         </div>
       </div>
     </Section>
